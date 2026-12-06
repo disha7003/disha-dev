@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import UpdatesForm from '../../components/UpdatesForm.astro';
+import { url } from '../../config/site';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout
+  title="Blog"
+  description="Essays, personal growth notes, and book summaries by Disha."
+  activeNav="blog"
+>
+  <header class="page-header">
+    <span class="eyebrow">Writing</span>
+    <h1>Blog</h1>
+    <p class="muted intro">
+      Essays, reflections on personal growth, and summaries of books that stayed with me.
+    </p>
+  </header>
+
+  <div class="blog-grid">
+    {posts.map((post) => (
+      <article class="blog-card">
+        {post.data.coverImage && (
+          <a href={url(`/blog/${post.id}/`)} class="blog-thumb">
+            <Image
+              src={post.data.coverImage}
+              alt={post.data.coverAlt || post.data.title}
+              widths={[320, 560]}
+              sizes="(max-width: 720px) 100vw, 220px"
+              format="webp"
+              quality={82}
+            />
+          </a>
+        )}
+        <div class="blog-card-body">
+          <div class="blog-meta">
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            <span class="pill">{post.data.category}</span>
+          </div>
+          <h2>
+            <a href={url(`/blog/${post.id}/`)}>{post.data.title}</a>
+          </h2>
+          <p class="muted">{post.data.description}</p>
+          <a href={url(`/blog/${post.id}/`)} class="read-link">Read essay &rarr;</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <UpdatesForm compact />
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .intro {
+    max-width: 58ch;
+    font-size: 1.04rem;
+  }
+
+  .blog-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .blog-card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .blog-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .blog-thumb {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    aspect-ratio: 4 / 3;
+    background: var(--bg-subtle);
+  }
+
+  .blog-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .blog-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.45rem;
+  }
+
+  .blog-card-body h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .blog-card-body h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .blog-card-body h2 a:hover {
+    color: var(--accent);
+  }
+
+  .read-link {
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 720px) {
+    .blog-card {
+      grid-template-columns: 1fr;
+    }
+
+    .blog-thumb {
+      max-height: 220px;
+    }
+  }
+</style>

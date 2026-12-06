@@ -1,0 +1,562 @@
+[
+  {
+    "slug": "tattoo",
+    "label": "Tattoo",
+    "description": "Hand-poked practice and early pieces on skin.",
+    "artworks": [
+      {
+        "filename": "01-vk-tattoo.jpg",
+        "path": "art/tattoo/01-vk-tattoo.jpg",
+        "caption": "Second one",
+        "alt": "Second one",
+        "isGif": false
+      },
+      {
+        "filename": "02-tattoo-practice.jpg",
+        "path": "art/tattoo/02-tattoo-practice.jpg",
+        "caption": "practice",
+        "alt": "practice",
+        "isGif": false
+      },
+      {
+        "filename": "03-tattoo-yumi.jpg",
+        "path": "art/tattoo/03-tattoo-yumi.jpg",
+        "caption": "First tattoo on self",
+        "alt": "First tattoo on self",
+        "isGif": false
+      }
+    ]
+  },
+  {
+    "slug": "watercolor",
+    "label": "Watercolor",
+    "description": "Landscapes, florals, studies, and intuitive washes.",
+    "artworks": [
+      {
+        "filename": "01-20230611_114811.jpg",
+        "path": "art/watercolor/01-20230611_114811.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #1 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "02-20230611_114800.jpg",
+        "path": "art/watercolor/02-20230611_114800.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #2 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "03-20230611_114747.jpg",
+        "path": "art/watercolor/03-20230611_114747.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #3 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "04-20230510_193154.jpg",
+        "path": "art/watercolor/04-20230510_193154.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #4 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "05-20210206_003641.jpg",
+        "path": "art/watercolor/05-20210206_003641.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #5 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "06-20211002_202048.jpg",
+        "path": "art/watercolor/06-20211002_202048.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #6 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "07-20211003_223240.jpg",
+        "path": "art/watercolor/07-20211003_223240.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #7 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "08-20201102_063809-e1739339480514.jpg",
+        "path": "art/watercolor/08-20201102_063809-e1739339480514.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #8 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "09-20201005_180618.jpg",
+        "path": "art/watercolor/09-20201005_180618.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #9 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "10-20201102_230353.jpg",
+        "path": "art/watercolor/10-20201102_230353.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #10 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "11-20201004_184322.jpg",
+        "path": "art/watercolor/11-20201004_184322.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #11 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "12-20201004_184439.jpg",
+        "path": "art/watercolor/12-20201004_184439.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #12 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "13-20201004_184054.jpg",
+        "path": "art/watercolor/13-20201004_184054.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #13 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "14-20200927_195907.jpg",
+        "path": "art/watercolor/14-20200927_195907.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #14 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "15-20200926_200053-e1739339400190.jpg",
+        "path": "art/watercolor/15-20200926_200053-e1739339400190.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #15 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "16-20200830_205634-e1739339412204.jpg",
+        "path": "art/watercolor/16-20200830_205634-e1739339412204.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #16 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "17-20200813_202713.jpg",
+        "path": "art/watercolor/17-20200813_202713.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #17 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "18-20200810_205801.jpg",
+        "path": "art/watercolor/18-20200810_205801.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #18 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "19-20200809_195142.jpg",
+        "path": "art/watercolor/19-20200809_195142.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #19 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "20-20200723_221031.jpg",
+        "path": "art/watercolor/20-20200723_221031.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #20 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "21-20200722_213754.jpg",
+        "path": "art/watercolor/21-20200722_213754.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #21 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "22-20200722_213744.jpg",
+        "path": "art/watercolor/22-20200722_213744.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #22 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "23-20200722_213501.jpg",
+        "path": "art/watercolor/23-20200722_213501.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #23 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "24-20200722_211615.jpg",
+        "path": "art/watercolor/24-20200722_211615.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #24 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "25-20200722_211043.jpg",
+        "path": "art/watercolor/25-20200722_211043.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #25 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "26-20200712_123202.jpg",
+        "path": "art/watercolor/26-20200712_123202.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #26 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "27-20200711_231121.jpg",
+        "path": "art/watercolor/27-20200711_231121.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #27 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "28-20200707_104533.jpg",
+        "path": "art/watercolor/28-20200707_104533.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #28 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "29-20190927_101150-e1739339430251.jpg",
+        "path": "art/watercolor/29-20190927_101150-e1739339430251.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #29 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "30-57b817ec9b3a954e24defbe38b0139af.jpg",
+        "path": "art/watercolor/30-57b817ec9b3a954e24defbe38b0139af.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #30 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "31-20200707_104428.jpg",
+        "path": "art/watercolor/31-20200707_104428.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #31 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "32-20230611_114835.jpg",
+        "path": "art/watercolor/32-20230611_114835.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #32 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "33-20201103_195808.jpg",
+        "path": "art/watercolor/33-20201103_195808.jpg",
+        "caption": "",
+        "alt": "Watercolor artwork #33 by Disha",
+        "isGif": false
+      }
+    ]
+  },
+  {
+    "slug": "acrylic",
+    "label": "Acrylic",
+    "description": "Bold color studies and textured canvas experiments.",
+    "artworks": [
+      {
+        "filename": "01-20200525_180439.jpg",
+        "path": "art/acrylic/01-20200525_180439.jpg",
+        "caption": "",
+        "alt": "Acrylic artwork #1 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "02-20200426_194618.jpg",
+        "path": "art/acrylic/02-20200426_194618.jpg",
+        "caption": "",
+        "alt": "Acrylic artwork #2 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "03-20201108_184049.jpg",
+        "path": "art/acrylic/03-20201108_184049.jpg",
+        "caption": "",
+        "alt": "Acrylic artwork #3 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "04-20201110_200936.jpg",
+        "path": "art/acrylic/04-20201110_200936.jpg",
+        "caption": "",
+        "alt": "Acrylic artwork #4 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "05-20201110_201008.jpg",
+        "path": "art/acrylic/05-20201110_201008.jpg",
+        "caption": "",
+        "alt": "Acrylic artwork #5 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "06-20220712_195736.jpg",
+        "path": "art/acrylic/06-20220712_195736.jpg",
+        "caption": "",
+        "alt": "Acrylic artwork #6 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "07-20230207_174359.jpg",
+        "path": "art/acrylic/07-20230207_174359.jpg",
+        "caption": "",
+        "alt": "Acrylic artwork #7 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "08-20230207_174403.jpg",
+        "path": "art/acrylic/08-20230207_174403.jpg",
+        "caption": "",
+        "alt": "Acrylic artwork #8 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "09-img_20170721_035049.jpg",
+        "path": "art/acrylic/09-img_20170721_035049.jpg",
+        "caption": "",
+        "alt": "Acrylic artwork #9 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "10-img-20170113-wa0027.jpg",
+        "path": "art/acrylic/10-img-20170113-wa0027.jpg",
+        "caption": "",
+        "alt": "Acrylic artwork #10 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "11-img-20191222-wa0002.jpeg",
+        "path": "art/acrylic/11-img-20191222-wa0002.jpeg",
+        "caption": "",
+        "alt": "Acrylic artwork #11 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "12-acrylic-shadow.jpg",
+        "path": "art/acrylic/12-acrylic-shadow.jpg",
+        "caption": "",
+        "alt": "Acrylic artwork #12 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "13-acrylic-1.jpg",
+        "path": "art/acrylic/13-acrylic-1.jpg",
+        "caption": "",
+        "alt": "Acrylic artwork #13 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "14-20200410_202455.jpg",
+        "path": "art/acrylic/14-20200410_202455.jpg",
+        "caption": "",
+        "alt": "Acrylic artwork #14 by Disha",
+        "isGif": false
+      }
+    ]
+  },
+  {
+    "slug": "digital",
+    "label": "Digital",
+    "description": "Illustrations and playful digital sketches.",
+    "artworks": [
+      {
+        "filename": "01-procreate.jpg",
+        "path": "art/digital/01-procreate.jpg",
+        "caption": "",
+        "alt": "Digital artwork #1 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "02-8ef34008-96d2-4540-9236-9e98ad2f983d_1_102_o.jpeg",
+        "path": "art/digital/02-8ef34008-96d2-4540-9236-9e98ad2f983d_1_102_o.jpeg",
+        "caption": "",
+        "alt": "Digital artwork #2 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "03-86fef635-b2f9-479f-88e4-a831f431d4fa_1_101_o.jpeg",
+        "path": "art/digital/03-86fef635-b2f9-479f-88e4-a831f431d4fa_1_101_o.jpeg",
+        "caption": "",
+        "alt": "Digital artwork #3 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "04-56cd320f-8b01-4c82-be62-5868763bbb55.jpeg",
+        "path": "art/digital/04-56cd320f-8b01-4c82-be62-5868763bbb55.jpeg",
+        "caption": "",
+        "alt": "Digital artwork #4 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "05-499330ff-80eb-4063-8b7b-278a41d61137.jpeg",
+        "path": "art/digital/05-499330ff-80eb-4063-8b7b-278a41d61137.jpeg",
+        "caption": "",
+        "alt": "Digital artwork #5 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "06-dc796c84-6c6e-4770-a2e4-8f7097f03e8b.gif",
+        "path": "art/digital/06-dc796c84-6c6e-4770-a2e4-8f7097f03e8b.gif",
+        "caption": "",
+        "alt": "Digital artwork #6 by Disha",
+        "isGif": true
+      },
+      {
+        "filename": "07-6c4cbcbd-d42b-4fc9-b0ea-ee3cc4cf34d9.jpeg",
+        "path": "art/digital/07-6c4cbcbd-d42b-4fc9-b0ea-ee3cc4cf34d9.jpeg",
+        "caption": "",
+        "alt": "Digital artwork #7 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "08-20240107_193918-e1739339371223.jpg",
+        "path": "art/digital/08-20240107_193918-e1739339371223.jpg",
+        "caption": "",
+        "alt": "Digital artwork #8 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "09-20190824_125256.jpg",
+        "path": "art/digital/09-20190824_125256.jpg",
+        "caption": "",
+        "alt": "Digital artwork #9 by Disha",
+        "isGif": false
+      }
+    ]
+  },
+  {
+    "slug": "block-print",
+    "label": "Block Print",
+    "description": "Hand-carved rubber stamps and relief prints.",
+    "artworks": [
+      {
+        "filename": "01-stamp-outside.jpg",
+        "path": "art/block-print/01-stamp-outside.jpg",
+        "caption": "",
+        "alt": "Block Print artwork #1 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "02-stamp-outside-raw.jpg",
+        "path": "art/block-print/02-stamp-outside-raw.jpg",
+        "caption": "",
+        "alt": "Block Print artwork #2 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "03-stamp-brush.jpg",
+        "path": "art/block-print/03-stamp-brush.jpg",
+        "caption": "",
+        "alt": "Block Print artwork #3 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "04-stamp-books.jpg",
+        "path": "art/block-print/04-stamp-books.jpg",
+        "caption": "",
+        "alt": "Block Print artwork #4 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "05-stamp-bookmarkss.jpg",
+        "path": "art/block-print/05-stamp-bookmarkss.jpg",
+        "caption": "",
+        "alt": "Block Print artwork #5 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "06-stamp-bookmarks.jpg",
+        "path": "art/block-print/06-stamp-bookmarks.jpg",
+        "caption": "",
+        "alt": "Block Print artwork #6 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "07-20250119_101159.jpg",
+        "path": "art/block-print/07-20250119_101159.jpg",
+        "caption": "",
+        "alt": "Block Print artwork #7 by Disha",
+        "isGif": false
+      },
+      {
+        "filename": "08-20250119_101142.jpg",
+        "path": "art/block-print/08-20250119_101142.jpg",
+        "caption": "",
+        "alt": "Block Print artwork #8 by Disha",
+        "isGif": false
+      }
+    ]
+  },
+  {
+    "slug": "etc",
+    "label": "Etc.",
+    "description": "Wax encaustics, dot painting, stone painting, coloring, and sketching.",
+    "artworks": [
+      {
+        "filename": "01-20250109_175816.jpg",
+        "path": "art/etc/01-20250109_175816.jpg",
+        "caption": "Wax (encaustics)",
+        "alt": "Wax (encaustics)",
+        "isGif": false
+      },
+      {
+        "filename": "02-20230126_113832.jpg",
+        "path": "art/etc/02-20230126_113832.jpg",
+        "caption": "Dot Painting",
+        "alt": "Dot Painting",
+        "isGif": false
+      },
+      {
+        "filename": "03-20200709_182600.jpg",
+        "path": "art/etc/03-20200709_182600.jpg",
+        "caption": "Coloring",
+        "alt": "Coloring",
+        "isGif": false
+      },
+      {
+        "filename": "04-img_20170118_235606_968.jpg",
+        "path": "art/etc/04-img_20170118_235606_968.jpg",
+        "caption": "Stone painting",
+        "alt": "Stone painting",
+        "isGif": false
+      },
+      {
+        "filename": "05-sketch.jpg",
+        "path": "art/etc/05-sketch.jpg",
+        "caption": "Sketching class",
+        "alt": "Sketching class",
+        "isGif": false
+      },
+      {
+        "filename": "06-20210206_003608.jpg",
+        "path": "art/etc/06-20210206_003608.jpg",
+        "caption": "",
+        "alt": "Artwork by Disha (6)",
+        "isGif": false
+      },
+      {
+        "filename": "07-20201110_185647.jpg",
+        "path": "art/etc/07-20201110_185647.jpg",
+        "caption": "",
+        "alt": "Artwork by Disha (7)",
+        "isGif": false
+      }
+    ]
+  }
+]

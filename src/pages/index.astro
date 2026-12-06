@@ -1,0 +1,316 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import UpdatesForm from '../components/UpdatesForm.astro';
+import { SITE, url } from '../config/site';
+import portraitImg from '../assets/home/disha-portrait.jpeg';
+import yumiImg from '../assets/home/yumi-heybrook-ridge.jpg';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout activeNav="home">
+  <section class="hero">
+    <div class="hero-media">
+      <Image
+        src={portraitImg}
+        alt="Portrait of Disha"
+        width={240}
+        height={240}
+        format="webp"
+        quality={86}
+        class="portrait"
+      />
+    </div>
+    <div class="hero-intro">
+      <span class="eyebrow">Welcome</span>
+      <h1>Hi, I’m Disha.</h1>
+      <!-- TODO: Review and personalize intro summary & full bio copy below -->
+      <p class="lead">
+        An engineer, 1:1 coach &amp; mentor, and everyday maker — usually somewhere between helping
+        people navigate growth, painting watercolors, reading on my Kindle, brewing coffee, and
+        walking with my pup Yumi.
+      </p>
+
+      <div class="btn-row">
+        <!-- TODO: Review coaching details on src/pages/coaching.astro -->
+        <a href={url('/coaching/')} class="btn btn-primary">
+          1:1 Coaching
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <!-- TODO: Review 1:1 Mentoring link (ADPList) in src/config/site.ts -->
+        <a
+          href={SITE.links.mentorship}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          1:1 Mentoring
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M4.5 9.5L9.5 4.5M9.5 4.5H5.5M9.5 4.5V8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODO: Review and update full personal bio migrated from WordPress -->
+  <section class="bio-section">
+    <div class="bio-grid">
+      <div class="bio-text">
+        <h2>A little about me</h2>
+        <p>
+          Hi! I’m Disha, an engineer and a lifelong learner. My story begins in a quiet town in
+          India where I spent my growing years before moving to the city to pursue higher education.
+          This shift from a small-town classroom to a bustling city campus instilled in me an
+          enduring love for exploration, adaptation, and the thrill of learning — whether it is
+          dissecting algorithms, diving into philosophy, or satisfying my insatiable curiosity about
+          how things work.
+        </p>
+        <p>
+          When I’m not coding or experimenting with algorithms, you’ll find me with my pup, Yumi, a
+          freshly brewed coffee in hand, and a book (my Kindle goes everywhere with me!). “Create
+          everyday” is my mantra — from painting watercolor landscapes, melting wax for encaustic
+          art, carving rubber stamps, or more recently tattoo art practice. I’ve also channeled this
+          energy into writing, completing a 52k-word manuscript during NaNoWriMo 2023.
+        </p>
+
+        <details class="bio-more">
+          <summary>Read more about my story</summary>
+          <div class="bio-more-body">
+            <p>
+              Life, for me, is about balance (which I struggle with most days). Mornings begin with
+              silence (no alarms!) and the ritual of grinding beans for my first cup of coffee,
+              while evenings wind down with yoga and meditation. I love being outdoors — walking
+              around, hiking trails, skiing green slopes, biking, or swimming — and finding rhythm
+              strumming a ukulele with friends.
+            </p>
+            <p>
+              Health struggles, including a years-long battle with stomach issues and ongoing
+              allergy challenges, taught me resilience. Through dietary shifts guided by Luke
+              Coutinho’s team (Thank you Sarmishtha!), I reclaimed my well-being, a journey that
+              solidified my belief in mindful living and clean eating. Now, I’m passionate about
+              empowering others — whether mentoring emerging talent, volunteering with Books to
+              Prisoners (sending books to incarcerated individuals), or sharing insights through my
+              blog.
+            </p>
+            <p>
+              None of this would be possible without the unwavering support of my partner, who
+              embraces every quirk, curiosity, and kitchen experiment. Together, we believe in
+              building a life that blends purpose, creativity, and kindness — one day, one project,
+              and one wag of Yumi’s tail at a time.
+            </p>
+            <p>
+              Let’s connect! Whether you’re here for tech insights, book recommendations, or a chat
+              about AI, I’m thrilled to have you along for the journey.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <figure class="yumi-card">
+        <Image
+          src={yumiImg}
+          alt="Yumi on a hike at Heybrook Ridge"
+          widths={[360, 640]}
+          sizes="(max-width: 768px) 100vw, 300px"
+          format="webp"
+          quality={84}
+        />
+        <figcaption>Pup tax — Yumi on our hike to Heybrook Ridge.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>Recent writing</h2>
+      <a href={url('/blog/')}>All posts &rarr;</a>
+    </div>
+
+    <div class="post-list">
+      {posts.map((post) => (
+        <article class="post-row">
+          <div class="post-meta">
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            <span class="pill">{post.data.category}</span>
+          </div>
+          <h3>
+            <a href={url(`/blog/${post.id}/`)}>{post.data.title}</a>
+          </h3>
+          <p class="muted">{post.data.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <UpdatesForm />
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2.25rem;
+    align-items: center;
+    padding-bottom: 2.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .portrait {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .lead {
+    font-size: 1.12rem;
+    color: var(--ink-muted);
+    max-width: 58ch;
+    margin-bottom: 0;
+  }
+
+  .bio-section {
+    margin-top: 2.75rem;
+  }
+
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .bio-text {
+    font-size: 1.01rem;
+  }
+
+  .bio-more {
+    margin-top: 0.75rem;
+  }
+
+  .bio-more summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--accent);
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .bio-more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .bio-more summary::after {
+    content: '↓';
+    font-size: 0.9em;
+    transition: transform 0.16s ease;
+  }
+
+  .bio-more[open] summary::after {
+    transform: rotate(180deg);
+  }
+
+  .bio-more-body {
+    margin-top: 1.15rem;
+  }
+
+  .yumi-card {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .yumi-card img {
+    width: 100%;
+    height: auto;
+  }
+
+  .yumi-card figcaption {
+    padding: 0.8rem 1rem;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .post-list {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .post-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.5rem;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .post-row:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.4rem;
+  }
+
+  .post-row h3 {
+    margin-bottom: 0.4rem;
+  }
+
+  .post-row h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .post-row h3 a:hover {
+    color: var(--accent);
+  }
+
+  .post-row p {
+    margin-bottom: 0;
+    font-size: 0.96rem;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .portrait {
+      width: 132px;
+      height: 132px;
+    }
+
+    .bio-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .yumi-card {
+      max-width: 340px;
+    }
+  }
+</style>

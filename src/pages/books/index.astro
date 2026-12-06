@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, url } from '../../config/site';
+---
+
+<BaseLayout
+  title="Books"
+  description="Book reviews, detailed book summaries, and what Disha is currently writing."
+  activeNav="books"
+>
+  <header class="page-header">
+    <span class="eyebrow">Reading & Writing</span>
+    <h1>Books</h1>
+    <p class="muted intro">
+      My Kindle goes everywhere with me. Here you’ll find recent books I’ve loved, deeper summaries
+      of books that changed how I think, and the novel I’m currently working on.
+    </p>
+  </header>
+
+  <div class="books-grid">
+    <a href={url('/books/reviews/')} class="book-section-card">
+      <span class="eyebrow">Goodreads shelf</span>
+      <h2>Reviews</h2>
+      <p class="muted">Recent reads I loved, synced from my Goodreads shelf.</p>
+      <span class="card-cta">Browse reviews &rarr;</span>
+    </a>
+
+    <a href={url('/books/summaries/')} class="book-section-card">
+      <span class="eyebrow">Deep dives</span>
+      <h2>Summaries</h2>
+      <p class="muted">Visual notes, key takeaways, and reflections on books worth revisiting.</p>
+      <span class="card-cta">Read summaries &rarr;</span>
+    </a>
+
+    <a href={url('/books/currently-writing/')} class="book-section-card">
+      <span class="eyebrow">Work in progress</span>
+      <h2>Currently Writing</h2>
+      <p class="muted">
+        A narrative fiction manuscript about friendship, self-acceptance, and learning that being
+        average is okay.
+      </p>
+      <span class="card-cta">Learn more &rarr;</span>
+    </a>
+  </div>
+
+  <p class="goodreads-note muted">
+    You can also follow my full reading log on{' '}
+    <a href={SITE.links.goodreads} target="_blank" rel="noopener noreferrer">Goodreads</a>.
+  </p>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .intro {
+    max-width: 60ch;
+    font-size: 1.04rem;
+  }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .book-section-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .book-section-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .book-section-card p {
+    flex: 1;
+    font-size: 0.96rem;
+  }
+
+  .card-cta {
+    color: var(--accent);
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .goodreads-note {
+    margin-top: 2.25rem;
+    font-size: 0.95rem;
+  }
+</style>

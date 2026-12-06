@@ -1,0 +1,265 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ArtworkItem } from '../data/art';
+
+interface Props {
+  artworks: ArtworkItem[];
+}
+
+const { artworks } = Astro.props;
+
+// Precompute optimized full-size lightbox URLs at build time (pass GIFs through unchanged)
+const items = await Promise.all(
+  artworks.map(async (item) => {
+    if (item.isGif) {
+      return { ...item, fullSrc: item.image.src };
+    }
+    const optimized = await getImage({
+      src: item.image,
+      width: Math.min(item.image.width, 1600),
+      format: 'webp',
+      quality: 86,
+    });
+    return { ...item, fullSrc: optimized.src };
+  })
+);
+---
+
+<div class="gallery-grid" data-gallery>
+  {items.map((item, idx) => (
+    <figure class="gallery-item">
+      <button
+        type="button"
+        class="gallery-trigger"
+        data-lightbox-index={idx}
+        data-full-src={item.fullSrc}
+        data-caption={item.caption}
+        data-alt={item.alt}
+        aria-label={`View ${item.caption || item.alt} larger`}
+      >
+        {item.isGif ? (
+          <img
+            src={item.image.src}
+            width={item.image.width}
+            height={item.image.height}
+            alt={item.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <Image
+            src={item.image}
+            alt={item.alt}
+            widths={[420, 760]}
+            sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+      </button>
+      {item.caption && <figcaption class="gallery-caption">{item.caption}</figcaption>}
+    </figure>
+  ))}
+</div>
+
+<div class="lightbox" id="art-lightbox" role="dialog" aria-modal="true" aria-label="Artwork preview" hidden>
+  <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close preview">
+    &times;
+  </button>
+  <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Previous artwork">
+    &#8592;
+  </button>
+  <figure class="lightbox-stage">
+    <img id="lightbox-img" src="" alt="" />
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
+  <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Next artwork">
+    &#8594;
+  </button>
+</div>
+
+<script>
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lightbox-index]'));
+  const lightbox = document.getElementById('art-lightbox');
+  const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const captionEl = document.getElementById('lightbox-caption');
+
+  if (lightbox && imgEl && captionEl && triggers.length > 0) {
+    let currentIndex = 0;
+
+    const show = (index: number) => {
+      currentIndex = (index + triggers.length) % triggers.length;
+      const btn = triggers[currentIndex];
+      imgEl.src = btn.dataset.fullSrc || '';
+      imgEl.alt = btn.dataset.alt || '';
+      captionEl.textContent = btn.dataset.caption || `${currentIndex + 1} / ${triggers.length}`;
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+
+    const close = () => {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => show(idx));
+    });
+
+    lightbox.querySelector('[data-lightbox-close]')?.addEventListener('click', close);
+    lightbox.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => show(currentIndex - 1));
+    lightbox.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(currentIndex + 1));
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) close();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (lightbox.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(currentIndex - 1);
+      if (e.key === 'ArrowRight') show(currentIndex + 1);
+    });
+  }
+</script>
+
+<style>
+  .gallery-grid {
+    columns: 3 260px;
+    column-gap: 1.15rem;
+  }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin: 0 0 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .gallery-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .gallery-trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: zoom-in;
+  }
+
+  .gallery-trigger img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .gallery-caption {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(24, 22, 20, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .lightbox[hidden] {
+    display: none;
+  }
+
+  .lightbox-stage {
+    margin: 0;
+    max-width: 90vw;
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .lightbox-stage img {
+    max-width: 86vw;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    border-radius: var(--radius-sm);
+    object-fit: contain;
+  }
+
+  .lightbox-stage figcaption {
+    color: #e6dfd3;
+    font-size: 0.94rem;
+    text-align: center;
+  }
+
+  .lightbox-close,
+  .lightbox-nav {
+    position: fixed;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    width: 44px;
+    height: 44px;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+
+  .lightbox-close:hover,
+  .lightbox-nav:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .lightbox-close {
+    top: 1.25rem;
+    right: 1.25rem;
+  }
+
+  .lightbox-prev {
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox-next {
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  @media (max-width: 640px) {
+    .lightbox {
+      padding: 1rem;
+    }
+
+    .lightbox-prev {
+      left: 0.5rem;
+    }
+
+    .lightbox-next {
+      right: 0.5rem;
+    }
+  }
+</style>

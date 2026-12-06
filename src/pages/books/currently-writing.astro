@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../config/site';
+import coverImg from '../../assets/books/currently-writing-cover.jpg';
+---
+
+<BaseLayout
+  title="Currently Writing"
+  description="Disha's work-in-progress narrative fiction manuscript."
+  activeNav="books"
+>
+  <header class="page-header">
+    <nav class="sub-nav">
+      <a href={url('/books/')}>&larr; Books</a>
+    </nav>
+    <span class="eyebrow">Work in progress</span>
+    <h1>Currently Writing</h1>
+  </header>
+
+  <section class="writing-card card">
+    <div class="cover-col">
+      <Image
+        src={coverImg}
+        alt="Concept cover for Disha's narrative fiction manuscript"
+        widths={[320, 560]}
+        sizes="(max-width: 720px) 260px, 300px"
+        format="webp"
+        quality={86}
+        class="book-cover"
+      />
+    </div>
+
+    <div class="details-col">
+      <span class="pill">Narrative Fiction</span>
+      <h2>A story about learning that being average is okay</h2>
+      <p>
+        It’s a story of two friends on a self-discovery journey to learn that being average is okay.
+      </p>
+      <p class="muted">
+        <strong>Themes explored:</strong> self-acceptance, friendship, journaling, mental health.
+      </p>
+      <p>
+        Currently looking for beta readers and editors — if this sounds like something you’d enjoy
+        reading and giving honest feedback on, I’d love to hear from you.
+      </p>
+      <div class="btn-row">
+        <a href={url('/contact/')} class="btn btn-primary">Reach out to beta read</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sub-nav {
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+  }
+
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .writing-card {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2.25rem;
+    align-items: center;
+    padding: 2rem;
+  }
+
+  .book-cover {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .details-col .pill {
+    margin-bottom: 0.75rem;
+  }
+
+  @media (max-width: 720px) {
+    .writing-card {
+      grid-template-columns: 1fr;
+      padding: 1.5rem;
+    }
+
+    .cover-col {
+      max-width: 240px;
+    }
+  }
+</style>

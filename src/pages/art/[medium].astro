@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArtGalleryGrid from '../../components/ArtGalleryGrid.astro';
+import { ART_MEDIUMS, type ArtMedium } from '../../data/art';
+import { url } from '../../config/site';
+
+export function getStaticPaths() {
+  return ART_MEDIUMS.map((medium) => ({
+    params: { medium: medium.slug },
+    props: { medium },
+  }));
+}
+
+interface Props {
+  medium: ArtMedium;
+}
+
+const { medium } = Astro.props;
+---
+
+<BaseLayout
+  title={`${medium.label} — Art`}
+  description={`${medium.label} gallery by Disha: ${medium.description}`}
+  activeNav="art"
+>
+  <header class="page-header">
+    <span class="eyebrow">Art / {medium.label}</span>
+    <h1>{medium.label}</h1>
+    <p class="muted intro">{medium.description}</p>
+
+    <nav class="medium-tabs" aria-label="Art mediums">
+      <a href={url('/art/')} class="tab-pill">All</a>
+      {ART_MEDIUMS.map((m) => (
+        <a
+          href={url(`/art/${m.slug}/`)}
+          class:list={['tab-pill', { active: m.slug === medium.slug }]}
+          aria-current={m.slug === medium.slug ? 'page' : undefined}
+        >
+          {m.label}
+        </a>
+      ))}
+    </nav>
+  </header>
+
+  <ArtGalleryGrid artworks={medium.artworks} />
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .intro {
+    max-width: 58ch;
+    margin-bottom: 1.4rem;
+  }
+
+  .medium-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tab-pill {
+    display: inline-block;
+    padding: 0.38rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .tab-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .tab-pill.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #faf8f4;
+  }
+</style>

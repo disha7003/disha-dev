@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const isPlaceholder = SITE.forms.contactAction.includes('YOUR_');
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Disha via email, LinkedIn, Goodreads, or the contact form."
+  activeNav="contact"
+>
+  <header class="page-header">
+    <span class="eyebrow">Say hello</span>
+    <h1>Contact</h1>
+    <p class="muted intro">
+      Whether you want to chat about tech, books, art, beta reading, or just say hi — feel free to
+      send a note below or reach out directly.
+    </p>
+  </header>
+
+  <div class="contact-grid">
+    <section class="card">
+      <h2>Send a message</h2>
+      <!-- TODO: Replace SITE.forms.contactAction in src/config/site.ts with your Formspree endpoint -->
+      <form
+        id="contact-form"
+        action={SITE.forms.contactAction}
+        method="POST"
+        data-placeholder={String(isPlaceholder)}
+      >
+        <div class="form-field">
+          <label for="contact-name">Name</label>
+          <input
+            id="contact-name"
+            type="text"
+            name="name"
+            required
+            class="form-input"
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="contact-email">Email</label>
+          <input
+            id="contact-email"
+            type="email"
+            name="email"
+            required
+            class="form-input"
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            required
+            class="form-textarea"
+            placeholder="What's on your mind?"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <p class="form-note" id="contact-status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <aside class="contact-links card">
+      <h2>Elsewhere</h2>
+      <ul class="elsewhere-list">
+        <li>
+          <span class="label">Email</span>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </li>
+        <li>
+          <span class="label">LinkedIn</span>
+          <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">
+            linkedin.com/in/disha7003
+          </a>
+        </li>
+        <li>
+          <span class="label">Goodreads</span>
+          <a href={SITE.links.goodreads} target="_blank" rel="noopener noreferrer">
+            goodreads.com/disha
+          </a>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('contact-status');
+  if (form && status) {
+    form.addEventListener('submit', (event) => {
+      if (form.dataset.placeholder === 'true') {
+        event.preventDefault();
+        status.textContent =
+          'Contact form endpoint not connected yet — add your Formspree URL in src/config/site.ts, or email disha@disha.dev directly.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .page-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .intro {
+    max-width: 58ch;
+    font-size: 1.04rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .elsewhere-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .elsewhere-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .elsewhere-list .label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

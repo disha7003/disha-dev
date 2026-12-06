@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ART_MEDIUMS } from '../../data/art';
+import { url } from '../../config/site';
+---
+
+<BaseLayout
+  title="Art"
+  description="Art gallery by Disha organized by medium: Tattoo, Watercolor, Acrylic, Digital, Block Print, and Etc."
+  activeNav="art"
+>
+  <header class="page-header">
+    <span class="eyebrow">Create everyday</span>
+    <h1>Art</h1>
+    <p class="muted intro">
+      Pieces gathered across mediums — from quiet watercolor washes and hand-carved rubber stamps
+      to encaustic wax and tattoo practice. Click into any medium to browse the full gallery.
+    </p>
+  </header>
+
+  <div class="medium-grid">
+    {ART_MEDIUMS.map((medium) => {
+      const cover = medium.artworks[0];
+      return (
+        <a href={url(`/art/${medium.slug}/`)} class="medium-card">
+          <div class="medium-cover">
+            {cover && (
+              cover.isGif ? (
+                <img src={cover.image.src} alt={cover.alt} loading="lazy" />
+              ) : (
+                <Image
+                  src={cover.image}
+                  alt={cover.alt}
+                  widths={[420, 720]}
+                  sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
+                  format="webp"
+                  quality={82}
+                />
+              )
+            )}
+          </div>
+          <div class="medium-body">
+            <div class="medium-title-row">
+              <h2>{medium.label}</h2>
+              <span class="pill">{medium.artworks.length} pieces</span>
+            </div>
+            <p class="muted">{medium.description}</p>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .intro {
+    max-width: 60ch;
+    font-size: 1.04rem;
+  }
+
+  .medium-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .medium-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .medium-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .medium-cover {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--bg-subtle);
+  }
+
+  .medium-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.28s ease;
+  }
+
+  .medium-card:hover .medium-cover img {
+    transform: scale(1.03);
+  }
+
+  .medium-body {
+    padding: 1.15rem 1.25rem 1.35rem;
+  }
+
+  .medium-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .medium-title-row h2 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  .medium-body p {
+    margin: 0;
+    font-size: 0.93rem;
+  }
+</style>

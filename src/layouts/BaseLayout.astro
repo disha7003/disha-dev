@@ -1,0 +1,178 @@
+---
+import '../styles/global.css';
+import { SITE, url } from '../config/site';
+import { ART_MEDIUMS } from '../data/art';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: 'home' | 'blog' | 'art' | 'books' | 'coaching' | 'contact';
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  activeNav,
+} = Astro.props;
+
+const pageTitle = title === SITE.title ? title : `${title} — ${SITE.name}`;
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href={url('/favicon.png')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={url('/')} class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Disha</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Main navigation">
+          <a href={url('/')} class:list={['nav-link', { active: activeNav === 'home' }]}>
+            Home
+          </a>
+          <a href={url('/blog/')} class:list={['nav-link', { active: activeNav === 'blog' }]}>
+            Blog
+          </a>
+
+          <div class="nav-dropdown">
+            <a href={url('/art/')} class:list={['nav-trigger', { active: activeNav === 'art' }]}>
+              Art
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href={url('/art/')}>All Mediums</a>
+              <div class="nav-dropdown-divider"></div>
+              {ART_MEDIUMS.map((m) => (
+                <a
+                  href={url(`/art/${m.slug}/`)}
+                  class:list={[{ active: currentPath.includes(`/art/${m.slug}`) }]}
+                >
+                  {m.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="nav-dropdown">
+            <a href={url('/books/')} class:list={['nav-trigger', { active: activeNav === 'books' }]}>
+              Books
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href={url('/books/reviews/')}>Reviews</a>
+              <a href={url('/books/summaries/')}>Summaries</a>
+              <a href={url('/books/currently-writing/')}>Currently Writing</a>
+            </div>
+          </div>
+
+          <a href={url('/coaching/')} class:list={['nav-link', { active: activeNav === 'coaching' }]}>
+            Coaching
+          </a>
+
+          <!-- TODO: Update public/disha_resume.pdf (and legacy copy) when refreshing your CV -->
+          <a
+            href={url(SITE.links.cv)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link"
+          >
+            CV
+          </a>
+
+          <a href={url('/contact/')} class:list={['nav-link', { active: activeNav === 'contact' }]}>
+            Contact
+          </a>
+        </nav>
+
+        <button
+          class="mobile-toggle"
+          id="mobile-nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-menu"
+        >
+          <span>Menu</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-menu" id="mobile-nav-menu" aria-label="Mobile navigation">
+        <div class="mobile-menu-group">
+          <a href={url('/')}>Home</a>
+          <a href={url('/blog/')}>Blog</a>
+          <a href={url('/coaching/')}>Coaching</a>
+          <a href={url(SITE.links.cv)} target="_blank" rel="noopener noreferrer">CV</a>
+          <a href={url('/contact/')}>Contact</a>
+        </div>
+
+        <div class="mobile-menu-group">
+          <div class="mobile-menu-heading">Art</div>
+          <a href={url('/art/')}>All Art</a>
+          {ART_MEDIUMS.map((m) => (
+            <a href={url(`/art/${m.slug}/`)}>{m.label}</a>
+          ))}
+        </div>
+
+        <div class="mobile-menu-group">
+          <div class="mobile-menu-heading">Books</div>
+          <a href={url('/books/reviews/')}>Reviews</a>
+          <a href={url('/books/summaries/')}>Summaries</a>
+          <a href={url('/books/currently-writing/')}>Currently Writing</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          &copy; {new Date().getFullYear()} {SITE.name}. Made quietly with Astro.
+        </div>
+        <div class="footer-links">
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={SITE.links.goodreads} target="_blank" rel="noopener noreferrer">Goodreads</a>
+          <a href={url('/#updates')}>Occasional notes</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById('mobile-nav-toggle');
+      const menu = document.getElementById('mobile-nav-menu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', () => {
+          const isOpen = menu.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    </script>
+  </body>
+</html>
