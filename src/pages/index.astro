@@ -6,7 +6,6 @@ import Testimonials from '../components/Testimonials.astro';
 import UpdatesForm from '../components/UpdatesForm.astro';
 import { SITE, url } from '../config/site';
 import portraitImg from '../assets/home/disha-portrait.jpeg';
-import yumiImg from '../assets/home/yumi-heybrook-ridge.jpg';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -32,11 +31,12 @@ const formatDate = (date: Date) =>
     <div class="hero-intro">
       <span class="eyebrow">Welcome</span>
       <h1>Hi, I’m Disha.</h1>
-      <!-- TODO: Review and personalize intro summary & full bio copy below -->
+      <!-- TODO: Review and personalize intro summary -->
       <p class="lead">
         An engineer, 1:1 coach &amp; mentor, and everyday maker — usually somewhere between helping
         people navigate growth, painting watercolors, reading on my Kindle, brewing coffee, and
-        walking with my pup Yumi.
+        walking with my pup Yumi.{' '}
+        <a href={url('/blog/a-little-about-me/')} class="story-link">A little about me &rarr;</a>
       </p>
 
       <div class="btn-row">
@@ -61,74 +61,6 @@ const formatDate = (date: Date) =>
           </svg>
         </a>
       </div>
-    </div>
-  </section>
-
-  <!-- TODO: Review and update full personal bio migrated from WordPress -->
-  <section class="bio-section">
-    <div class="bio-grid">
-      <div class="bio-text">
-        <h2>A little about me</h2>
-        <p>
-          Hi! I’m Disha, an engineer and a lifelong learner. My story begins in a quiet town in
-          India where I spent my growing years before moving to the city to pursue higher education.
-          This shift from a small-town classroom to a bustling city campus instilled in me an
-          enduring love for exploration, adaptation, and the thrill of learning — whether it is
-          dissecting algorithms, diving into philosophy, or satisfying my insatiable curiosity about
-          how things work.
-        </p>
-        <p>
-          When I’m not coding or experimenting with algorithms, you’ll find me with my pup, Yumi, a
-          freshly brewed coffee in hand, and a book (my Kindle goes everywhere with me!). “Create
-          everyday” is my mantra — from painting watercolor landscapes, melting wax for encaustic
-          art, carving rubber stamps, or more recently tattoo art practice. I’ve also channeled this
-          energy into writing, completing a 52k-word manuscript during NaNoWriMo 2023.
-        </p>
-
-        <details class="bio-more">
-          <summary>Read more about my story</summary>
-          <div class="bio-more-body">
-            <p>
-              Life, for me, is about balance (which I struggle with most days). Mornings begin with
-              silence (no alarms!) and the ritual of grinding beans for my first cup of coffee,
-              while evenings wind down with yoga and meditation. I love being outdoors — walking
-              around, hiking trails, skiing green slopes, biking, or swimming — and finding rhythm
-              strumming a ukulele with friends.
-            </p>
-            <p>
-              Health struggles, including a years-long battle with stomach issues and ongoing
-              allergy challenges, taught me resilience. Through dietary shifts guided by Luke
-              Coutinho’s team (Thank you Sarmishtha!), I reclaimed my well-being, a journey that
-              solidified my belief in mindful living and clean eating. Now, I’m passionate about
-              empowering others — whether mentoring emerging talent, volunteering with Books to
-              Prisoners (sending books to incarcerated individuals), or sharing insights through my
-              blog.
-            </p>
-            <p>
-              None of this would be possible without the unwavering support of my partner, who
-              embraces every quirk, curiosity, and kitchen experiment. Together, we believe in
-              building a life that blends purpose, creativity, and kindness — one day, one project,
-              and one wag of Yumi’s tail at a time.
-            </p>
-            <p>
-              Let’s connect! Whether you’re here for tech insights, book recommendations, or a chat
-              about AI, I’m thrilled to have you along for the journey.
-            </p>
-          </div>
-        </details>
-      </div>
-
-      <figure class="yumi-card">
-        <Image
-          src={yumiImg}
-          alt="Yumi on a hike at Heybrook Ridge"
-          widths={[360, 640]}
-          sizes="(max-width: 768px) 100vw, 300px"
-          format="webp"
-          quality={84}
-        />
-        <figcaption>Pup tax — Yumi on our hike to Heybrook Ridge.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -165,7 +97,7 @@ const formatDate = (date: Date) =>
     grid-template-columns: 180px 1fr;
     gap: 2.25rem;
     align-items: center;
-    padding-bottom: 2.75rem;
+    padding-bottom: 2.5rem;
     border-bottom: 1px solid var(--border);
   }
 
@@ -185,71 +117,9 @@ const formatDate = (date: Date) =>
     margin-bottom: 0;
   }
 
-  .bio-section {
-    margin-top: 2.75rem;
-  }
-
-  .bio-grid {
-    display: grid;
-    grid-template-columns: 1fr 290px;
-    gap: 2.5rem;
-    align-items: start;
-  }
-
-  .bio-text {
-    font-size: 1.01rem;
-  }
-
-  .bio-more {
-    margin-top: 0.75rem;
-  }
-
-  .bio-more summary {
-    cursor: pointer;
-    font-weight: 500;
-    color: var(--accent);
-    list-style: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
-
-  .bio-more summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .bio-more summary::after {
-    content: '↓';
-    font-size: 0.9em;
-    transition: transform 0.16s ease;
-  }
-
-  .bio-more[open] summary::after {
-    transform: rotate(180deg);
-  }
-
-  .bio-more-body {
-    margin-top: 1.15rem;
-  }
-
-  .yumi-card {
-    margin: 0;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .yumi-card img {
-    width: 100%;
-    height: auto;
-  }
-
-  .yumi-card figcaption {
-    padding: 0.8rem 1rem;
-    font-size: 0.88rem;
-    color: var(--ink-muted);
+  .story-link {
+    white-space: nowrap;
+    font-size: 0.98rem;
   }
 
   .post-list {
@@ -306,14 +176,6 @@ const formatDate = (date: Date) =>
     .portrait {
       width: 132px;
       height: 132px;
-    }
-
-    .bio-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .yumi-card {
-      max-width: 340px;
     }
   }
 </style>
