@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Testimonials from '../components/Testimonials.astro';
 import UpdatesForm from '../components/UpdatesForm.astro';
 import { SITE, url } from '../config/site';
 import portraitImg from '../assets/home/disha-portrait.jpeg';
@@ -130,6 +131,8 @@ const formatDate = (date: Date) =>
       </figure>
     </div>
   </section>
+
+  <Testimonials />
 
   <section class="section">
     <div class="section-header">

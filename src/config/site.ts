@@ -12,6 +12,7 @@ export const SITE = {
       'https://www.goodreads.com/review/list/9883969-disha?shelf=blog',
     // TODO: Review mentorship link & copy before updating
     mentorship: 'https://adplist.org/mentors/disha',
+    coachingBooking: 'https://calendar.app.google/aBp7ruFmnsadC2Wg9',
     coachingCalendar:
       'https://calendar.google.com/calendar/appointments/AcZssZ2HUb9S6li09yTHMaNJ5zIkCLXR4JU9Qt7c4ZI=',
     coachingEmbed:

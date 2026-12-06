@@ -1,25 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { SITE, url } from '../config/site';
 ---
 
 <BaseLayout
   title="Coaching"
-  description="1:1 coaching and mentoring sessions with Disha — browse available session types and book a time directly."
+  description="1:1 coaching and mentoring sessions with Disha — browse available session types, read mentee reviews, and book a time directly."
   activeNav="coaching"
 >
   <header class="page-header">
     <span class="eyebrow">Work with me</span>
     <h1>1:1 Coaching</h1>
-    <!-- TODO: Personalize this intro with your specific coaching focus areas, who it's for, and what to expect -->
+    <!-- TODO: Personalize these coaching focus areas if you want to highlight specific sessions -->
     <p class="muted intro">
-      I offer 1:1 coaching and mentoring sessions. Pick a session type and time that works for you
-      below, or open the booking page directly in Google Calendar.
+      I offer 1:1 coaching and mentoring focused on navigating tech &amp; AI careers, structuring
+      projects and interviews for science roles, building confidence in meetings, and thoughtful
+      personal growth.
     </p>
 
     <div class="btn-row">
       <a
-        href={SITE.links.coachingCalendar}
+        href={SITE.links.coachingBooking}
         target="_blank"
         rel="noopener noreferrer"
         class="btn btn-primary"
@@ -35,15 +37,23 @@ import { SITE, url } from '../config/site';
           />
         </svg>
       </a>
-      <a href={url('/contact/')} class="btn btn-secondary">Have a question first?</a>
+      <a
+        href={SITE.links.mentorship}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-secondary"
+      >
+        1:1 Mentoring on ADPList
+      </a>
+      <a href={url('/contact/')} class="btn btn-secondary">Ask a question</a>
     </div>
   </header>
 
   <section class="calendar-section" aria-labelledby="schedule-heading">
     <div class="section-header">
       <h2 id="schedule-heading">Available sessions &amp; times</h2>
-      <a href={SITE.links.coachingCalendar} target="_blank" rel="noopener noreferrer">
-        Open full calendar &rarr;
+      <a href={SITE.links.coachingBooking} target="_blank" rel="noopener noreferrer">
+        Open booking page &rarr;
       </a>
     </div>
 
@@ -58,21 +68,13 @@ import { SITE, url } from '../config/site';
     </div>
     <p class="form-note">
       If the embedded calendar doesn’t load in your browser, you can{' '}
-      <a href={SITE.links.coachingCalendar} target="_blank" rel="noopener noreferrer">
+      <a href={SITE.links.coachingBooking} target="_blank" rel="noopener noreferrer">
         book directly on Google Calendar
       </a>.
     </p>
   </section>
 
-  <!-- TODO: Remove or update this ADPList note if Google Calendar has fully replaced ADPList mentoring -->
-  <section class="mentorship-note card">
-    <h3>Looking for ADPList mentorship?</h3>
-    <p class="muted">
-      You can also view my mentoring profile on{' '}
-      <a href={SITE.links.mentorship} target="_blank" rel="noopener noreferrer">ADPList</a>, or
-      email me directly at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
-    </p>
-  </section>
+  <Testimonials heading="What mentees say" />
 </BaseLayout>
 
 <style>
@@ -81,7 +83,7 @@ import { SITE, url } from '../config/site';
   }
 
   .intro {
-    max-width: 60ch;
+    max-width: 62ch;
     font-size: 1.06rem;
     margin-bottom: 0;
   }
@@ -101,19 +103,6 @@ import { SITE, url } from '../config/site';
     min-height: 680px;
     border: 0;
     display: block;
-  }
-
-  .mentorship-note {
-    margin-top: 2.5rem;
-    background: var(--bg-subtle);
-  }
-
-  .mentorship-note h3 {
-    margin-bottom: 0.4rem;
-  }
-
-  .mentorship-note p {
-    margin-bottom: 0;
   }
 
   @media (max-width: 640px) {

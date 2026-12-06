@@ -1,0 +1,100 @@
+---
+import { SITE } from '../config/site';
+
+interface Testimonial {
+  quote: string;
+  author: string;
+  role: string;
+}
+
+// Excerpts from Disha's public ADPList reviews (https://adplist.org/mentors/disha)
+const testimonials: Testimonial[] = [
+  {
+    quote:
+      "I think people already share much of the technical side here. But, Disha's genuine desire to help, her way of understanding and feel people's struggle, and the specificity of advice are the things that conclude the overall experience + inspire me to give back as well.",
+    author: 'Patrick Amadeus',
+    role: 'PhD Student at MBZUAI',
+  },
+  {
+    quote:
+      'Disha was really friendly and warm. She understood my concerns and gave me valuable advice on how to tackle some of my anxiety in meetings. I would love to meet with her again.',
+    author: 'Twyla Newton',
+    role: 'Supervisor',
+  },
+  {
+    quote: 'The feedback was right on point and really helpful.',
+    author: 'Dheeraj Singh',
+    role: 'Senior Data Scientist',
+  },
+];
+
+interface Props {
+  heading?: string;
+}
+
+const { heading = 'Kind words from mentees' } = Astro.props;
+---
+
+<section class="section" aria-labelledby="testimonials-heading">
+  <div class="section-header">
+    <h2 id="testimonials-heading">{heading}</h2>
+    <a href={SITE.links.mentorship} target="_blank" rel="noopener noreferrer">
+      More on ADPList &rarr;
+    </a>
+  </div>
+
+  <div class="testimonial-grid">
+    {testimonials.map((t) => (
+      <figure class="testimonial-card card">
+        <blockquote>“{t.quote}”</blockquote>
+        <figcaption>
+          <span class="author">{t.author}</span>
+          <span class="role">{t.role}</span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .testimonial-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.15rem;
+  }
+
+  .testimonial-card blockquote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.04rem;
+    line-height: 1.62;
+    color: var(--ink);
+  }
+
+  .testimonial-card figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .testimonial-card .author {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .testimonial-card .role {
+    font-size: 0.83rem;
+    color: var(--ink-soft);
+  }
+</style>
