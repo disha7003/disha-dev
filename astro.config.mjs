@@ -8,7 +8,7 @@ import { defineConfig } from 'astro/config';
 // 2. Right before custom-domain cutover to https://disha.dev/:
 //    Set PREVIEW_BASE = '' and create `public/CNAME` containing `disha.dev`
 // ============================================================================
-const PREVIEW_BASE = '/disha-dev';
+const PREVIEW_BASE = '';
 
 const dest = (path) => (PREVIEW_BASE ? `${PREVIEW_BASE}${path}` : path);
 
