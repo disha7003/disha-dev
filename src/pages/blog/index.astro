@@ -57,18 +57,6 @@ const formatDate = (date: Date) =>
   <div class="blog-grid">
     {posts.map((post) => (
       <article class:list={['blog-card', { 'no-thumb': !post.coverImage }]}>
-        {post.coverImage && (
-          <a href={post.href} class="blog-thumb">
-            <Image
-              src={post.coverImage}
-              alt={post.coverAlt}
-              widths={[320, 560]}
-              sizes="(max-width: 720px) 100vw, 220px"
-              format="webp"
-              quality={82}
-            />
-          </a>
-        )}
         <div class="blog-card-body">
           <div class="blog-meta">
             <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate)}</time>
@@ -99,6 +87,18 @@ const formatDate = (date: Date) =>
             {post.external ? 'Read on Substack →' : 'Read essay →'}
           </a>
         </div>
+        {post.coverImage && (
+          <a href={post.href} class="blog-thumb">
+            <Image
+              src={post.coverImage}
+              alt={post.coverAlt}
+              widths={[320, 560]}
+              sizes="(max-width: 720px) 100vw, 190px"
+              format="webp"
+              quality={82}
+            />
+          </a>
+        )}
       </article>
     ))}
   </div>
@@ -123,20 +123,19 @@ const formatDate = (date: Date) =>
 
   .blog-card {
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 1fr 190px;
     gap: 1.5rem;
     align-items: center;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    padding: 1.25rem;
+    padding: 1.45rem 1.55rem;
     box-shadow: var(--shadow-sm);
     transition: border-color 0.16s ease, box-shadow 0.16s ease;
   }
 
   .blog-card.no-thumb {
     grid-template-columns: 1fr;
-    padding: 1.45rem 1.55rem;
   }
 
   .blog-card:hover {

@@ -6,8 +6,10 @@ interface Props {
 }
 
 const { compact = false } = Astro.props;
-const formUrl = SITE.forms.updatesGoogleForm;
-const mailtoFallback = `mailto:${SITE.email}?subject=${encodeURIComponent('Stay in the loop — Occasional notes')}&body=${encodeURIComponent('Hi Disha, please add me to your Occasional notes list!')}`;
+// Uses your Google Form once set in src/config/site.ts, or links directly to your Substack subscribe page
+const subscribeUrl =
+  SITE.forms.updatesGoogleForm || `${SITE.links.substackPublication}/subscribe`;
+const buttonLabel = SITE.forms.updatesGoogleForm ? 'Join the list' : 'Subscribe on Substack';
 ---
 
 <section id="updates" class:list={['updates-card', { compact }]} aria-labelledby="updates-heading">
@@ -21,15 +23,14 @@ const mailtoFallback = `mailto:${SITE.email}?subject=${encodeURIComponent('Stay 
     </div>
 
     <div class="updates-action">
-      {formUrl ? (
-        <a href={formUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          Join the list
-        </a>
-      ) : (
-        <a href={mailtoFallback} class="btn btn-primary">
-          Join via email
-        </a>
-      )}
+      <a
+        href={subscribeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary"
+      >
+        {buttonLabel}
+      </a>
     </div>
   </div>
 </section>

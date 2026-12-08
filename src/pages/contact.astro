@@ -51,6 +51,9 @@ const contactFormUrl = SITE.forms.contactGoogleForm;
             <a href={`mailto:${SITE.email}`} class="btn btn-primary">
               Email {SITE.email}
             </a>
+            <button type="button" class="btn btn-secondary" data-copy-email={SITE.email}>
+              Copy email
+            </button>
           </div>
         </>
       )}
@@ -91,6 +94,25 @@ const contactFormUrl = SITE.forms.contactGoogleForm;
     </aside>
   </div>
 </BaseLayout>
+
+<script>
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.copyEmail || '';
+      try {
+        await navigator.clipboard.writeText(email);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = orig;
+        }, 2000);
+      } catch {
+        // Fallback if clipboard API unavailable
+      }
+    });
+  }
+</script>
 
 <style>
   .page-header {
