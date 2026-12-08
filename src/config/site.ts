@@ -10,6 +10,9 @@ export const SITE = {
     goodreads: 'https://www.goodreads.com/user/show/9883969-disha',
     goodreadsBlogShelf:
       'https://www.goodreads.com/review/list/9883969-disha?shelf=blog',
+    substack: 'https://substack.com/@disha7003',
+    substackPublication: 'https://dishakay.substack.com',
+    substackFeed: 'https://dishakay.substack.com/feed',
     mentorship: 'https://adplist.org/mentors/disha',
     // Direct "One-time coaching" Google Calendar schedule
     coachingOneTimeUrl: 'https://calendar.app.google/aBp7ruFmnsadC2Wg9',

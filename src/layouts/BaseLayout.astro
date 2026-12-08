@@ -26,7 +26,7 @@ const currentPath = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href={url('/favicon.png')} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -97,10 +97,6 @@ const currentPath = Astro.url.pathname;
           >
             CV
           </a>
-
-          <a href={url('/contact/')} class:list={['nav-link', { active: activeNav === 'contact' }]}>
-            Contact
-          </a>
         </nav>
 
         <button
@@ -123,7 +119,6 @@ const currentPath = Astro.url.pathname;
           <a href={url('/blog/')}>Blog</a>
           <a href={url('/coaching/')}>Coaching</a>
           <a href={url(SITE.links.cv)} target="_blank" rel="noopener noreferrer">CV</a>
-          <a href={url('/contact/')}>Contact</a>
         </div>
 
         <div class="mobile-menu-group">
@@ -155,8 +150,10 @@ const currentPath = Astro.url.pathname;
           &copy; {new Date().getFullYear()} {SITE.name}. Made quietly with Astro.
         </div>
         <div class="footer-links">
+          <a href={url('/contact/')}>Contact</a>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={SITE.links.substack} target="_blank" rel="noopener noreferrer">Substack</a>
           <a href={SITE.links.goodreads} target="_blank" rel="noopener noreferrer">Goodreads</a>
           <a href={url('/#updates')}>Occasional notes</a>
         </div>

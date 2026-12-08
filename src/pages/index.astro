@@ -5,11 +5,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Testimonials from '../components/Testimonials.astro';
 import UpdatesForm from '../components/UpdatesForm.astro';
 import { ART_MEDIUMS } from '../data/art';
+import { getSubstackPosts } from '../data/substack';
 import { SITE, getReadingTime, url } from '../config/site';
 import portraitImg from '../assets/home/disha-portrait.jpeg';
 
-const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+const localPosts = (await getCollection('blog')).map((post) => ({
+  title: post.data.title,
+  description: post.data.description,
+  pubDate: post.data.pubDate,
+  category: post.data.category,
+  href: url(`/blog/${post.id}/`),
+  readingTime: getReadingTime(post.body),
+  external: false,
+}));
+
+const substackPosts = (await getSubstackPosts()).map((post) => ({
+  title: post.title,
+  description: post.description,
+  pubDate: post.pubDate,
+  category: post.category,
+  href: post.url,
+  readingTime: 'Substack',
+  external: true,
+}));
+
+const posts = [...localPosts, ...substackPosts]
+  .sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf())
   .slice(0, 4);
 
 // Curated 4-piece visual preview across key mediums for the Home studio strip
@@ -64,6 +85,47 @@ const formatDate = (date: Date) =>
     </div>
   </section>
 
+  <Testimonials showCta />
+
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Writing</span>
+        <h2>Recent posts</h2>
+      </div>
+      <a href={url('/blog/')}>All posts &rarr;</a>
+    </div>
+
+    <div class="post-list">
+      {posts.map((post) => (
+        <article class="post-row">
+          <div class="post-meta">
+            <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate)}</time>
+            {!post.external && (
+              <>
+                <span aria-hidden="true">&middot;</span>
+                <span>{post.readingTime}</span>
+              </>
+            )}
+            <span class="pill">{post.category}</span>
+          </div>
+          <h3>
+            <a
+              href={post.href}
+              target={post.external ? '_blank' : undefined}
+              rel={post.external ? 'noopener noreferrer' : undefined}
+            >
+              {post.title}
+            </a>
+          </h3>
+          <p class="muted">{post.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <UpdatesForm />
+
   <section class="section" aria-labelledby="studio-heading">
     <div class="section-header">
       <div>
@@ -92,37 +154,6 @@ const formatDate = (date: Date) =>
       ))}
     </div>
   </section>
-
-  <Testimonials showCta />
-
-  <section class="section">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">Writing</span>
-        <h2>Recent posts</h2>
-      </div>
-      <a href={url('/blog/')}>All posts &rarr;</a>
-    </div>
-
-    <div class="post-list">
-      {posts.map((post) => (
-        <article class="post-row">
-          <div class="post-meta">
-            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-            <span aria-hidden="true">&middot;</span>
-            <span>{getReadingTime(post.body)}</span>
-            <span class="pill">{post.data.category}</span>
-          </div>
-          <h3>
-            <a href={url(`/blog/${post.id}/`)}>{post.data.title}</a>
-          </h3>
-          <p class="muted">{post.data.description}</p>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <UpdatesForm />
 </BaseLayout>
 
 <style>
