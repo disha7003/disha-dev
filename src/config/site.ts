@@ -22,9 +22,13 @@ export const SITE = {
     cv: '/disha_resume.pdf',
   },
   forms: {
-    // TODO: Paste your Google Form URL for "Occasional notes / Stay in the loop"
-    updatesGoogleForm: '',
-    // TODO: Optional — paste a Google Form URL for Contact (falls back cleanly to email if empty)
+    // Google Form -> Google Sheet backend for "Occasional notes / Stay in the loop"
+    updatesGoogleFormAction:
+      'https://docs.google.com/forms/d/e/1FAIpQLSfMB2zqInUWjN-cbFcK1zNZ31ofvAVO6JrSMy_YEaT4AL_4rQ/formResponse',
+    updatesGoogleFormEmailEntry: 'entry.1876718644',
+    updatesGoogleFormViewUrl:
+      'https://docs.google.com/forms/d/e/1FAIpQLSfMB2zqInUWjN-cbFcK1zNZ31ofvAVO6JrSMy_YEaT4AL_4rQ/viewform',
+    // Optional — paste a Google Form URL for Contact (falls back cleanly to email if empty)
     contactGoogleForm: '',
   },
 } as const;
