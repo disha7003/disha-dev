@@ -2,18 +2,25 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import UpdatesForm from '../../components/UpdatesForm.astro';
-import { url } from '../../config/site';
+import { getReadingTime, url } from '../../config/site';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map((post) => ({
+  const posts = (await getCollection('blog')).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+  return posts.map((post, idx) => ({
     params: { slug: post.id },
-    props: { post },
+    props: {
+      post,
+      newerPost: idx > 0 ? posts[idx - 1] : null,
+      olderPost: idx < posts.length - 1 ? posts[idx + 1] : null,
+    },
   }));
 }
 
-const { post } = Astro.props;
+const { post, newerPost, olderPost } = Astro.props;
 const { Content } = await render(post);
+const readingTime = getReadingTime(post.body);
 
 const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
   year: 'numeric',
@@ -31,6 +38,8 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
     <header class="post-header">
       <div class="post-meta">
         <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+        <span aria-hidden="true">&middot;</span>
+        <span>{readingTime}</span>
         <span class="pill">{post.data.category}</span>
       </div>
       <h1>{post.data.title}</h1>
@@ -47,6 +56,25 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
           <span class="pill">#{tag}</span>
         ))}
       </footer>
+    )}
+
+    {(olderPost || newerPost) && (
+      <nav class="post-pager" aria-label="More posts">
+        {olderPost ? (
+          <a href={url(`/blog/${olderPost.id}/`)} class="pager-card">
+            <span class="pager-label">&larr; Previous</span>
+            <span class="pager-title">{olderPost.data.title}</span>
+          </a>
+        ) : (
+          <div />
+        )}
+        {newerPost && (
+          <a href={url(`/blog/${newerPost.id}/`)} class="pager-card pager-next">
+            <span class="pager-label">Next &rarr;</span>
+            <span class="pager-title">{newerPost.data.title}</span>
+          </a>
+        )}
+      </nav>
     )}
 
     <UpdatesForm compact />
@@ -67,8 +95,9 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
 
   .post-meta {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.6rem;
     font-size: 0.88rem;
     color: var(--ink-soft);
     margin-bottom: 0.75rem;
@@ -87,5 +116,56 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
     margin-top: 2.5rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--border);
+  }
+
+  .post-pager {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 2.25rem;
+  }
+
+  .pager-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .pager-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pager-next {
+    text-align: right;
+  }
+
+  .pager-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+
+  .pager-title {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .post-pager {
+      grid-template-columns: 1fr;
+    }
+
+    .pager-next {
+      text-align: left;
+    }
   }
 </style>

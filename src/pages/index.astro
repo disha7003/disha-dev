@@ -4,12 +4,24 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Testimonials from '../components/Testimonials.astro';
 import UpdatesForm from '../components/UpdatesForm.astro';
-import { SITE, url } from '../config/site';
+import { ART_MEDIUMS } from '../data/art';
+import { SITE, getReadingTime, url } from '../config/site';
 import portraitImg from '../assets/home/disha-portrait.jpeg';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+
+// Curated 4-piece visual preview across key mediums for the Home studio strip
+const featuredSlugs = ['watercolor', 'block-print', 'acrylic', 'digital'];
+const featuredArt = featuredSlugs
+  .map((slug) => ART_MEDIUMS.find((m) => m.slug === slug))
+  .filter((m): m is NonNullable<typeof m> => Boolean(m && m.artworks[0]))
+  .map((m) => ({
+    slug: m.slug,
+    label: m.label,
+    piece: m.artworks[0],
+  }));
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -39,15 +51,7 @@ const formatDate = (date: Date) =>
       </p>
 
       <div class="btn-row">
-        <!-- TODO: Review coaching details on src/pages/coaching.astro -->
-        <a href={url('/coaching/')} class="btn btn-primary">
-          1:1 Coaching
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-
-        <!-- TODO: Review 1:1 Mentoring link (ADPList) in src/config/site.ts -->
+        <a href={url('/coaching/')} class="btn btn-primary">1:1 Coaching</a>
         <a
           href={SITE.links.mentorship}
           target="_blank"
@@ -55,19 +59,48 @@ const formatDate = (date: Date) =>
           class="btn btn-secondary"
         >
           1:1 Mentoring
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M4.5 9.5L9.5 4.5M9.5 4.5H5.5M9.5 4.5V8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
         </a>
       </div>
     </div>
   </section>
 
-  <Testimonials />
+  <section class="section" aria-labelledby="studio-heading">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Create everyday</span>
+        <h2 id="studio-heading">From the studio</h2>
+      </div>
+      <a href={url('/art/')}>All 6 mediums &rarr;</a>
+    </div>
+
+    <div class="studio-grid">
+      {featuredArt.map(({ slug, label, piece }) => (
+        <a href={url(`/art/${slug}/`)} class="studio-card">
+          <div class="studio-frame">
+            <Image
+              src={piece.image}
+              alt={piece.alt}
+              widths={[320, 560]}
+              sizes="(max-width: 640px) 50vw, 25vw"
+              format="webp"
+              quality={82}
+              loading="lazy"
+            />
+          </div>
+          <span class="studio-label">{label}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <Testimonials showCta />
 
   <section class="section">
     <div class="section-header">
-      <h2>Recent writing</h2>
+      <div>
+        <span class="eyebrow">Writing</span>
+        <h2>Recent posts</h2>
+      </div>
       <a href={url('/blog/')}>All posts &rarr;</a>
     </div>
 
@@ -76,6 +109,8 @@ const formatDate = (date: Date) =>
         <article class="post-row">
           <div class="post-meta">
             <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            <span aria-hidden="true">&middot;</span>
+            <span>{getReadingTime(post.body)}</span>
             <span class="pill">{post.data.category}</span>
           </div>
           <h3>
@@ -121,6 +156,55 @@ const formatDate = (date: Date) =>
     font-size: 0.98rem;
   }
 
+  .studio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .studio-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .studio-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+    color: var(--accent);
+  }
+
+  .studio-frame {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--bg-subtle);
+  }
+
+  .studio-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.28s ease;
+  }
+
+  .studio-card:hover .studio-frame img {
+    transform: scale(1.04);
+  }
+
+  .studio-label {
+    padding: 0.6rem 0.85rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
   .post-list {
     display: grid;
     gap: 1.25rem;
@@ -141,8 +225,9 @@ const formatDate = (date: Date) =>
 
   .post-meta {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.6rem;
     font-size: 0.85rem;
     color: var(--ink-soft);
     margin-bottom: 0.4rem;
@@ -175,6 +260,10 @@ const formatDate = (date: Date) =>
     .portrait {
       width: 132px;
       height: 132px;
+    }
+
+    .studio-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 </style>

@@ -6,55 +6,34 @@ interface Props {
 }
 
 const { compact = false } = Astro.props;
-const isPlaceholder = SITE.forms.updatesAction.includes('YOUR_');
+const formUrl = SITE.forms.updatesGoogleForm;
+const mailtoFallback = `mailto:${SITE.email}?subject=${encodeURIComponent('Stay in the loop — Occasional notes')}&body=${encodeURIComponent('Hi Disha, please add me to your Occasional notes list!')}`;
 ---
 
 <section id="updates" class:list={['updates-card', { compact }]} aria-labelledby="updates-heading">
-  <div class="updates-copy">
-    <span class="eyebrow">Occasional notes</span>
-    <h2 id="updates-heading">Get notified when I write</h2>
-    <p class="muted">
-      No cadence, no clutter — just a quiet note in your inbox whenever I publish a new essay,
-      book summary, or art series. Unsubscribe anytime.
-    </p>
+  <div class="updates-inner">
+    <div class="updates-copy">
+      <span class="eyebrow">Occasional notes</span>
+      <h2 id="updates-heading">Stay in the loop</h2>
+      <p class="muted">
+        No cadence, no clutter — just a quiet note in your inbox whenever I publish a new essay,
+        book summary, or art series.
+      </p>
+    </div>
+
+    <div class="updates-action">
+      {formUrl ? (
+        <a href={formUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Join the list
+        </a>
+      ) : (
+        <a href={mailtoFallback} class="btn btn-primary">
+          Join via email
+        </a>
+      )}
+    </div>
   </div>
-
-  <!-- TODO: Replace SITE.forms.updatesAction in src/config/site.ts with your Buttondown (or Formspree) endpoint -->
-  <form
-    class="updates-form"
-    action={SITE.forms.updatesAction}
-    method="post"
-    data-placeholder={String(isPlaceholder)}
-  >
-    <label for="updates-email" class="sr-only">Email address</label>
-    <input
-      id="updates-email"
-      type="email"
-      name="email"
-      placeholder="you@example.com"
-      required
-      class="form-input"
-      autocomplete="email"
-    />
-    <button type="submit" class="btn btn-primary">Subscribe</button>
-  </form>
-  <p class="form-note updates-status" aria-live="polite"></p>
 </section>
-
-<script>
-  document.querySelectorAll<HTMLFormElement>('.updates-form').forEach((form) => {
-    form.addEventListener('submit', (event) => {
-      if (form.dataset.placeholder === 'true') {
-        event.preventDefault();
-        const status = form.parentElement?.querySelector('.updates-status');
-        if (status) {
-          status.textContent =
-            'Signup endpoint not connected yet — add your Buttondown or Formspree URL in src/config/site.ts.';
-        }
-      }
-    });
-  });
-</script>
 
 <style>
   .updates-card {
@@ -70,35 +49,24 @@ const isPlaceholder = SITE.forms.updatesAction.includes('YOUR_');
     margin-top: 2.5rem;
   }
 
+  .updates-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
   .updates-copy h2 {
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.4rem;
   }
 
   .updates-copy p {
-    max-width: 56ch;
-    margin-bottom: 1.25rem;
+    max-width: 54ch;
+    margin-bottom: 0;
   }
 
-  .updates-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem;
-    max-width: 480px;
-  }
-
-  .updates-form .form-input {
-    flex: 1 1 240px;
-  }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+  .updates-action {
+    flex-shrink: 0;
   }
 </style>

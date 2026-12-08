@@ -2,71 +2,58 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
 
-const isPlaceholder = SITE.forms.contactAction.includes('YOUR_');
+const contactFormUrl = SITE.forms.contactGoogleForm;
 ---
 
 <BaseLayout
   title="Contact"
-  description="Get in touch with Disha via email, LinkedIn, Goodreads, or the contact form."
+  description="Get in touch with Disha via email, LinkedIn, Goodreads, or ADPList."
   activeNav="contact"
 >
   <header class="page-header">
     <span class="eyebrow">Say hello</span>
     <h1>Contact</h1>
     <p class="muted intro">
-      Whether you want to chat about tech, books, art, beta reading, or just say hi — feel free to
-      send a note below or reach out directly.
+      Whether you want to chat about tech, books, art, beta reading, or coaching — I’d love to hear
+      from you.
     </p>
   </header>
 
   <div class="contact-grid">
     <section class="card">
       <h2>Send a message</h2>
-      <!-- TODO: Replace SITE.forms.contactAction in src/config/site.ts with your Formspree endpoint -->
-      <form
-        id="contact-form"
-        action={SITE.forms.contactAction}
-        method="POST"
-        data-placeholder={String(isPlaceholder)}
-      >
-        <div class="form-field">
-          <label for="contact-name">Name</label>
-          <input
-            id="contact-name"
-            type="text"
-            name="name"
-            required
-            class="form-input"
-            autocomplete="name"
-          />
-        </div>
-
-        <div class="form-field">
-          <label for="contact-email">Email</label>
-          <input
-            id="contact-email"
-            type="email"
-            name="email"
-            required
-            class="form-input"
-            autocomplete="email"
-          />
-        </div>
-
-        <div class="form-field">
-          <label for="contact-message">Message</label>
-          <textarea
-            id="contact-message"
-            name="message"
-            required
-            class="form-textarea"
-            placeholder="What's on your mind?"
-          ></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary">Send message</button>
-        <p class="form-note" id="contact-status" aria-live="polite"></p>
-      </form>
+      {contactFormUrl ? (
+        <>
+          <p class="muted">
+            Drop a quick note using the form below and I’ll get back to you soon.
+          </p>
+          <div class="btn-row">
+            <a
+              href={contactFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Open contact form
+            </a>
+            <a href={`mailto:${SITE.email}`} class="btn btn-secondary">
+              Email {SITE.email}
+            </a>
+          </div>
+        </>
+      ) : (
+        <>
+          <p class="muted">
+            The simplest way to reach me is directly by email. I read everything and reply when I
+            can.
+          </p>
+          <div class="btn-row">
+            <a href={`mailto:${SITE.email}`} class="btn btn-primary">
+              Email {SITE.email}
+            </a>
+          </div>
+        </>
+      )}
     </section>
 
     <aside class="contact-links card">
@@ -88,24 +75,16 @@ const isPlaceholder = SITE.forms.contactAction.includes('YOUR_');
             goodreads.com/disha
           </a>
         </li>
+        <li>
+          <span class="label">ADPList</span>
+          <a href={SITE.links.mentorship} target="_blank" rel="noopener noreferrer">
+            adplist.org/mentors/disha
+          </a>
+        </li>
       </ul>
     </aside>
   </div>
 </BaseLayout>
-
-<script>
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const status = document.getElementById('contact-status');
-  if (form && status) {
-    form.addEventListener('submit', (event) => {
-      if (form.dataset.placeholder === 'true') {
-        event.preventDefault();
-        status.textContent =
-          'Contact form endpoint not connected yet — add your Formspree URL in src/config/site.ts, or email disha@disha.dev directly.';
-      }
-    });
-  }
-</script>
 
 <style>
   .page-header {
@@ -119,7 +98,7 @@ const isPlaceholder = SITE.forms.contactAction.includes('YOUR_');
 
   .contact-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 1.35fr 1fr;
     gap: 1.75rem;
     align-items: start;
   }

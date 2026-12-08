@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../config/site';
+import { SITE, url } from '../config/site';
 
 interface Testimonial {
   quote: string;
@@ -7,7 +7,7 @@ interface Testimonial {
   role: string;
 }
 
-// Excerpts from Disha's public ADPList reviews (https://adplist.org/mentors/disha)
+// Verbatim excerpts from Disha's public ADPList reviews (https://adplist.org/mentors/disha)
 const testimonials: Testimonial[] = [
   {
     quote:
@@ -22,22 +22,32 @@ const testimonials: Testimonial[] = [
     role: 'Supervisor',
   },
   {
-    quote: 'The feedback was right on point and really helpful.',
-    author: 'Dheeraj Singh',
-    role: 'Senior Data Scientist',
+    quote:
+      'Disha was very helpful. She gave me clear, practical advice. Her experience in hiring made the feedback concrete, and I left with a real plan. Thank you, Disha!',
+    author: 'ADPList Mentee',
+    role: '1:1 Session · Dec 2026',
   },
 ];
 
 interface Props {
   heading?: string;
+  eyebrow?: string;
+  showCta?: boolean;
 }
 
-const { heading = 'Kind words from mentees' } = Astro.props;
+const {
+  heading = 'Kind words from mentees',
+  eyebrow = 'From 1:1 sessions on ADPList',
+  showCta = false,
+} = Astro.props;
 ---
 
 <section class="section" aria-labelledby="testimonials-heading">
   <div class="section-header">
-    <h2 id="testimonials-heading">{heading}</h2>
+    <div>
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h2 id="testimonials-heading">{heading}</h2>
+    </div>
     <a href={SITE.links.mentorship} target="_blank" rel="noopener noreferrer">
       More on ADPList &rarr;
     </a>
@@ -54,6 +64,12 @@ const { heading = 'Kind words from mentees' } = Astro.props;
       </figure>
     ))}
   </div>
+
+  {showCta && (
+    <p class="testimonials-cta muted">
+      Interested in working together? <a href={url('/coaching/')}>Explore 1:1 Coaching &rarr;</a>
+    </p>
+  )}
 </section>
 
 <style>
@@ -74,7 +90,7 @@ const { heading = 'Kind words from mentees' } = Astro.props;
   .testimonial-card blockquote {
     margin: 0;
     font-family: var(--font-serif);
-    font-size: 1.04rem;
+    font-size: 1.03rem;
     line-height: 1.62;
     color: var(--ink);
   }
@@ -96,5 +112,11 @@ const { heading = 'Kind words from mentees' } = Astro.props;
   .testimonial-card .role {
     font-size: 0.83rem;
     color: var(--ink-soft);
+  }
+
+  .testimonials-cta {
+    margin-top: 1.15rem;
+    margin-bottom: 0;
+    font-size: 0.94rem;
   }
 </style>

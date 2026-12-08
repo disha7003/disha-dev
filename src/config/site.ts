@@ -10,28 +10,41 @@ export const SITE = {
     goodreads: 'https://www.goodreads.com/user/show/9883969-disha',
     goodreadsBlogShelf:
       'https://www.goodreads.com/review/list/9883969-disha?shelf=blog',
-    // TODO: Review mentorship link & copy before updating
     mentorship: 'https://adplist.org/mentors/disha',
-    coachingBooking: 'https://calendar.app.google/aBp7ruFmnsadC2Wg9',
-    coachingCalendar:
-      'https://calendar.google.com/calendar/appointments/AcZssZ2HUb9S6li09yTHMaNJ5zIkCLXR4JU9Qt7c4ZI=',
-    coachingEmbed:
-      'https://calendar.google.com/calendar/appointments/AcZssZ2HUb9S6li09yTHMaNJ5zIkCLXR4JU9Qt7c4ZI=?gv=true',
-    // TODO: Replace public/disha_resume.pdf (and legacy copy) when updating CV
+    // Direct "One-time coaching" Google Calendar schedule
+    coachingOneTimeUrl: 'https://calendar.app.google/aBp7ruFmnsadC2Wg9',
+    coachingOneTimeEmbed:
+      'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0dAwbD9uY33Cu3jzfTvcjZVPpdCAZ6ynovYlc0wmeA2RAiyKyBv8TP9aCezJs0PZ_KFMdLQQGg?gv=true',
+    // TODO: Paste your Peer Coaching Google Calendar booking link here
+    coachingPeerUrl: '',
     cv: '/disha_resume.pdf',
   },
   forms: {
-    // TODO: Replace with your Formspree form endpoint (https://formspree.io/ — free tier: 50/month)
-    contactAction: 'https://formspree.io/f/YOUR_FORMSPREE_ID',
-    // TODO: Replace with your Buttondown username (https://buttondown.com/ — free up to 100 subscribers)
-    // Or swap for a second Formspree endpoint if you prefer a single service.
-    updatesAction: 'https://buttondown.com/api/emails/embed-subscribe/YOUR_BUTTONDOWN_USERNAME',
+    // TODO: Paste your Google Form URL for "Occasional notes / Stay in the loop"
+    updatesGoogleForm: '',
+    // TODO: Optional — paste a Google Form URL for Contact (falls back cleanly to email if empty)
+    contactGoogleForm: '',
   },
 } as const;
 
 /**
+ * Estimate reading time in minutes from raw Markdown content.
+ */
+export function getReadingTime(body: string | undefined): string {
+  if (!body) return '1 min read';
+  const words = body
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/[#*_`>\-\[\]()]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const minutes = Math.max(1, Math.ceil(words / 220));
+  return `${minutes} min read`;
+}
+
+/**
  * Prefix internal paths with Astro's configured BASE_URL so every link works
- * identically on `/disha-dev/` preview and `/` custom domain after cutover.
+ * identically on a subpath preview and at root `/`.
  */
 export function url(path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
