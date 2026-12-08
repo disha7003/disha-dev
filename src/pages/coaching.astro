@@ -76,6 +76,51 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
 
   <Testimonials heading="What mentees say" />
 
+  <section class="section" aria-labelledby="group-sessions-heading">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Hosted on ADPList</span>
+        <h2 id="group-sessions-heading">Past group sessions</h2>
+      </div>
+    </div>
+
+    <div class="group-grid">
+      <article class="group-card card">
+        <span class="pill">ADPList Group Session</span>
+        <h3>Learn How to Say “I Don’t Know”</h3>
+        <p class="muted">
+          Practical ways to handle uncertainty in interviews and workplace conversations with
+          calmness, honesty, and credibility.
+        </p>
+        <a
+          href="https://docs.google.com/presentation/d/1Gdz3KLRf4RepILiU1mZaFeGo4vWz_GRQ/edit?usp=sharing&ouid=117014533073556034714&rtpof=true&sd=true"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="slides-link"
+        >
+          View slides &rarr;
+        </a>
+      </article>
+
+      <article class="group-card card">
+        <span class="pill">ADPList Group Session</span>
+        <h3>BYOR: Resume Review</h3>
+        <p class="muted">
+          A bring-your-own-resume workshop covering how to tighten positioning, highlight
+          measurable impact, and tailor your story for tech &amp; science roles.
+        </p>
+        <a
+          href="https://docs.google.com/presentation/d/1RepbEjoqKG0xdLddjGV0d7BUxmeXRArN5UhVAcBMcGs/edit?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="slides-link"
+        >
+          View slides &rarr;
+        </a>
+      </article>
+    </div>
+  </section>
+
   <section id="peer-coaching" class="peer-card card" aria-labelledby="peer-heading">
     <div class="peer-copy">
       <span class="eyebrow">Fellow coaches</span>
@@ -139,6 +184,35 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
     min-height: 640px;
     border: 0;
     display: block;
+  }
+
+  .group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .group-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .group-card h3 {
+    margin: 0.15rem 0 0;
+  }
+
+  .group-card p {
+    margin: 0;
+    flex: 1;
+    font-size: 0.95rem;
+  }
+
+  .slides-link {
+    font-size: 0.93rem;
+    font-weight: 500;
+    margin-top: 0.35rem;
   }
 
   .peer-card {
