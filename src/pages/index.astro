@@ -8,9 +8,9 @@ import { ART_MEDIUMS } from '../data/art';
 import { SITE, getReadingTime, url } from '../config/site';
 import portraitImg from '../assets/home/disha-portrait.jpeg';
 
-const posts = (await getCollection('blog')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
 
 // Curated 4-piece visual preview across key mediums for the Home studio strip
 const featuredSlugs = ['watercolor', 'block-print', 'acrylic', 'digital'];

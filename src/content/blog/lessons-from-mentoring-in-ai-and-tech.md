@@ -1,7 +1,7 @@
 ---
 title: "Five patterns I keep seeing across mentoring conversations in AI & tech"
 description: "General lessons on navigating a competitive job market, structuring technical interviews, building domain depth, and growing workplace confidence."
-pubDate: 2026-12-08
+pubDate: 2026-12-07
 category: "Career & Mentoring"
 tags: ["mentoring", "career", "ai", "interviews", "communication"]
 isBookSummary: false
