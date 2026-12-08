@@ -11,16 +11,20 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
 
 <BaseLayout
   title="Coaching"
-  description="1:1 coaching with Disha — book a one-time coaching session directly, read mentee reviews, or connect for peer coaching."
+  description="1:1 coaching with Disha — move from stuck or second-guessing to clear, confident next steps in your AI and tech career."
   activeNav="coaching"
 >
   <header class="page-header">
-    <span class="eyebrow">Work with me</span>
-    <h1>1:1 Coaching</h1>
+    <span class="eyebrow">1:1 Coaching</span>
+    <h1>Clear thinking &amp; confident next steps in your AI and tech career.</h1>
     <p class="muted intro">
-      I offer 1:1 coaching and mentoring focused on navigating tech &amp; AI careers, structuring
-      projects and interviews for science roles, building confidence in meetings, and thoughtful
-      personal growth.
+      I work 1:1 with engineers, scientists, and career switchers navigating science &amp; AI roles,
+      building calm presence in high-stakes rooms, and deciding what comes next.
+    </p>
+
+    <p class="credibility-strip">
+      15+ years in AI &amp; Data Science &middot; 10+ years at Amazon (Sr. Applied Scientist)
+      &middot; 2 US Patents &middot; 100+ mentoring &amp; coaching sessions
     </p>
 
     <p class="diff-note">
@@ -43,7 +47,42 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
         Book a one-time coaching session
       </a>
     </div>
+
+    <p class="free-onramp muted">
+      Not ready for a 1:1 yet? Start with my{' '}
+      <a href="#group-sessions">free workshop slides</a> or{' '}
+      <a href={url('/blog/')}>recent essays</a>.
+    </p>
   </header>
+
+  <section class="clarity-grid" aria-label="Who coaching is for and how it works">
+    <div class="card clarity-card">
+      <span class="eyebrow">Fit</span>
+      <h2>This is for you if…</h2>
+      <ul class="clarity-list">
+        <li>You’re preparing for AI or science roles and want honest, structured feedback.</li>
+        <li>You know your craft deeply, yet feel anxious or rushed speaking up in high-stakes rooms.</li>
+        <li>You’re weighing a career pivot, senior step-up, or big transition and feel stuck in circles.</li>
+        <li>You want a calm, judgment-free sounding board to untangle your thinking.</li>
+      </ul>
+    </div>
+
+    <div class="card clarity-card">
+      <span class="eyebrow">Process</span>
+      <h2>How a session works</h2>
+      <ol class="steps-list">
+        <li>
+          <strong>Pick a time below.</strong> Choose an open slot directly on the calendar — no back-and-forth emails.
+        </li>
+        <li>
+          <strong>Share 2–3 lines of context.</strong> Tell me what you’d love to leave the call with so we can dive right in.
+        </li>
+        <li>
+          <strong>Leave with a real next step.</strong> Concrete perspective, sharper framing, and an actionable plan you actually feel good about.
+        </li>
+      </ol>
+    </div>
+  </section>
 
   <section class="calendar-section" aria-labelledby="schedule-heading">
     <div class="section-header">
@@ -55,6 +94,12 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
         Open in Google Calendar &rarr;
       </a>
     </div>
+
+    <blockquote class="inline-proof">
+      “Disha was very helpful. She gave me clear, practical advice. Her experience in hiring made
+      the feedback concrete, and I left with a real plan.”
+      <cite>— ADPList Mentee</cite>
+    </blockquote>
 
     <div class="calendar-frame-wrap card">
       <iframe
@@ -76,10 +121,10 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
 
   <Testimonials heading="What mentees say" />
 
-  <section class="section" aria-labelledby="group-sessions-heading">
+  <section id="group-sessions" class="section" aria-labelledby="group-sessions-heading">
     <div class="section-header">
       <div>
-        <span class="eyebrow">Hosted on ADPList</span>
+        <span class="eyebrow">Free resources · Hosted on ADPList</span>
         <h2 id="group-sessions-heading">Past group sessions</h2>
       </div>
     </div>
@@ -148,10 +193,22 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
     margin-bottom: 2.5rem;
   }
 
+  .page-header h1 {
+    max-width: 24ch;
+  }
+
   .intro {
     max-width: 62ch;
-    font-size: 1.06rem;
+    font-size: 1.08rem;
     margin-bottom: 1rem;
+  }
+
+  .credibility-strip {
+    margin: 0 0 1.25rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1.6;
   }
 
   .diff-note {
@@ -169,8 +226,64 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
     color: var(--ink);
   }
 
+  .free-onramp {
+    margin: 0.95rem 0 0;
+    font-size: 0.9rem;
+  }
+
+  .clarity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .clarity-card h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .clarity-list,
+  .steps-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.65rem;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+  }
+
+  .steps-list strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
   .calendar-section {
-    margin-top: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  .inline-proof {
+    margin: 0 0 1.25rem;
+    padding: 0.95rem 1.2rem;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    color: var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .inline-proof cite {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
   }
 
   .calendar-frame-wrap {
@@ -240,6 +353,12 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
 
   .peer-action {
     flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .clarity-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 640px) {
