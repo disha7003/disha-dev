@@ -4,6 +4,8 @@ description: "On sitting with anxiety in high-stakes rooms, learning to say 'I d
 pubDate: 2026-12-08
 category: "Career & Mentoring"
 tags: ["executive-presence", "communication", "mentoring", "confidence", "career"]
+coverImage: "../../assets/coaching/disha-speaking.jpg"
+coverAlt: "Disha presenting applied science research on stage"
 isBookSummary: false
 ---
 

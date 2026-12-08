@@ -13,6 +13,8 @@ isBookSummary: false
 
 Hi! I’m Disha, an engineer and a lifelong learner. My story begins in a quiet town in India where I spent my growing years before moving to the city to pursue higher education. This shift from a small-town classroom to a bustling city campus instilled in me an enduring love for exploration, adaptation, and the thrill of learning — whether it is dissecting algorithms, diving into philosophy, or satisfying my insatiable curiosity about how things work.
 
+![Disha in front of an It's Always Day 1 wall](../../assets/home/disha-day1.jpg)
+
 When I’m not coding or experimenting with algorithms, you’ll find me with my pup, Yumi, a freshly brewed coffee in hand, and a book (my Kindle goes everywhere with me!). “Create everyday” is my mantra — from painting watercolor landscapes, melting wax for encaustic art, carving rubber stamps, or more recently tattoo art practice. I’ve also channeled this energy into writing, completing a 52k-word manuscript during NaNoWriMo 2023.
 
 Life, for me, is about balance (which I struggle with most days). Mornings begin with silence (no alarms!) and the ritual of grinding beans for my first cup of coffee, while evenings wind down with yoga and meditation. I love being outdoors — walking around, hiking trails, skiing green slopes, biking, or swimming — and finding rhythm strumming a ukulele with friends.

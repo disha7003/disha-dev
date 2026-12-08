@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { SITE, url } from '../config/site';
+import speakingImg from '../assets/coaching/disha-speaking.jpg';
 
 const peerHref =
   SITE.links.coachingPeerUrl ||
@@ -14,45 +16,58 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
   description="1:1 coaching with Disha — move from stuck or second-guessing to clear, confident next steps in your AI and tech career."
   activeNav="coaching"
 >
-  <header class="page-header">
-    <span class="eyebrow">1:1 Coaching</span>
-    <h1>Clear thinking &amp; confident next steps in your AI and tech career.</h1>
-    <p class="muted intro">
-      I work 1:1 with engineers, scientists, and career switchers navigating science &amp; AI roles,
-      building calm presence in high-stakes rooms, and deciding what comes next.
-    </p>
+  <header class="page-header coaching-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">1:1 Coaching</span>
+      <h1>Clear thinking &amp; confident next steps in your AI and tech career.</h1>
+      <p class="muted intro">
+        I work 1:1 with engineers, scientists, and career switchers navigating science &amp; AI roles,
+        building calm presence in high-stakes rooms, and deciding what comes next.
+      </p>
 
-    <p class="credibility-strip">
-      15+ years in AI &amp; Data Science &middot; 10+ years at Amazon (Sr. Applied Scientist)
-      &middot; 2 US Patents &middot; 100+ mentoring &amp; coaching sessions
-    </p>
+      <p class="credibility-strip">
+        15+ years in AI &amp; Data Science &middot; 10+ years at Amazon (Sr. Applied Scientist)
+        &middot; 2 US Patents &middot; 100+ mentoring &amp; coaching sessions
+      </p>
 
-    <p class="diff-note">
-      <strong>Coaching vs. Mentoring:</strong>{' '}
-      <a href={SITE.links.mentorship} target="_blank" rel="noopener noreferrer">
-        Mentoring (via ADPList)
-      </a>{' '}
-      is where I share direct advice, feedback, and lessons from my own path in tech and AI.
-      Coaching is a reflective, question-led space focused on helping you build your own clarity,
-      confidence, and next steps.
-    </p>
+      <p class="diff-note">
+        <strong>Coaching vs. Mentoring:</strong>{' '}
+        <a href={SITE.links.mentorship} target="_blank" rel="noopener noreferrer">
+          Mentoring (via ADPList)
+        </a>{' '}
+        is where I share direct advice, feedback, and lessons from my own path in tech and AI.
+        Coaching is a reflective, question-led space focused on helping you build your own clarity,
+        confidence, and next steps.
+      </p>
 
-    <div class="btn-row">
-      <a
-        href={SITE.links.coachingOneTimeUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-primary"
-      >
-        Book a one-time coaching session
-      </a>
+      <div class="btn-row">
+        <a
+          href={SITE.links.coachingOneTimeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Book a one-time coaching session
+        </a>
+      </div>
+
+      <p class="free-onramp muted">
+        Not ready for a 1:1 yet? Start with my{' '}
+        <a href="#group-sessions">free workshop slides</a> or{' '}
+        <a href={url('/blog/')}>recent essays</a>.
+      </p>
     </div>
 
-    <p class="free-onramp muted">
-      Not ready for a 1:1 yet? Start with my{' '}
-      <a href="#group-sessions">free workshop slides</a> or{' '}
-      <a href={url('/blog/')}>recent essays</a>.
-    </p>
+    <figure class="hero-photo">
+      <Image
+        src={speakingImg}
+        alt="Disha presenting applied science research on stage"
+        widths={[420, 720]}
+        sizes="(max-width: 860px) 100vw, 380px"
+        format="webp"
+        quality={86}
+      />
+    </figure>
   </header>
 
   <section class="clarity-grid" aria-label="Who coaching is for and how it works">
@@ -191,6 +206,28 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
 <style>
   .page-header {
     margin-bottom: 2.5rem;
+  }
+
+  .coaching-hero {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  .hero-photo {
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    background: var(--surface);
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
   }
 
   .page-header h1 {
@@ -353,6 +390,17 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
 
   .peer-action {
     flex-shrink: 0;
+  }
+
+  @media (max-width: 860px) {
+    .coaching-hero {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .hero-photo {
+      max-width: 480px;
+    }
   }
 
   @media (max-width: 768px) {
