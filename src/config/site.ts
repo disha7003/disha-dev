@@ -18,8 +18,7 @@ export const SITE = {
     coachingOneTimeUrl: 'https://calendar.app.google/aBp7ruFmnsadC2Wg9',
     coachingOneTimeEmbed:
       'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0dAwbD9uY33Cu3jzfTvcjZVPpdCAZ6ynovYlc0wmeA2RAiyKyBv8TP9aCezJs0PZ_KFMdLQQGg?gv=true',
-    // TODO: Paste your Peer Coaching Google Calendar booking link here
-    coachingPeerUrl: '',
+    coachingPeerUrl: 'https://calendar.app.google/zheSYPKSimAAyybNA',
     cv: '/disha_resume.pdf',
   },
   forms: {

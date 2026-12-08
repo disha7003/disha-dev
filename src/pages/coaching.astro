@@ -13,89 +13,91 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
 
 <BaseLayout
   title="Coaching"
-  description="1:1 coaching with Disha — move from stuck or second-guessing to clear, confident next steps in your AI and tech career."
+  description="1:1 coaching with Disha — move from burnout, perfectionism, or feeling stuck to clear, confident self-leadership."
   activeNav="coaching"
 >
-  <header class="page-header coaching-hero">
-    <div class="hero-copy">
-      <span class="eyebrow">1:1 Coaching</span>
-      <h1>Clear thinking &amp; confident next steps in your AI and tech career.</h1>
-      <p class="muted intro">
-        I work 1:1 with engineers, scientists, and career switchers navigating science &amp; AI roles,
-        building calm presence in high-stakes rooms, and deciding what comes next.
-      </p>
+  <header class="page-header">
+    <div class="coaching-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">1:1 Coaching</span>
+        <h1>Clear thinking &amp; confident next steps at work.</h1>
+        <p class="muted intro">
+          I work 1:1 with engineers, scientists, and thoughtful professionals moving from
+          perfectionism, self-doubt, or feeling stuck to grounded self-leadership.
+        </p>
 
-      <p class="credibility-strip">
-        15+ years in AI &amp; Data Science &middot; 10+ years at Amazon (Sr. Applied Scientist)
-        &middot; 2 US Patents &middot; 100+ mentoring &amp; coaching sessions
-      </p>
+        <p class="credibility-strip">
+          15+ years in AI &amp; Data Science &middot; 10+ years at Amazon (Sr. Applied Scientist)
+          &middot; 2 US Patents &middot; 100+ mentoring &amp; coaching sessions
+        </p>
 
-      <p class="diff-note">
-        <strong>Coaching vs. Mentoring:</strong>{' '}
-        <a href={SITE.links.mentorship} target="_blank" rel="noopener noreferrer">
-          Mentoring (via ADPList)
-        </a>{' '}
-        is where I share direct advice, feedback, and lessons from my own path in tech and AI.
-        Coaching is a reflective, question-led space focused on helping you build your own clarity,
-        confidence, and next steps.
-      </p>
+        <div class="btn-row">
+          <a
+            href={SITE.links.coachingOneTimeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Book a one-time coaching session
+          </a>
+        </div>
 
-      <div class="btn-row">
-        <a
-          href={SITE.links.coachingOneTimeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-primary"
-        >
-          Book a one-time coaching session
-        </a>
+        <p class="free-onramp muted">
+          Not ready for a 1:1 yet? Start with my{' '}
+          <a href="#group-sessions">free workshop slides</a> or{' '}
+          <a href={url('/blog/')}>recent essays</a>.
+        </p>
       </div>
 
-      <p class="free-onramp muted">
-        Not ready for a 1:1 yet? Start with my{' '}
-        <a href="#group-sessions">free workshop slides</a> or{' '}
-        <a href={url('/blog/')}>recent essays</a>.
-      </p>
+      <figure class="hero-photo">
+        <Image
+          src={speakingImg}
+          alt="Disha presenting applied science research on stage"
+          widths={[420, 720]}
+          sizes="(max-width: 860px) 100vw, 400px"
+          format="webp"
+          quality={86}
+        />
+      </figure>
     </div>
 
-    <figure class="hero-photo">
-      <Image
-        src={speakingImg}
-        alt="Disha presenting applied science research on stage"
-        widths={[420, 720]}
-        sizes="(max-width: 860px) 100vw, 380px"
-        format="webp"
-        quality={86}
-      />
-    </figure>
+    <p class="diff-note">
+      <strong>Coaching vs. Mentoring:</strong>{' '}
+      <a href={SITE.links.mentorship} target="_blank" rel="noopener noreferrer">
+        Mentoring (via ADPList)
+      </a>{' '}
+      is where I share direct advice, interview prep, and lessons from my own path in tech and AI.
+      Coaching is a reflective, question-led space focused on helping you build your own clarity,
+      confidence, boundaries, and next steps.
+    </p>
   </header>
 
-  <section class="clarity-grid" aria-label="Who coaching is for and how it works">
+  <section class="clarity-grid" aria-label="Who coaching is for and outcomes">
     <div class="card clarity-card">
       <span class="eyebrow">Fit</span>
       <h2>This is for you if…</h2>
       <ul class="clarity-list">
-        <li>You’re preparing for AI or science roles and want honest, structured feedback.</li>
+        <li>You’re trying to do it all perfectly and feeling stretched thin, burnt out, or second-guessing yourself.</li>
         <li>You know your craft deeply, yet feel anxious or rushed speaking up in high-stakes rooms.</li>
-        <li>You’re weighing a career pivot, senior step-up, or big transition and feel stuck in circles.</li>
-        <li>You want a calm, judgment-free sounding board to untangle your thinking.</li>
+        <li>You’re navigating work transitions, promotions, or boundaries and feel stuck going in circles.</li>
+        <li>You want a calm, judgment-free sounding board to untangle what actually matters to you.</li>
       </ul>
     </div>
 
     <div class="card clarity-card">
-      <span class="eyebrow">Process</span>
-      <h2>How a session works</h2>
-      <ol class="steps-list">
+      <span class="eyebrow">Outcomes</span>
+      <h2>What you walk away with</h2>
+      <ul class="outcome-list">
         <li>
-          <strong>Pick a time below.</strong> Choose an open slot directly on the calendar — no back-and-forth emails.
+          <strong>Clarity over noise:</strong> Untangle the real tension underneath feeling stuck, overwhelmed, or scattered.
         </li>
         <li>
-          <strong>Share 2–3 lines of context.</strong> Tell me what you’d love to leave the call with so we can dive right in.
+          <strong>Grounded self-leadership:</strong> Move past perfectionism and self-doubt into steadier confidence, consistency, and healthier boundaries.
         </li>
         <li>
-          <strong>Leave with a real next step.</strong> Concrete perspective, sharper framing, and an actionable plan you actually feel good about.
+          <strong>A concrete next step:</strong> Leave with a realistic, values-aligned move you can act on right away — not generic advice.
         </li>
-      </ol>
+      </ul>
     </div>
   </section>
 
@@ -134,12 +136,47 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
     </p>
   </section>
 
+  <section class="section" aria-labelledby="how-it-works-heading">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Session outline</span>
+        <h2 id="how-it-works-heading">How a session works</h2>
+      </div>
+    </div>
+
+    <ol class="process-grid">
+      <li class="card process-step">
+        <span class="step-num">01</span>
+        <h3>Pick a time above</h3>
+        <p class="muted">
+          Choose an open slot directly on the calendar — no back-and-forth emails needed.
+        </p>
+      </li>
+      <li class="card process-step">
+        <span class="step-num">02</span>
+        <h3>Bring what’s on your mind</h3>
+        <p class="muted">
+          Share 2–3 lines of context when booking so we can skip small talk and dive straight into
+          what matters most.
+        </p>
+      </li>
+      <li class="card process-step">
+        <span class="step-num">03</span>
+        <h3>Explore &amp; lock in next steps</h3>
+        <p class="muted">
+          We’ll slow down, unpack assumptions together, and close with a clear, practical commitment
+          you feel grounded in.
+        </p>
+      </li>
+    </ol>
+  </section>
+
   <Testimonials heading="What mentees say" />
 
   <section id="group-sessions" class="section" aria-labelledby="group-sessions-heading">
     <div class="section-header">
       <div>
-        <span class="eyebrow">Free resources · Hosted on ADPList</span>
+        <span class="eyebrow">Free resources &middot; Hosted on ADPList</span>
         <h2 id="group-sessions-heading">Past group sessions</h2>
       </div>
     </div>
@@ -205,18 +242,18 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
 
 <style>
   .page-header {
-    margin-bottom: 2.5rem;
+    margin-bottom: 2.25rem;
   }
 
   .coaching-hero {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: 1.25fr 1fr;
     gap: 2.25rem;
-    align-items: center;
+    align-items: start;
   }
 
   .hero-photo {
-    margin: 0;
+    margin: 0.25rem 0 0;
     border-radius: var(--radius-md);
     overflow: hidden;
     border: 1px solid var(--border);
@@ -231,41 +268,40 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
   }
 
   .page-header h1 {
-    max-width: 24ch;
+    max-width: 22ch;
   }
 
   .intro {
-    max-width: 62ch;
-    font-size: 1.08rem;
+    max-width: 58ch;
+    font-size: 1.06rem;
     margin-bottom: 1rem;
   }
 
   .credibility-strip {
-    margin: 0 0 1.25rem;
-    font-size: 0.88rem;
+    margin: 0;
+    font-size: 0.87rem;
     font-weight: 500;
     color: var(--accent);
     line-height: 1.6;
   }
 
+  .free-onramp {
+    margin: 0.9rem 0 0;
+    font-size: 0.9rem;
+  }
+
   .diff-note {
-    max-width: 62ch;
-    font-size: 0.96rem;
+    margin: 1.75rem 0 0;
+    font-size: 0.95rem;
     color: var(--ink-muted);
     background: var(--bg-subtle);
     border-left: 3px solid var(--accent);
-    padding: 0.85rem 1.1rem;
+    padding: 0.95rem 1.2rem;
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    margin-bottom: 0;
   }
 
   .diff-note strong {
     color: var(--ink);
-  }
-
-  .free-onramp {
-    margin: 0.95rem 0 0;
-    font-size: 0.9rem;
   }
 
   .clarity-grid {
@@ -281,16 +317,16 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
   }
 
   .clarity-list,
-  .steps-list {
+  .outcome-list {
     margin: 0;
     padding-left: 1.2rem;
     display: grid;
-    gap: 0.65rem;
+    gap: 0.7rem;
     font-size: 0.95rem;
     color: var(--ink-muted);
   }
 
-  .steps-list strong {
+  .outcome-list strong {
     color: var(--ink);
     font-weight: 500;
   }
@@ -334,6 +370,38 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
     min-height: 640px;
     border: 0;
     display: block;
+  }
+
+  .process-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .process-step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .step-num {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .process-step h3 {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+
+  .process-step p {
+    margin: 0;
+    font-size: 0.93rem;
   }
 
   .group-grid {
@@ -395,16 +463,18 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
   @media (max-width: 860px) {
     .coaching-hero {
       grid-template-columns: 1fr;
-      gap: 1.75rem;
+      gap: 1.5rem;
     }
 
     .hero-photo {
       max-width: 480px;
+      margin-top: 0;
     }
   }
 
   @media (max-width: 768px) {
-    .clarity-grid {
+    .clarity-grid,
+    .process-grid {
       grid-template-columns: 1fr;
     }
   }
