@@ -1,15 +1,20 @@
 export const SITE = {
   name: 'Disha',
-  title: 'Disha — Engineer, Coach, Painter, Reader',
+  title: 'Disha, or The Curious Scientist',
   description:
-    'Personal corner of the internet by Disha: 1:1 coaching & mentoring, writing, watercolor & block print art, and book notes.',
+    'Disha, or The Curious Scientist. Engineer, coach, artist. Writing, books, coaching, and art.',
   url: 'https://disha.dev',
   email: 'disha@disha.dev',
   links: {
     linkedin: 'https://www.linkedin.com/in/disha7003/',
+    instagram: 'https://www.instagram.com/disha.7003/',
     goodreads: 'https://www.goodreads.com/user/show/9883969-disha',
     goodreadsBlogShelf:
       'https://www.goodreads.com/review/list/9883969-disha?shelf=blog',
+    goodreadsCurrentlyReadingShelf:
+      'https://www.goodreads.com/review/list/9883969-disha?shelf=currently-reading',
+    goodreadsCurrentlyReadingWidget:
+      'https://www.goodreads.com/review/custom_widget/9883969.Currently%20Reading?cover_position=left&cover_size=medium&num_books=12&order=d&shelf=currently-reading&show_author=1&show_cover=1&show_rating=0&show_review=0&show_tags=0&show_title=1&sort=date_added',
     substack: 'https://substack.com/@disha7003',
     substackPublication: 'https://dishakay.substack.com',
     substackFeed: 'https://dishakay.substack.com/feed',
@@ -21,6 +26,14 @@ export const SITE = {
     coachingPeerUrl: 'https://calendar.app.google/zheSYPKSimAAyybNA',
     cv: '/disha_resume.pdf',
   },
+  // Curated mentoring & career snapshot displayed on inside pages (no rating shown).
+  // Update these anytime to keep numbers current.
+  metrics: [
+    { label: 'Sessions completed', value: '100+', unit: '1:1 & group', dot: '#2563eb' },
+    { label: 'ADPList reviews', value: '14', unit: 'reviews', dot: '#0891b2' },
+    { label: 'AI & Data Science', value: '16', unit: 'years', dot: '#059669' },
+    { label: 'Credential', value: 'ICF', unit: 'Exec. Coach', dot: '#7c3aed' },
+  ],
   forms: {
     // Google Form -> Google Sheet backend for "Occasional notes / Stay in the loop"
     updatesGoogleFormAction:

@@ -1,160 +1,101 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import UpdatesForm from '../components/UpdatesForm.astro';
 import { SITE } from '../config/site';
-
-const contactFormUrl = SITE.forms.contactGoogleForm;
 ---
 
 <BaseLayout
   title="Contact"
-  description="Get in touch with Disha via email, LinkedIn, Goodreads, or ADPList."
+  description="Reach Disha via email, LinkedIn, Instagram, Substack, Goodreads, or ADPList."
   activeNav="contact"
 >
-  <header class="page-header">
-    <span class="eyebrow">Say hello</span>
+  <header class="page-head">
+    <span class="volume-kicker">Vol. V</span>
     <h1>Contact</h1>
-    <p class="muted intro">
-      Whether you want to chat about tech, books, art, beta reading, or coaching — I’d love to hear
-      from you.
-    </p>
+    <p class="subtitle">Email reaches me fastest. I read all notes and reply when I can.</p>
+
+    <div class="btn-row">
+      <a href={`mailto:${SITE.email}`} class="btn btn-primary">{SITE.email}</a>
+      <button type="button" class="btn btn-secondary" data-copy-email={SITE.email}>
+        Copy email
+      </button>
+    </div>
   </header>
 
-  <div class="contact-grid">
-    <section class="card">
-      <h2>Send a message</h2>
-      {contactFormUrl ? (
-        <>
-          <p class="muted">
-            Drop a quick note using the form below and I’ll get back to you soon.
-          </p>
-          <div class="btn-row">
-            <a
-              href={contactFormUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary"
-            >
-              Open contact form
-            </a>
-            <a href={`mailto:${SITE.email}`} class="btn btn-secondary">
-              Email {SITE.email}
-            </a>
-          </div>
-        </>
-      ) : (
-        <>
-          <p class="muted">
-            The simplest way to reach me is directly by email. I read everything and reply when I
-            can.
-          </p>
-          <div class="btn-row">
-            <a href={`mailto:${SITE.email}`} class="btn btn-primary">
-              Email {SITE.email}
-            </a>
-            <button type="button" class="btn btn-secondary" data-copy-email={SITE.email}>
-              Copy email
-            </button>
-          </div>
-        </>
-      )}
-    </section>
+  <section class="section" aria-label="Elsewhere">
+    <div class="section-head">
+      <h2 class="section-label">Elsewhere</h2>
+    </div>
 
-    <aside class="contact-links card">
-      <h2>Elsewhere</h2>
-      <ul class="elsewhere-list">
-        <li>
-          <span class="label">Email</span>
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </li>
-        <li>
-          <span class="label">LinkedIn</span>
-          <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">
-            linkedin.com/in/disha7003
-          </a>
-        </li>
-        <li>
-          <span class="label">Substack</span>
-          <a href={SITE.links.substack} target="_blank" rel="noopener noreferrer">
-            substack.com/@disha7003
-          </a>
-        </li>
-        <li>
-          <span class="label">Goodreads</span>
-          <a href={SITE.links.goodreads} target="_blank" rel="noopener noreferrer">
-            goodreads.com/disha
-          </a>
-        </li>
-        <li>
-          <span class="label">ADPList</span>
-          <a href={SITE.links.mentorship} target="_blank" rel="noopener noreferrer">
-            adplist.org/mentors/disha
-          </a>
-        </li>
-      </ul>
-    </aside>
-  </div>
+    <ol class="dotted-list">
+      <li>
+        <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" class="dotted-row">
+          <span>LinkedIn</span>
+          <span class="dotted-dots" aria-hidden="true"></span>
+          <span class="dotted-folio">disha7003 &nearr;</span>
+        </a>
+      </li>
+      <li>
+        <a href={SITE.links.instagram} target="_blank" rel="noopener noreferrer" class="dotted-row">
+          <span>Instagram</span>
+          <span class="dotted-dots" aria-hidden="true"></span>
+          <span class="dotted-folio">@disha.7003 &nearr;</span>
+        </a>
+      </li>
+      <li>
+        <a href={SITE.links.substack} target="_blank" rel="noopener noreferrer" class="dotted-row">
+          <span>Substack</span>
+          <span class="dotted-dots" aria-hidden="true"></span>
+          <span class="dotted-folio">@disha7003 &nearr;</span>
+        </a>
+      </li>
+      <li>
+        <a href={SITE.links.goodreads} target="_blank" rel="noopener noreferrer" class="dotted-row">
+          <span>Goodreads</span>
+          <span class="dotted-dots" aria-hidden="true"></span>
+          <span class="dotted-folio">Shelves &nearr;</span>
+        </a>
+      </li>
+      <li>
+        <a href={SITE.links.mentorship} target="_blank" rel="noopener noreferrer" class="dotted-row">
+          <span>ADPList</span>
+          <span class="dotted-dots" aria-hidden="true"></span>
+          <span class="dotted-folio">Mentoring &nearr;</span>
+        </a>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" aria-label="Stay in the loop">
+    <UpdatesForm compact />
+  </section>
 </BaseLayout>
 
 <script>
-  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
-  if (copyBtn) {
+  const setupCopy = () => {
+    const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+    if (!copyBtn || copyBtn.dataset.bound) return;
+    copyBtn.dataset.bound = 'true';
     copyBtn.addEventListener('click', async () => {
       const email = copyBtn.dataset.copyEmail || '';
       try {
         await navigator.clipboard.writeText(email);
         const orig = copyBtn.textContent;
-        copyBtn.textContent = 'Copied!';
+        copyBtn.textContent = 'Copied';
         setTimeout(() => {
           copyBtn.textContent = orig;
-        }, 2000);
+        }, 1800);
       } catch {
         // Fallback if clipboard API unavailable
       }
     });
-  }
+  };
+  setupCopy();
+  document.addEventListener('astro:page-load', setupCopy);
 </script>
 
 <style>
-  .page-header {
-    margin-bottom: 2.25rem;
-  }
-
-  .intro {
-    max-width: 58ch;
-    font-size: 1.04rem;
-  }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 1.75rem;
-    align-items: start;
-  }
-
-  .elsewhere-list {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0;
-    display: grid;
-    gap: 1.1rem;
-  }
-
-  .elsewhere-list li {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
-  .elsewhere-list .label {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-soft);
-  }
-
-  @media (max-width: 768px) {
-    .contact-grid {
-      grid-template-columns: 1fr;
-    }
+  .page-head {
+    margin-bottom: 2.5rem;
   }
 </style>

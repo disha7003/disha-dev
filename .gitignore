@@ -18,3 +18,4 @@ disha_dev_migration_plan.md
 .vscode/
 .idea/
 *.log
+.agents/

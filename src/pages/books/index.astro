@@ -1,102 +1,150 @@
 ---
+import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Bookshelf, { type ShelfBook } from '../../components/Bookshelf.astro';
+import { getCurrentlyReadingBooks } from '../../data/goodreads';
 import { SITE, url } from '../../config/site';
+import danceOfAngerImg from '../../assets/blog/dance-of-anger-cover.jpg';
+import currentlyWritingImg from '../../assets/books/currently-writing-cover.jpg';
+
+const readingNow = await getCurrentlyReadingBooks();
+
+const [danceCover, writingCover] = await Promise.all([
+  getImage({ src: danceOfAngerImg, width: 280, format: 'webp', quality: 82 }),
+  getImage({ src: currentlyWritingImg, width: 280, format: 'webp', quality: 82 }),
+]);
+
+const shelfBooks: ShelfBook[] = [
+  ...readingNow.map((b) => ({
+    title: b.title,
+    shortTitle: b.shortTitle,
+    author: b.author,
+    coverUrl: b.coverUrl,
+    href: b.reviewUrl,
+    external: true,
+    tag: 'Reading' as const,
+  })),
+  {
+    title: 'The Dance of Anger',
+    shortTitle: 'The Dance of Anger',
+    author: 'Harriet Lerner',
+    coverUrl: danceCover.src,
+    href: url('/blog/book-summary-the-dance-of-anger/'),
+    external: false,
+    tag: 'Summary',
+  },
+  {
+    title: 'Untitled Novel (Work in Progress)',
+    shortTitle: 'Currently Writing',
+    author: 'Disha',
+    coverUrl: writingCover.src,
+    href: url('/books/currently-writing/'),
+    external: false,
+    tag: 'Writing',
+  },
+];
 ---
 
 <BaseLayout
   title="Books"
-  description="Book reviews, detailed book summaries, and what Disha is currently writing."
+  description="Currently reading on Goodreads, book summaries, reviews, and what Disha is currently writing."
   activeNav="books"
 >
-  <header class="page-header">
-    <span class="eyebrow">Reading & Writing</span>
-    <h1>Books</h1>
-    <p class="muted intro">
-      My Kindle goes everywhere with me. Here you’ll find recent books I’ve loved, deeper summaries
-      of books that changed how I think, and the novel I’m currently working on.
-    </p>
+  <header class="page-head">
+    <span class="volume-kicker">Vol. III</span>
+    <h1>Reading Room</h1>
+    <p class="subtitle">Currently reading on Goodreads, summaries, and a novel in progress.</p>
   </header>
 
-  <div class="books-grid">
-    <a href={url('/books/reviews/')} class="book-section-card">
-      <span class="eyebrow">Goodreads shelf</span>
-      <h2>Reviews</h2>
-      <p class="muted">Recent reads I loved, synced from my Goodreads shelf.</p>
-      <span class="card-cta">Browse reviews &rarr;</span>
-    </a>
+  <section aria-labelledby="shelf-heading">
+    <div class="section-head">
+      <h2 id="shelf-heading" class="section-label">Shelf</h2>
+      <a
+        href={SITE.links.goodreadsCurrentlyReadingShelf}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="section-more"
+      >
+        Goodreads &nearr;
+      </a>
+    </div>
 
-    <a href={url('/books/summaries/')} class="book-section-card">
-      <span class="eyebrow">Deep dives</span>
-      <h2>Summaries</h2>
-      <p class="muted">Visual notes, key takeaways, and reflections on books worth revisiting.</p>
-      <span class="card-cta">Read summaries &rarr;</span>
-    </a>
+    <Bookshelf books={shelfBooks} />
+  </section>
 
-    <a href={url('/books/currently-writing/')} class="book-section-card">
-      <span class="eyebrow">Work in progress</span>
-      <h2>Currently Writing</h2>
-      <p class="muted">
-        A narrative fiction manuscript about friendship, self-acceptance, and learning that being
-        average is okay.
-      </p>
-      <span class="card-cta">Learn more &rarr;</span>
-    </a>
-  </div>
+  <section class="section reveal" aria-label="Book sections">
+    <div class="section-head">
+      <h2 class="section-label">Index</h2>
+    </div>
 
-  <p class="goodreads-note muted">
-    You can also follow my full reading log on{' '}
-    <a href={SITE.links.goodreads} target="_blank" rel="noopener noreferrer">Goodreads</a>.
-  </p>
+    <ul class="book-links">
+      <li>
+        <a href={url('/books/reviews/')}>
+          <span class="link-name">Reviews</span>
+          <span class="link-desc">Recent books I loved on Goodreads &rarr;</span>
+        </a>
+      </li>
+      <li>
+        <a href={url('/books/summaries/')}>
+          <span class="link-name">Summaries</span>
+          <span class="link-desc">Visual notes &amp; takeaways &rarr;</span>
+        </a>
+      </li>
+      <li>
+        <a href={url('/books/currently-writing/')}>
+          <span class="link-name">Currently Writing</span>
+          <span class="link-desc">Narrative fiction manuscript &rarr;</span>
+        </a>
+      </li>
+    </ul>
+  </section>
 </BaseLayout>
 
 <style>
-  .page-header {
-    margin-bottom: 2.5rem;
+  .page-head {
+    margin-bottom: 2.25rem;
   }
 
-  .intro {
-    max-width: 60ch;
-    font-size: 1.04rem;
+  .book-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
   }
 
-  .books-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
+  .book-links li {
+    border-bottom: 1px solid var(--rule);
   }
 
-  .book-section-card {
+  .book-links a {
     display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 1.75rem;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0;
     text-decoration: none;
-    color: inherit;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   }
 
-  .book-section-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-md);
+  .link-name {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--ink);
   }
 
-  .book-section-card p {
-    flex: 1;
+  .link-desc {
+    font-family: var(--serif);
+    font-style: italic;
     font-size: 0.96rem;
+    color: var(--ink-soft);
   }
 
-  .card-cta {
-    color: var(--accent);
-    font-size: 0.92rem;
-    font-weight: 500;
+  .book-links a:hover .link-desc {
+    color: var(--ink);
   }
 
-  .goodreads-note {
-    margin-top: 2.25rem;
-    font-size: 0.95rem;
+  @media (max-width: 560px) {
+    .book-links a {
+      flex-direction: column;
+      gap: 0.2rem;
+    }
   }
 </style>

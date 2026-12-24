@@ -1,129 +1,99 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { ART_MEDIUMS } from '../../data/art';
-import { url } from '../../config/site';
+import ArtGalleryGrid from '../../components/ArtGalleryGrid.astro';
+import { ALL_ARTWORKS, ART_MEDIUMS } from '../../data/art';
+import { SITE, url } from '../../config/site';
+
+const totalPieces = ALL_ARTWORKS.length;
 ---
 
 <BaseLayout
-  title="Art"
-  description="Art gallery by Disha organized by medium: Tattoo, Watercolor, Acrylic, Digital, Block Print, and Etc."
+  title="Studio"
+  description="Art gallery by Disha organized by medium and subject: Tattoo, Watercolor, Acrylic, Digital, Block Print, and Etc."
   activeNav="art"
+  wide
 >
-  <header class="page-header">
-    <span class="eyebrow">Create everyday</span>
-    <h1>Art</h1>
-    <p class="muted intro">
-      Pieces gathered across mediums — from quiet watercolor washes and hand-carved rubber stamps
-      to encaustic wax and tattoo practice. Click into any medium to browse the full gallery.
-    </p>
+  <header class="art-head">
+    <div class="art-head-row">
+      <div>
+        <span class="volume-kicker">Vol. IV</span>
+        <h1>Studio</h1>
+        <p class="subtitle">{totalPieces} works across {ART_MEDIUMS.length} mediums.</p>
+      </div>
+      <a
+        href={SITE.links.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-secondary"
+      >
+        Instagram &nearr;
+      </a>
+    </div>
+
+    <nav class="medium-bar" aria-label="Art mediums">
+      <a href={url('/art/')} class="medium-tab active" aria-current="page">
+        All <span class="tab-count tabular">{totalPieces}</span>
+      </a>
+      {ART_MEDIUMS.map((m) => (
+        <a href={url(`/art/${m.slug}/`)} class="medium-tab">
+          {m.label} <span class="tab-count tabular">{m.artworks.length}</span>
+        </a>
+      ))}
+    </nav>
   </header>
 
-  <div class="medium-grid">
-    {ART_MEDIUMS.map((medium) => {
-      const cover = medium.artworks[0];
-      return (
-        <a href={url(`/art/${medium.slug}/`)} class="medium-card">
-          <div class="medium-cover">
-            {cover && (
-              cover.isGif ? (
-                <img src={cover.image.src} alt={cover.alt} loading="lazy" />
-              ) : (
-                <Image
-                  src={cover.image}
-                  alt={cover.alt}
-                  widths={[420, 720]}
-                  sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
-                  format="webp"
-                  quality={82}
-                />
-              )
-            )}
-          </div>
-          <div class="medium-body">
-            <div class="medium-title-row">
-              <h2>{medium.label}</h2>
-              <span class="pill">{medium.artworks.length} pieces</span>
-            </div>
-            <p class="muted">{medium.description}</p>
-          </div>
-        </a>
-      );
-    })}
-  </div>
+  <ArtGalleryGrid artworks={ALL_ARTWORKS} showMediumTag />
 </BaseLayout>
 
 <style>
-  .page-header {
-    margin-bottom: 2.5rem;
+  .art-head {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.1rem;
+    border-bottom: var(--hairline);
   }
 
-  .intro {
-    max-width: 60ch;
-    font-size: 1.04rem;
-  }
-
-  .medium-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .medium-card {
+  .art-head-row {
     display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-  }
-
-  .medium-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-md);
-  }
-
-  .medium-cover {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: var(--bg-subtle);
-  }
-
-  .medium-cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.28s ease;
-  }
-
-  .medium-card:hover .medium-cover img {
-    transform: scale(1.03);
-  }
-
-  .medium-body {
-    padding: 1.15rem 1.25rem 1.35rem;
-  }
-
-  .medium-title-row {
-    display: flex;
-    align-items: center;
+    flex-wrap: wrap;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.4rem;
+    gap: 1rem;
   }
 
-  .medium-title-row h2 {
-    margin: 0;
-    font-size: 1.35rem;
+  .medium-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    margin-top: 1.15rem;
   }
 
-  .medium-body p {
-    margin: 0;
-    font-size: 0.93rem;
+  .medium-tab {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    padding: 0.25rem 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-4);
+    text-decoration: none;
+    font-family: var(--caps);
+    font-size: 0.92rem;
+    letter-spacing: 0.05em;
+    transition: color var(--dur-micro) var(--ease-out),
+      border-color var(--dur-micro) var(--ease-out);
+  }
+
+  .medium-tab:hover,
+  .medium-tab.active {
+    color: var(--stamp);
+    border-bottom-color: var(--stamp);
+    text-decoration: none;
+  }
+
+  .tab-count {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    opacity: 0.72;
   }
 </style>

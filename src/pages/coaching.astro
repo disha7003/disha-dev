@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MetricsGrid from '../components/MetricsGrid.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { SITE, url } from '../config/site';
 import speakingImg from '../assets/coaching/disha-speaking.jpg';
@@ -13,106 +14,89 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
 
 <BaseLayout
   title="Coaching"
-  description="1:1 coaching with Disha — move from burnout, perfectionism, or feeling stuck to clear, confident self-leadership."
+  description="1:1 coaching with Disha for clear thinking, steadier boundaries, and concrete next steps."
   activeNav="coaching"
 >
-  <header class="page-header">
-    <div class="coaching-hero">
-      <div class="hero-copy">
-        <span class="eyebrow">1:1 Coaching</span>
-        <h1>Clear thinking &amp; confident next steps.</h1>
-        <p class="muted intro">
-          I work 1:1 with engineers, scientists, and thoughtful professionals moving from
-          perfectionism, self-doubt, or feeling stuck to grounded self-leadership.
-        </p>
+  <header class="coaching-head">
+    <span class="volume-kicker">Vol. I</span>
+    <h1>1:1 Coaching</h1>
+    <p class="subtitle">Clear thinking and confident next steps.</p>
 
-        <p class="credibility-strip">
-          15+ years in AI &amp; Data Science &middot; 10+ years at Amazon (Sr. Applied Scientist)
-          &middot; 2 US Patents &middot; 100+ mentoring &amp; coaching sessions
-        </p>
+    <figure class="stage-figure plate-frame">
+      <Image
+        src={speakingImg}
+        alt="Disha presenting applied science research on stage"
+        widths={[480, 820]}
+        sizes="(max-width: 720px) 100vw, 660px"
+        format="webp"
+        quality={86}
+      />
+    </figure>
 
-        <div class="btn-row">
-          <a
-            href={SITE.links.coachingOneTimeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary"
-          >
-            Book a one-time coaching session
-          </a>
-        </div>
-      </div>
-
-      <figure class="hero-photo">
-        <Image
-          src={speakingImg}
-          alt="Disha presenting applied science research on stage"
-          widths={[420, 720]}
-          sizes="(max-width: 860px) 100vw, 400px"
-          format="webp"
-          quality={86}
-        />
-      </figure>
-    </div>
-
-    <p class="diff-note">
-      <strong>Coaching vs. Mentoring:</strong>{' '}
-      <a href={SITE.links.mentorship} target="_blank" rel="noopener noreferrer">
-        Mentoring (via ADPList)
-      </a>{' '}
-      is where I share direct advice, interview prep, and lessons from my own path in tech and AI.
-      Coaching is a reflective, question-led space focused on helping you build your own clarity,
-      confidence, boundaries, and next steps.
+    <p class="lead">
+      I coach engineers, scientists, and managers who feel stretched thin by perfectionism,
+      self-doubt, or stalled momentum.
     </p>
+
+    <p class="diff-line">
+      <strong>Coaching vs. Mentoring:</strong> In{' '}
+      <a href={SITE.links.mentorship} target="_blank" rel="noopener noreferrer">
+        mentoring (ADPList)
+      </a>
+      , I share direct advice, run mock interviews, and pass on lessons from sixteen years in tech.
+      In coaching, I ask questions that help you sort your own options, set boundaries, and decide
+      your next move.
+    </p>
+
+    <div class="btn-row">
+      <a
+        href={SITE.links.coachingOneTimeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary"
+      >
+        Book a session &nearr;
+      </a>
+    </div>
   </header>
 
-  <section class="clarity-grid" aria-label="Who coaching is for and outcomes">
-    <div class="card clarity-card">
-      <span class="eyebrow">Fit</span>
-      <h2>This is for you if…</h2>
-      <ul class="clarity-list">
-        <li>You’re trying to do it all perfectly and feeling stretched thin, burnt out, or second-guessing yourself.</li>
-        <li>You know your craft deeply, yet feel anxious or rushed speaking up in high-stakes rooms.</li>
-        <li>You’re navigating work transitions, promotions, or boundaries and feel stuck going in circles.</li>
-        <li>You want a calm, judgment-free sounding board to untangle what actually matters to you.</li>
-      </ul>
-    </div>
+  <MetricsGrid />
 
-    <div class="card clarity-card">
-      <span class="eyebrow">Outcomes</span>
-      <h2>What you walk away with</h2>
-      <ul class="outcome-list">
-        <li>
-          <strong>Clarity over noise:</strong> Untangle the real tension underneath feeling stuck, overwhelmed, or scattered.
-        </li>
-        <li>
-          <strong>Grounded self-leadership:</strong> Move past perfectionism and self-doubt into steadier confidence, consistency, and healthier boundaries.
-        </li>
-        <li>
-          <strong>A concrete next step:</strong> Leave with a realistic, values-aligned move you can act on right away — not generic advice.
-        </li>
-      </ul>
+  <section class="section" aria-label="Fit and outcomes">
+    <div class="two-col">
+      <div>
+        <h2 class="section-label col-head">This fits if you</h2>
+        <ul class="clean-list">
+          <li>Second-guess your decisions or hold yourself to impossible standards.</li>
+          <li>Feel rushed or anxious when speaking in senior rooms.</li>
+          <li>Face a role change, promotion, or boundary problem.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="section-label col-head">You leave with</h2>
+        <ul class="clean-list">
+          <li><strong>A clear problem statement</strong> instead of swirling noise.</li>
+          <li><strong>Firmer boundaries</strong> and steadier confidence.</li>
+          <li><strong>One concrete action</strong> you can take this week.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="calendar-section" aria-labelledby="schedule-heading">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">One-time coaching</span>
-        <h2 id="schedule-heading">Pick a time</h2>
-      </div>
-      <a href={SITE.links.coachingOneTimeUrl} target="_blank" rel="noopener noreferrer">
-        Open in Google Calendar &rarr;
+  <section class="section" aria-labelledby="schedule-heading">
+    <div class="section-head">
+      <h2 id="schedule-heading" class="section-label">One-time coaching</h2>
+      <a
+        href={SITE.links.coachingOneTimeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="section-more"
+      >
+        Open calendar &nearr;
       </a>
     </div>
 
-    <blockquote class="inline-proof">
-      “Disha was very helpful. She gave me clear, practical advice. Her experience in hiring made
-      the feedback concrete, and I left with a real plan.”
-      <cite>— ADPList Mentee</cite>
-    </blockquote>
-
-    <div class="calendar-frame-wrap card">
+    <div class="calendar-frame">
       <iframe
         src={SITE.links.coachingOneTimeEmbed}
         title="Book a one-time coaching session with Disha"
@@ -121,370 +105,240 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
         loading="lazy"
       ></iframe>
     </div>
-    <p class="form-note">
-      Prefer a full-screen view?{' '}
-      <a href={SITE.links.coachingOneTimeUrl} target="_blank" rel="noopener noreferrer">
-        Open the booking page directly
-      </a>{' '}
-      or <a href={url('/contact/')}>reach out with questions</a>.
-    </p>
-    <p class="free-onramp muted">
+
+    <p class="onramp">
       Not ready for a 1:1 yet? Start with my{' '}
       <a href="#group-sessions">free workshop slides</a> or{' '}
       <a href={url('/blog/')}>recent essays</a>.
     </p>
-  </section>
 
-  <section class="section" aria-labelledby="how-it-works-heading">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">Session outline</span>
-        <h2 id="how-it-works-heading">How a session works</h2>
-      </div>
-    </div>
-
-    <ol class="process-grid">
-      <li class="card process-step">
-        <span class="step-num">01</span>
-        <h3>Pick a time above</h3>
-        <p class="muted">
-          Choose an open slot directly on the calendar — no back-and-forth emails needed.
-        </p>
-      </li>
-      <li class="card process-step">
-        <span class="step-num">02</span>
-        <h3>Bring what’s on your mind</h3>
-        <p class="muted">
-          Share 2–3 lines of context when booking so we can skip small talk and dive straight into
-          what matters most.
-        </p>
-      </li>
-      <li class="card process-step">
-        <span class="step-num">03</span>
-        <h3>Explore &amp; lock in next steps</h3>
-        <p class="muted">
-          We’ll slow down, unpack assumptions together, and close with a clear, practical commitment
-          you feel grounded in.
-        </p>
-      </li>
+    <ol class="outline-list">
+      <li><span class="mono step-num">01</span> Pick an open slot above.</li>
+      <li><span class="mono step-num">02</span> Write two lines of context when you book.</li>
+      <li><span class="mono step-num">03</span> Think the problem through together and pick one next step.</li>
     </ol>
   </section>
 
-  <Testimonials heading="What mentees say" />
+  <Testimonials />
 
   <section id="group-sessions" class="section" aria-labelledby="group-sessions-heading">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">Free resources &middot; Hosted on ADPList</span>
-        <h2 id="group-sessions-heading">Past group sessions</h2>
-      </div>
+    <div class="section-head">
+      <h2 id="group-sessions-heading" class="section-label">Past group sessions</h2>
+      <span class="section-more">ADPList</span>
     </div>
 
-    <div class="group-grid">
-      <article class="group-card card">
-        <span class="pill">ADPList Group Session</span>
-        <h3>Learn How to Say “I Don’t Know”</h3>
-        <p class="muted">
-          Practical ways to handle uncertainty in interviews and workplace conversations with
-          calmness, honesty, and credibility.
-        </p>
+    <ul class="resource-list">
+      <li class="resource-row">
+        <div>
+          <h3>Learn How to Say “I Don’t Know”</h3>
+          <p class="muted">Answering hard questions with honesty and calm.</p>
+        </div>
         <a
           href="https://docs.google.com/presentation/d/1Gdz3KLRf4RepILiU1mZaFeGo4vWz_GRQ/edit?usp=sharing&ouid=117014533073556034714&rtpof=true&sd=true"
           target="_blank"
           rel="noopener noreferrer"
-          class="slides-link"
+          class="resource-link"
         >
-          View slides &rarr;
+          Slides &nearr;
         </a>
-      </article>
-
-      <article class="group-card card">
-        <span class="pill">ADPList Group Session</span>
-        <h3>BYOR: Resume Review</h3>
-        <p class="muted">
-          A bring-your-own-resume workshop covering how to tighten positioning, highlight
-          measurable impact, and tailor your story for tech &amp; science roles.
-        </p>
+      </li>
+      <li class="resource-row">
+        <div>
+          <h3>BYOR: Resume Review</h3>
+          <p class="muted">Sharpening impact for engineering and science roles.</p>
+        </div>
         <a
           href="https://docs.google.com/presentation/d/1RepbEjoqKG0xdLddjGV0d7BUxmeXRArN5UhVAcBMcGs/edit?usp=sharing"
           target="_blank"
           rel="noopener noreferrer"
-          class="slides-link"
+          class="resource-link"
         >
-          View slides &rarr;
+          Slides &nearr;
         </a>
-      </article>
-    </div>
+      </li>
+    </ul>
   </section>
 
-  <section id="peer-coaching" class="peer-card card" aria-labelledby="peer-heading">
-    <div class="peer-copy">
-      <span class="eyebrow">Fellow coaches</span>
-      <h2 id="peer-heading">Peer Coaching</h2>
-      <p class="muted">
-        If you’re also practicing coaching and would like to exchange peer coaching sessions,
-        reflect on practice, or trade feedback, I’d love to connect.
-      </p>
+  <section id="peer-coaching" class="section peer-block" aria-labelledby="peer-heading">
+    <div class="section-head">
+      <h2 id="peer-heading" class="section-label">Peer coaching</h2>
     </div>
-    <div class="peer-action">
+    <p class="muted peer-copy">
+      Practicing coach? Exchange a peer session or trade feedback with me.{' '}
       <a
         href={peerHref}
         target={isPeerExternal ? '_blank' : undefined}
         rel={isPeerExternal ? 'noopener noreferrer' : undefined}
-        class="btn btn-secondary"
       >
-        {isPeerExternal ? 'Book peer coaching' : 'Reach out for peer coaching'}
+        Book peer coaching &nearr;
       </a>
-    </div>
+    </p>
   </section>
 </BaseLayout>
 
 <style>
-  .page-header {
-    margin-bottom: 2.25rem;
+  .coaching-head h1 {
+    margin-bottom: 0;
   }
 
-  .coaching-hero {
-    display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 2.25rem;
-    align-items: start;
+  .stage-figure {
+    margin: 1.6rem 0;
   }
 
-  .hero-photo {
-    margin: 0.25rem 0 0;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-md);
-    background: var(--surface);
-  }
-
-  .hero-photo img {
+  .stage-figure img {
     width: 100%;
-    height: auto;
     display: block;
   }
 
-  .page-header h1 {
-    max-width: 22ch;
-  }
-
-  .intro {
-    max-width: 58ch;
-    font-size: 1.06rem;
-    margin-bottom: 1rem;
-  }
-
-  .credibility-strip {
-    margin: 0;
-    font-size: 0.87rem;
-    font-weight: 500;
-    color: var(--accent);
-    line-height: 1.6;
-  }
-
-  .free-onramp {
-    margin: 0.9rem 0 0;
-    font-size: 0.9rem;
-  }
-
-  .diff-note {
-    margin: 1.75rem 0 0;
-    font-size: 0.95rem;
-    color: var(--ink-muted);
-    background: var(--bg-subtle);
-    border-left: 3px solid var(--accent);
-    padding: 0.95rem 1.2rem;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  }
-
-  .diff-note strong {
-    color: var(--ink);
-  }
-
-  .clarity-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
-    margin-top: 2rem;
-  }
-
-  .clarity-card h2 {
-    font-size: 1.35rem;
+  .lead {
+    font-family: var(--serif);
+    font-size: 1.18rem;
+    line-height: 1.56;
     margin-bottom: 0.9rem;
   }
 
-  .clarity-list,
-  .outcome-list {
+  .diff-line {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--ink-3);
+    padding-left: 1rem;
+    border-left: 2px solid var(--stamp);
     margin: 0;
-    padding-left: 1.2rem;
+  }
+
+  .diff-line strong {
+    color: var(--ink-1);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .two-col {
     display: grid;
-    gap: 0.7rem;
-    font-size: 0.95rem;
-    color: var(--ink-muted);
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    padding-top: 1.15rem;
+    border-top: var(--hairline);
   }
 
-  .outcome-list strong {
-    color: var(--ink);
-    font-weight: 500;
+  .col-head {
+    margin-bottom: 0.8rem;
   }
 
-  .calendar-section {
-    margin-top: 3rem;
-  }
-
-  .inline-proof {
-    margin: 0 0 1.25rem;
-    padding: 0.95rem 1.2rem;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    font-family: var(--font-serif);
-    font-size: 1.02rem;
-    color: var(--ink);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-  }
-
-  .inline-proof cite {
-    font-family: var(--font-sans);
-    font-style: normal;
-    font-size: 0.84rem;
-    color: var(--ink-soft);
-    white-space: nowrap;
-  }
-
-  .calendar-frame-wrap {
+  .clean-list {
+    list-style: none;
     padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.65rem;
+    font-family: var(--serif);
+    font-size: 1.04rem;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+
+  .clean-list strong {
+    color: var(--ink-1);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .calendar-frame {
+    border: 1px solid rgba(36, 28, 21, 0.24);
     overflow: hidden;
     background: #ffffff;
   }
 
   .calendar-iframe {
     width: 100%;
-    min-height: 640px;
+    min-height: 620px;
     border: 0;
     display: block;
   }
 
-  .process-grid {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
+  .onramp {
+    margin: 0.9rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.96rem;
+    color: var(--ink-3);
   }
 
-  .process-step {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
+  .outline-list {
+    list-style: none;
+    padding: 1.25rem 0 0;
+    margin: 1.25rem 0 0;
+    border-top: var(--hairline);
+    display: grid;
+    gap: 0.5rem;
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--ink-3);
   }
 
   .step-num {
-    font-family: var(--font-serif);
-    font-size: 1.15rem;
-    color: var(--accent);
-    font-weight: 500;
+    display: inline-block;
+    width: 1.8rem;
+    color: var(--stamp);
+    font-size: 0.82rem;
   }
 
-  .process-step h3 {
-    font-size: 1.15rem;
+  .resource-list {
+    list-style: none;
+    padding: 0;
     margin: 0;
   }
 
-  .process-step p {
-    margin: 0;
-    font-size: 0.93rem;
-  }
-
-  .group-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.25rem;
-  }
-
-  .group-card {
+  .resource-row {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.65rem;
-  }
-
-  .group-card h3 {
-    margin: 0.15rem 0 0;
-  }
-
-  .group-card p {
-    margin: 0;
-    flex: 1;
-    font-size: 0.95rem;
-  }
-
-  .slides-link {
-    font-size: 0.93rem;
-    font-weight: 500;
-    margin-top: 0.35rem;
-  }
-
-  .peer-card {
-    margin-top: 3.5rem;
-    background: var(--bg-subtle);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
     gap: 1.25rem;
-    padding: 1.75rem 2rem;
+    padding: 1rem 0;
+    border-bottom: var(--hairline);
+  }
+
+  .resource-row:first-child {
+    padding-top: 0.25rem;
+  }
+
+  .resource-row h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    margin: 0 0 0.2rem;
+  }
+
+  .resource-row p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.96rem;
+    margin: 0;
+  }
+
+  .resource-link {
+    font-family: var(--caps);
+    font-size: 0.88rem;
+    white-space: nowrap;
   }
 
   .peer-copy {
-    max-width: 56ch;
+    font-family: var(--serif);
+    font-size: 1.06rem;
+    margin: 0;
   }
 
-  .peer-copy h2 {
-    margin-bottom: 0.45rem;
-  }
-
-  .peer-copy p {
-    margin-bottom: 0;
-  }
-
-  .peer-action {
-    flex-shrink: 0;
-  }
-
-  @media (max-width: 860px) {
-    .coaching-hero {
+  @media (max-width: 640px) {
+    .two-col {
       grid-template-columns: 1fr;
       gap: 1.5rem;
     }
 
-    .hero-photo {
-      max-width: 480px;
-      margin-top: 0;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .clarity-grid,
-    .process-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 640px) {
     .calendar-iframe {
-      min-height: 560px;
+      min-height: 540px;
     }
 
-    .peer-card {
-      padding: 1.5rem;
+    .resource-row {
+      flex-direction: column;
+      gap: 0.35rem;
     }
   }
 </style>

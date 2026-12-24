@@ -1,12 +1,26 @@
 import type { ImageMetadata } from 'astro';
 import manifest from './art-manifest.json';
 
+export const ART_TAG_LABELS: Record<string, string> = {
+  nature: 'Nature',
+  botanical: 'Botanical',
+  animals: 'Animals',
+  architecture: 'Architecture',
+  'still-life': 'Still life',
+  portrait: 'Portrait',
+  lettering: 'Lettering',
+  abstract: 'Abstract',
+};
+
 export interface ArtworkItem {
   filename: string;
   path: string;
   caption: string;
   alt: string;
   isGif: boolean;
+  tags: string[];
+  mediumSlug: string;
+  mediumLabel: string;
   image: ImageMetadata;
 }
 
@@ -37,10 +51,19 @@ export const ART_MEDIUMS: ArtMedium[] = manifest.map((medium) => ({
   description: medium.description,
   artworks: medium.artworks.map((item) => ({
     ...item,
+    tags: item.tags ?? [],
+    mediumSlug: medium.slug,
+    mediumLabel: medium.label,
     image: resolveArtworkImage(item.path),
   })),
 }));
 
+export const ALL_ARTWORKS: ArtworkItem[] = ART_MEDIUMS.flatMap((m) => m.artworks);
+
 export function getArtMedium(slug: string): ArtMedium | undefined {
   return ART_MEDIUMS.find((m) => m.slug === slug);
+}
+
+export function formatArtTag(tag: string): string {
+  return ART_TAG_LABELS[tag] ?? tag;
 }

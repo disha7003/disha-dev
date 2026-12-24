@@ -10,21 +10,21 @@ import coverImg from '../../assets/books/currently-writing-cover.jpg';
   description="Disha's work-in-progress narrative fiction manuscript."
   activeNav="books"
 >
-  <header class="page-header">
-    <nav class="sub-nav">
+  <header class="page-head">
+    <nav class="back-nav">
       <a href={url('/books/')}>&larr; Books</a>
     </nav>
-    <span class="eyebrow">Work in progress</span>
     <h1>Currently Writing</h1>
+    <p class="subtitle">Narrative fiction, work in progress.</p>
   </header>
 
-  <section class="writing-card card">
-    <div class="cover-col">
+  <section class="writing-layout">
+    <div class="cover-col plate-frame">
       <Image
         src={coverImg}
         alt="Concept cover for Disha's narrative fiction manuscript"
-        widths={[320, 560]}
-        sizes="(max-width: 720px) 260px, 300px"
+        widths={[280, 520]}
+        sizes="(max-width: 640px) 220px, 240px"
         format="webp"
         quality={86}
         class="book-cover"
@@ -32,62 +32,62 @@ import coverImg from '../../assets/books/currently-writing-cover.jpg';
     </div>
 
     <div class="details-col">
-      <span class="pill">Narrative Fiction</span>
-      <h2>A story about learning that being average is okay</h2>
+      <h2>Learning that being average is okay</h2>
       <p>
-        It’s a story of two friends on a self-discovery journey to learn that being average is okay.
+        Two friends go on a self-discovery journey around friendship, journaling, mental health, and
+        self-acceptance.
       </p>
       <p class="muted">
-        <strong>Themes explored:</strong> self-acceptance, friendship, journaling, mental health.
-      </p>
-      <p>
-        Currently looking for beta readers and editors — if this sounds like something you’d enjoy
-        reading and giving honest feedback on, I’d love to hear from you.
+        I am looking for beta readers and editors. Write to me if you want an early draft.
       </p>
       <div class="btn-row">
-        <a href={url('/contact/')} class="btn btn-primary">Reach out to beta read</a>
+        <a href={url('/contact/')} class="btn btn-primary">Beta read &rsaquo;</a>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .sub-nav {
+  .back-nav {
     margin-bottom: 1rem;
-    font-size: 0.92rem;
+    font-family: var(--caps);
+    font-size: 0.88rem;
   }
 
-  .page-header {
+  .page-head {
     margin-bottom: 2rem;
+    padding-bottom: 1.15rem;
+    border-bottom: var(--hairline);
   }
 
-  .writing-card {
+  .writing-layout {
     display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 2.25rem;
-    align-items: center;
-    padding: 2rem;
+    grid-template-columns: 220px 1fr;
+    gap: 2rem;
+    align-items: start;
   }
 
   .book-cover {
     width: 100%;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-md);
   }
 
-  .details-col .pill {
+  .details-col h2 {
+    font-size: 1.4rem;
     margin-bottom: 0.75rem;
   }
 
-  @media (max-width: 720px) {
-    .writing-card {
+  .details-col p {
+    font-family: var(--serif);
+    font-size: 1.08rem;
+  }
+
+  @media (max-width: 640px) {
+    .writing-layout {
       grid-template-columns: 1fr;
-      padding: 1.5rem;
     }
 
     .cover-col {
-      max-width: 240px;
+      max-width: 210px;
     }
   }
 </style>

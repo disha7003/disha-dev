@@ -3,6 +3,9 @@ name: Deploy Astro site to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Weekly rebuild (Mondays 08:00 UTC) to keep Goodreads Currently Reading shelf fresh
+    - cron: '0 8 * * 1'
   workflow_dispatch:
 
 permissions:

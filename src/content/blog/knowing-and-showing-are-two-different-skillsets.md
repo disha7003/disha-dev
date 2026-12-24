@@ -1,6 +1,6 @@
 ---
 title: "Knowing and showing are two different skillsets"
-description: "On sitting with anxiety in high-stakes rooms, learning to say 'I don't know,' and why technical competence alone rarely makes your work visible."
+description: "Sitting with anxiety in senior rooms, saying 'I don't know,' and making technical work visible."
 pubDate: 2026-12-08
 category: "Career & Mentoring"
 tags: ["executive-presence", "communication", "mentoring", "confidence", "career"]
@@ -9,49 +9,47 @@ coverAlt: "Disha presenting applied science research on stage"
 isBookSummary: false
 ---
 
-<!-- TODO: Review and personalize anytime — distilled from deeper recurring themes in your coaching & mentoring conversations, with zero mentee details -->
+Technical training teaches a quiet bargain: study hard, build solid systems, and your work will speak for itself.
 
-In technical fields, most of us grow up believing a quiet bargain: if you study hard enough, build reliable systems, and genuinely know your craft, your work will speak for itself.
+Then you walk into a design review, a stakeholder meeting, or an interview. Someone asks a pointed question. You know the domain cold, yet your pulse climbs, your thoughts scatter, and the answer that leaves your mouth sounds smaller than what sits in your head.
 
-Then you walk into a senior design review, a stakeholder meeting, or an interview. Someone asks a pointed question. Even when you *know* the domain inside out, your heart speeds up, your thoughts scatter, and the answer that comes out feels like a fraction of what lives in your head.
+In mentoring sessions, I repeat one line: **knowing and showing are two different skillsets.**
 
-One line I find myself repeating often in mentoring conversations is simple: **knowing and showing are two different skillsets.**
+Technical mastery takes one kind of practice. Explaining your thinking in a room with competing priorities takes another, and few schools or jobs teach the second.
 
-Building technical mastery is one craft. Articulating your thinking calmly in a room full of competing priorities is another — and almost nobody teaches the second one.
+## The anxiety in senior rooms
 
-## The quiet anxiety nobody admits to
+Four or five years passed in my career before I sat in a meeting without dreading my turn to speak.
 
-It took me almost four or five years into my career before I could sit in a meeting and not feel anxious about what I was about to say.
+Early on, you assume the calmest voice in the room knows more than you do. Most days, they hold the same gaps you do. They practiced **staying steady without an instant answer**.
 
-Early on, it’s easy to assume that the calmest voices in the room simply know more than you do. Usually, they don’t. What they’ve practiced is **staying grounded when they don’t have an immediate answer**.
+People call that executive presence. In practice, it means refusing to panic in uncertainty. Say, *"I don't have the exact number in front of me. Here is how I frame the trade-off, and I will check the data by tomorrow."* That sentence builds more trust than bluffing through a guess.
 
-A big part of what people call “executive presence” isn’t polish or volume — it’s refusing to panic in the presence of uncertainty. Accepting that it is completely okay not to know everything on the spot changes your posture in a room. Saying, *“I don’t have the exact number in front of me, but here is how I’d frame the trade-off and check it by tomorrow,”* builds far more trust than bluffing through an answer.
+*(I hosted an ADPList group session on this topic, [Learn How to Say "I Don't Know"](https://docs.google.com/presentation/d/1Gdz3KLRf4RepILiU1mZaFeGo4vWz_GRQ/edit?usp=sharing&ouid=117014533073556034714&rtpof=true&sd=true), because it comes up in session after session.)*
 
-*(I even ended up hosting a whole ADPList group session on this — [Learn How to Say “I Don’t Know”](https://docs.google.com/presentation/d/1Gdz3KLRf4RepILiU1mZaFeGo4vWz_GRQ/edit?usp=sharing&ouid=117014533073556034714&rtpof=true&sd=true) — because it comes up so often.)*
+## Show the scaffolding
 
-## Show the scaffolding, not just the conclusion
+Nerves push you to blurt out the final answer to prove speed. Skipping your reasoning hides the judgment senior reviewers came to see.
 
-When you’re nervous, the instinct is to jump straight to the final answer to prove you’re fast. Ironically, skipping your reasoning hides the exact senior judgment people are trying to evaluate.
+Four habits make your thinking visible without sounding like self-promotion:
 
-A few small habits help make your thinking visible without turning into self-promotion:
+- **State your assumptions first.** Before proposing a model or architecture, name your constraints. A tense Q&A turns into joint problem-solving.
+- **Write a one-line goal.** Technical teams get buried in metrics and tooling. Name the customer or business problem in one plain sentence so non-technical partners can follow along.
+- **Keep a Friday log.** Write three lines at the end of each week: what shipped, what comes next, and one open risk for your next 1:1. Clear notes take the awkwardness out of visibility.
+- **Address friction early.** When a peer leaves sharp remarks in public or priorities drift, bring it up in a 1:1 that week instead of swallowing the tension.
 
-- **Name your assumptions up front.** Before proposing a model, architecture, or plan, state the constraints you’re working under. It turns a tense Q&A into a shared problem-solving session.
-- **Write a one-line goal for what you’re building.** Technical teams often get lost in metrics and tooling. Being able to state in one plain sentence what customer or business problem your work solves immediately bridges the gap with non-technical stakeholders.
-- **Keep a lightweight weekly log.** Jot down three things every Friday: what moved forward, what’s next, and one question or risk worth surfacing in your next 1:1. Visibility stops feeling awkward when it’s just clear documentation.
-- **Treat difficult dynamics directly and early.** When communication with a peer or partner feels off — sharp remarks in public, unclear ticket expectations, or misaligned priorities — addressing expectations calmly in a 1:1 almost always works better than absorbing the tension in silence.
+## Depth over constant fluency
 
-## Depth beats performing fluency
+New AI models and frameworks drop each week. Trying to sound fluent in all of them exhausts you and feeds self-doubt.
 
-With AI evolving every week, there is a constant temptation to try to sound fluent in every new model, framework, and buzzword. That race is exhausting, and it quietly feeds imposter syndrome.
-
-The professionals who feel most settled in senior rooms usually take the opposite path: they **double down on genuine depth** — strong fundamentals plus real understanding of a domain they care about — and let curiosity carry the rest. You don’t need to cover everything to bring unmistakable value to the table.
+Senior engineers who look settled in big rooms pick a narrower lane. They build strong fundamentals in a domain they care about and stay curious about the rest. You bring value through depth, not broad trivia.
 
 ## Practice in low-stakes rooms
 
-Just like coding, writing, or painting, showing your work clearly only gets easier through repetition. Practicing out loud — in mock interviews, with a trusted peer, or in a regular coaching check-in — lets you build muscle memory *before* the stakes feel high.
+Coding, writing, and painting improve with reps. Speaking in high-stakes rooms works the same way. Run mock interviews, rehearse with a peer, or use a coaching session to build muscle memory before the room matters.
 
-If you’ve ever left a meeting thinking, *“I knew that — why couldn’t I say it clearly?”*, you aren’t behind. You’ve just reached the point in your growth where the next skill to practice isn’t knowing more — it’s letting your voice catch up with what you already know.
+You leave a meeting thinking, *"I knew that. Why did it come out tangled?"* You have enough knowledge already. Now practice letting your voice match what you know.
 
 ---
 
-If this resonates and you’d like a low-stakes space to practice or think through your next step, you can explore [1:1 Coaching](/coaching/) or connect on [ADPList](https://adplist.org/mentors/disha).
+For a low-stakes place to practice or think through a next step, visit [1:1 Coaching](/coaching/) or find me on [ADPList](https://adplist.org/mentors/disha).

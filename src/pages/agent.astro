@@ -1,0 +1,390 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ART_MEDIUMS } from '../data/art';
+import { SITE, url } from '../config/site';
+
+const totalArtworks = ART_MEDIUMS.reduce((sum, m) => sum + m.artworks.length, 0);
+
+const tools = [
+  {
+    name: 'get_profile',
+    endpoint: url('/api/profile.json'),
+    summary: 'Bio, highlights, contact, endpoints',
+  },
+  {
+    name: 'get_coaching',
+    endpoint: url('/api/coaching.json'),
+    summary: 'Coaching, metrics, calendars, slides',
+  },
+  {
+    name: 'get_bookshelf',
+    endpoint: url('/api/books.json'),
+    summary: 'Live Goodreads shelf, summaries, novel',
+  },
+  {
+    name: 'list_writing',
+    endpoint: url('/api/writing.json'),
+    summary: 'Essays with full Markdown and Substack',
+  },
+  {
+    name: 'list_art',
+    endpoint: url('/api/art.json'),
+    summary: `${ART_MEDIUMS.length} mediums and ${totalArtworks} artworks`,
+  },
+  {
+    name: 'agent_card',
+    endpoint: url('/.well-known/agent.json'),
+    summary: 'A2A discovery and tool schema',
+  },
+];
+---
+
+<BaseLayout
+  title="Agent & MCP"
+  description="Machine-readable JSON API, WebMCP tools, A2A agent card, and llms.txt for disha.dev."
+  activeNav="agent"
+>
+  <header class="agent-head">
+    <span class="mono-kicker">MCP &middot; WEBMCP &middot; JSON API</span>
+    <h1>Agent-readable</h1>
+    <p class="subtitle">
+      Structured JSON endpoints, browser WebMCP tools, and plain Markdown. Agents query this site
+      without parsing HTML.
+    </p>
+  </header>
+
+  <section class="playground" aria-label="Interactive tool runner">
+    <div class="play-bar">
+      <span class="caps">Tool Runner</span>
+      <span class="mono status-badge" id="webmcp-status">Checking WebMCP…</span>
+    </div>
+
+    <div class="tool-tabs" role="tablist" aria-label="Available agent tools">
+      {tools.map((t, i) => (
+        <button
+          type="button"
+          role="tab"
+          class:list={['tool-tab', { active: i === 0 }]}
+          data-tool-name={t.name}
+          data-tool-endpoint={t.endpoint}
+          data-tool-summary={t.summary}
+          aria-selected={i === 0 ? 'true' : 'false'}
+        >
+          <span class="mono">{t.name}()</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="play-meta">
+      <div class="play-endpoint mono">
+        <span class="method">GET</span>
+        <a id="tool-url-link" href={tools[0].endpoint}>{tools[0].endpoint}</a>
+        <span class="latency" id="tool-latency"></span>
+      </div>
+      <button type="button" class="mini-btn caps" id="tool-copy-btn">Copy JSON</button>
+    </div>
+
+    <pre class="json-output mono" id="tool-output">Loading…</pre>
+  </section>
+
+  <section class="section" aria-labelledby="discovery-heading">
+    <div class="section-head">
+      <h2 id="discovery-heading" class="section-label">Discovery Endpoints</h2>
+    </div>
+
+    <ul class="endpoint-list">
+      <li>
+        <a href={url('/.well-known/agent.json')} class="mono">/.well-known/agent.json</a>
+        <span class="muted">A2A Agent Card and tool schema</span>
+      </li>
+      <li>
+        <a href={url('/llms.txt')} class="mono">/llms.txt</a>
+        <span class="muted">Markdown index</span>
+      </li>
+      <li>
+        <a href={url('/llms-full.txt')} class="mono">/llms-full.txt</a>
+        <span class="muted">Full site and essay text</span>
+      </li>
+      <li>
+        <a href={url('/api/books.json')} class="mono">/api/books.json</a>
+        <span class="muted">Goodreads Currently Reading JSON</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="cli-heading">
+    <div class="section-head">
+      <h2 id="cli-heading" class="section-label">Connect</h2>
+    </div>
+
+    <div class="snippet-box">
+      <div class="snippet-head mono">
+        <span>curl</span>
+        <button type="button" class="mini-btn caps" data-copy-snippet="curl -s https://disha.dev/.well-known/agent.json | jq">
+          Copy
+        </button>
+      </div>
+      <pre class="snippet-code mono">curl -s {SITE.url}/.well-known/agent.json | jq</pre>
+    </div>
+
+    <p class="mcp-note">
+      Every page registers these five tools on <code>navigator.modelContext</code> for WebMCP
+      browsers. The repository also includes a Cloudflare Worker MCP server
+      (<code>workers/mcp-server.ts</code>) for remote MCP clients such as Claude and Cursor.
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  const initAgentRunner = () => {
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tool-endpoint]'));
+    const outputEl = document.getElementById('tool-output');
+    const urlLink = document.getElementById('tool-url-link') as HTMLAnchorElement | null;
+    const latencyEl = document.getElementById('tool-latency');
+    const copyBtn = document.getElementById('tool-copy-btn');
+    const statusEl = document.getElementById('webmcp-status');
+    if (tabs.length === 0 || !outputEl || outputEl.dataset.bound) return;
+    outputEl.dataset.bound = 'true';
+
+    if (statusEl) {
+      const hasWebMcp = typeof (navigator as any).modelContext?.registerTool === 'function';
+      statusEl.textContent = hasWebMcp ? 'WEBMCP ACTIVE' : 'JSON API LIVE';
+    }
+
+    let latestJson = '';
+
+    const runTool = async (tab: HTMLButtonElement) => {
+      const endpoint = tab.dataset.toolEndpoint || '';
+      tabs.forEach((t) => {
+        const isSelected = t === tab;
+        t.classList.toggle('active', isSelected);
+        t.setAttribute('aria-selected', String(isSelected));
+      });
+
+      if (urlLink) {
+        urlLink.href = endpoint;
+        urlLink.textContent = endpoint;
+      }
+      outputEl.textContent = 'Fetching…';
+
+      const t0 = performance.now();
+      try {
+        const res = await fetch(endpoint);
+        const data = await res.json();
+        const ms = Math.max(1, Math.round(performance.now() - t0));
+        latestJson = JSON.stringify(data, null, 2);
+        outputEl.textContent = latestJson;
+        if (latencyEl) latencyEl.textContent = `200 OK · ${ms}ms`;
+      } catch {
+        outputEl.textContent = '{ "error": "Unable to fetch endpoint" }';
+        if (latencyEl) latencyEl.textContent = 'ERR';
+      }
+    };
+
+    tabs.forEach((tab) => tab.addEventListener('click', () => runTool(tab)));
+    if (tabs[0]) runTool(tabs[0]);
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(latestJson);
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy JSON';
+        }, 1600);
+      } catch {
+        // Ignore
+      }
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-snippet]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copySnippet || '');
+          const prev = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => {
+            btn.textContent = prev;
+          }, 1600);
+        } catch {
+          // Ignore
+        }
+      });
+    });
+  };
+  initAgentRunner();
+  document.addEventListener('astro:page-load', initAgentRunner);
+</script>
+
+<style>
+  .agent-head {
+    margin-bottom: 2.25rem;
+  }
+
+  .mono-kicker {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-4);
+    margin-bottom: 0.6rem;
+  }
+
+  .playground {
+    border-top: var(--hairline);
+    border-bottom: var(--hairline);
+  }
+
+  .play-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.65rem 0;
+    border-bottom: var(--hairline);
+    color: var(--ink-1);
+    font-size: 0.92rem;
+  }
+
+  .status-badge {
+    font-size: 0.7rem;
+    color: var(--stamp);
+    letter-spacing: 0.06em;
+  }
+
+  .tool-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.15rem;
+    padding: 0.55rem 0;
+    border-bottom: var(--hairline);
+  }
+
+  .tool-tab {
+    appearance: none;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-4);
+    padding: 0.25rem 0;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: color var(--dur-micro) var(--ease-out),
+      border-color var(--dur-micro) var(--ease-out);
+  }
+
+  .tool-tab:hover,
+  .tool-tab.active {
+    color: var(--stamp);
+    border-bottom-color: var(--stamp);
+  }
+
+  .play-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: var(--hairline);
+    font-size: 0.76rem;
+  }
+
+  .play-endpoint {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .method {
+    color: var(--stamp);
+    font-weight: 500;
+  }
+
+  .latency {
+    color: var(--ink-4);
+  }
+
+  .mini-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--stamp);
+    padding: 0.2rem 0;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .mini-btn:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .json-output {
+    margin: 0;
+    padding: 1rem 0;
+    max-height: 400px;
+    overflow: auto;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    background: transparent;
+    color: var(--ink-2);
+  }
+
+  .endpoint-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .endpoint-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: var(--hairline);
+    font-size: 0.92rem;
+  }
+
+  .snippet-box {
+    border-top: var(--hairline);
+    border-bottom: var(--hairline);
+  }
+
+  .snippet-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.45rem 0;
+    border-bottom: var(--hairline);
+    font-size: 0.75rem;
+    color: var(--ink-4);
+  }
+
+  .snippet-code {
+    margin: 0;
+    padding: 0.75rem 0;
+    font-size: 0.82rem;
+    overflow-x: auto;
+  }
+
+  .mcp-note {
+    margin: 1.15rem 0 0;
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--ink-3);
+  }
+
+  .mcp-note code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    color: var(--ink-1);
+  }
+
+  @media (max-width: 560px) {
+    .endpoint-list li {
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+  }
+</style>

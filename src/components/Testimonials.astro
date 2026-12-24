@@ -1,5 +1,5 @@
 ---
-import { SITE, url } from '../config/site';
+import { SITE } from '../config/site';
 
 interface Testimonial {
   quote: string;
@@ -31,92 +31,70 @@ const testimonials: Testimonial[] = [
 
 interface Props {
   heading?: string;
-  eyebrow?: string;
-  showCta?: boolean;
 }
 
-const {
-  heading = 'Kind words from mentees',
-  eyebrow = 'From 1:1 sessions on ADPList',
-  showCta = false,
-} = Astro.props;
+const { heading = 'Notes from mentees' } = Astro.props;
 ---
 
-<section class="section" aria-labelledby="testimonials-heading">
-  <div class="section-header">
-    <div>
-      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-      <h2 id="testimonials-heading">{heading}</h2>
-    </div>
-    <a href={SITE.links.mentorship} target="_blank" rel="noopener noreferrer">
-      More on ADPList &rarr;
+<section class="section reveal" aria-labelledby="testimonials-heading">
+  <div class="section-head">
+    <h2 id="testimonials-heading" class="section-label">{heading}</h2>
+    <a
+      href={SITE.links.mentorship}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="section-more"
+    >
+      ADPList &nearr;
     </a>
   </div>
 
-  <div class="testimonial-grid">
+  <div class="quote-list">
     {testimonials.map((t) => (
-      <figure class="testimonial-card card">
+      <figure class="quote-row">
         <blockquote>“{t.quote}”</blockquote>
         <figcaption>
-          <span class="author">{t.author}</span>
-          <span class="role">{t.role}</span>
+          <strong>{t.author}</strong> &middot; {t.role}
         </figcaption>
       </figure>
     ))}
   </div>
-
-  {showCta && (
-    <p class="testimonials-cta muted">
-      Interested in working together? <a href={url('/coaching/')}>Explore 1:1 Coaching &rarr;</a>
-    </p>
-  )}
 </section>
 
 <style>
-  .testimonial-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.25rem;
-  }
-
-  .testimonial-card {
-    margin: 0;
+  .quote-list {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 1.15rem;
   }
 
-  .testimonial-card blockquote {
+  .quote-row {
     margin: 0;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .quote-row:first-child {
+    padding-top: 0.25rem;
+  }
+
+  .quote-row blockquote {
+    margin: 0 0 0.55rem;
     font-family: var(--font-serif);
-    font-size: 1.03rem;
-    line-height: 1.62;
+    font-size: 1.08rem;
+    line-height: 1.56;
     color: var(--ink);
   }
 
-  .testimonial-card figcaption {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .testimonial-card .author {
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: var(--ink);
-  }
-
-  .testimonial-card .role {
-    font-size: 0.83rem;
+  .quote-row figcaption {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.94rem;
     color: var(--ink-soft);
   }
 
-  .testimonials-cta {
-    margin-top: 1.15rem;
-    margin-bottom: 0;
-    font-size: 0.94rem;
+  .quote-row figcaption strong {
+    color: var(--ink);
+    font-weight: 400;
+    font-style: normal;
   }
 </style>

@@ -1,0 +1,288 @@
+---
+export interface VolumeItem {
+  numeral: string;
+  title: string;
+  subtitle: string;
+  href: string;
+  cloth: string;
+  ink?: string;
+  height?: number;
+  width?: number;
+  external?: boolean;
+  footLabel?: string;
+}
+
+interface Props {
+  volumes: VolumeItem[];
+  compact?: boolean;
+}
+
+const { volumes, compact = false } = Astro.props;
+const defaultHeights = compact
+  ? [176, 164, 188, 170, 166]
+  : [224, 206, 236, 216, 218];
+const defaultWidths = compact
+  ? [42, 38, 44, 42, 40]
+  : [52, 48, 54, 54, 46];
+---
+
+<div class:list={['spine-shelf', { compact }]} data-spine-shelf>
+  <div class="spine-row" role="list" aria-label="Site volumes">
+    {volumes.map((vol, idx) => {
+      const h = vol.height ?? defaultHeights[idx % defaultHeights.length];
+      const w = vol.width ?? defaultWidths[idx % defaultWidths.length];
+      const isLast = idx === volumes.length - 1;
+      return (
+        <a
+          role="listitem"
+          href={vol.href}
+          target={vol.external ? '_blank' : undefined}
+          rel={vol.external ? 'noopener noreferrer' : undefined}
+          class:list={['spine-book', { 'spine-book--lean': isLast }]}
+          style={`--cloth: ${vol.cloth}; --foil: ${vol.ink || '#f6efe2'}; --spine-h: ${h}px; --spine-w: ${w}px;`}
+          data-spine-link
+          data-vol-caption={`Vol. ${vol.numeral} · ${vol.title} · ${vol.subtitle}`}
+        >
+          <span class="spine-headband" aria-hidden="true"></span>
+          <span class="spine-band" aria-hidden="true"></span>
+          <span class="spine-num caps">{vol.numeral}</span>
+          <span class="spine-title">{vol.title}</span>
+          <span class="spine-foot caps">{vol.footLabel || 'Disha'}</span>
+          <span class="spine-band" aria-hidden="true"></span>
+        </a>
+      );
+    })}
+  </div>
+
+  <div class="spine-ledge" aria-hidden="true"></div>
+
+  <p class="spine-caption" data-spine-caption aria-live="polite">
+    Find your favorite book
+  </p>
+</div>
+
+<script>
+  const initSpineShelf = () => {
+    document.querySelectorAll<HTMLElement>('[data-spine-shelf]').forEach((root) => {
+      if (root.dataset.bound) return;
+      root.dataset.bound = 'true';
+
+      const captionEl = root.querySelector<HTMLElement>('[data-spine-caption]');
+      if (!captionEl) return;
+      const defaultText = captionEl.textContent?.trim() || 'Find your favorite book';
+
+      const setCaption = (text: string, active: boolean) => {
+        captionEl.textContent = text;
+        captionEl.classList.toggle('is-active', active);
+      };
+
+      root.querySelectorAll<HTMLAnchorElement>('[data-spine-link]').forEach((link) => {
+        const text = link.dataset.volCaption || defaultText;
+        link.addEventListener('mouseenter', () => setCaption(text, true));
+        link.addEventListener('focus', () => setCaption(text, true));
+        link.addEventListener('mouseleave', () => setCaption(defaultText, false));
+        link.addEventListener('blur', () => setCaption(defaultText, false));
+      });
+    });
+  };
+
+  initSpineShelf();
+  document.addEventListener('astro:page-load', initSpineShelf);
+</script>
+
+<style>
+  .spine-shelf {
+    width: 100%;
+    padding-top: 0.15rem;
+  }
+
+  .spine-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    padding: 0.5rem 0.5rem 0;
+  }
+
+  .spine-book {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--spine-w, 48px);
+    height: var(--spine-h, 196px);
+    padding: 10px 4px 9px;
+    border-radius: 2px 2px 0 0;
+    background-color: var(--cloth);
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.17) 0%,
+      rgba(255, 255, 255, 0.05) 18%,
+      transparent 48%,
+      rgba(0, 0, 0, 0.28) 100%
+    );
+    color: var(--foil);
+    text-decoration: none;
+    border: 1px solid rgba(24, 18, 13, 0.45);
+    border-bottom: 0;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 232, 0.16),
+      0 2px 6px rgba(36, 28, 21, 0.14);
+    transform-origin: bottom center;
+    transition: transform 260ms var(--ease-smooth),
+      box-shadow 260ms var(--ease-smooth);
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .spine-book--lean {
+    margin-left: 7px;
+    transform-origin: bottom left;
+    transform: rotate(3.4deg);
+  }
+
+  @media (hover: hover) {
+    .spine-book:hover {
+      color: var(--foil);
+      text-decoration: none;
+      transform: translateY(-10px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 232, 0.22),
+        0 12px 18px -10px rgba(36, 28, 21, 0.42);
+      z-index: 2;
+    }
+  }
+
+  .spine-book:focus-visible {
+    color: var(--foil);
+    text-decoration: none;
+    transform: translateY(-10px);
+    outline: 2px solid var(--stamp);
+    outline-offset: 3px;
+    z-index: 2;
+  }
+
+  .spine-headband {
+    position: absolute;
+    top: -3px;
+    left: 4px;
+    right: 4px;
+    height: 3px;
+    border-radius: 1px 1px 0 0;
+    background: repeating-linear-gradient(
+      90deg,
+      #f5ede0 0px,
+      #f5ede0 2px,
+      rgba(138, 59, 36, 0.55) 2px,
+      rgba(138, 59, 36, 0.55) 4px
+    );
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  .spine-band {
+    width: 100%;
+    height: 4px;
+    border-top: 1px solid rgba(246, 239, 226, 0.36);
+    border-bottom: 1px solid rgba(246, 239, 226, 0.18);
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+
+  .spine-num {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    opacity: 0.78;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .spine-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--serif);
+    font-size: 0.88rem;
+    line-height: 1.06;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.22rem 0;
+  }
+
+  .spine-foot {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    opacity: 0.65;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .spine-ledge {
+    height: 1px;
+    width: 100%;
+    background: var(--rule-strong);
+    position: relative;
+  }
+
+  .spine-ledge::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 1px;
+    height: 7px;
+    background: linear-gradient(to bottom, rgba(36, 28, 21, 0.08), transparent);
+    pointer-events: none;
+  }
+
+  .spine-caption {
+    margin: 0.58rem 0 0;
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.86rem;
+    color: var(--ink-4);
+    min-height: 1.45em;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+
+  .spine-caption.is-active {
+    color: var(--ink-1);
+  }
+
+  @media (max-width: 480px) {
+    .spine-row {
+      gap: 4px;
+      padding-inline: 0.15rem;
+    }
+
+    .spine-book {
+      width: max(44px, var(--spine-w, 44px));
+      height: var(--spine-h, 176px);
+      padding: 10px 3px 9px;
+    }
+
+    .spine-book--lean {
+      margin-left: 5px;
+    }
+
+    .spine-title {
+      font-size: 0.92rem;
+    }
+
+    .spine-caption {
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spine-book:hover,
+    .spine-book:focus-visible {
+      transform: none;
+    }
+  }
+</style>

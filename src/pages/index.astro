@@ -1,314 +1,365 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Testimonials from '../components/Testimonials.astro';
-import UpdatesForm from '../components/UpdatesForm.astro';
+import VolumeBooks, { type VolumeItem } from '../components/VolumeBooks.astro';
 import { ART_MEDIUMS } from '../data/art';
-import { getSubstackPosts } from '../data/substack';
-import { SITE, getReadingTime, url } from '../config/site';
-import portraitImg from '../assets/home/disha-portrait.jpeg';
+import { url } from '../config/site';
 
-const localPosts = (await getCollection('blog')).map((post) => ({
-  title: post.data.title,
-  description: post.data.description,
-  pubDate: post.data.pubDate,
-  category: post.data.category,
-  href: url(`/blog/${post.id}/`),
-  readingTime: getReadingTime(post.body),
-  external: false,
-}));
+import plateCrane from '../assets/plates/plate-crane.jpg';
 
-const substackPosts = (await getSubstackPosts()).map((post) => ({
-  title: post.title,
-  description: post.description,
-  pubDate: post.pubDate,
-  category: post.category,
-  href: post.url,
-  readingTime: 'Substack',
-  external: true,
-}));
+const totalArtworks = ART_MEDIUMS.reduce((sum, m) => sum + m.artworks.length, 0);
 
-const posts = [...localPosts, ...substackPosts]
-  .sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf())
-  .slice(0, 4);
-
-// Curated 4-piece visual preview across key mediums for the Home studio strip
-const featuredSlugs = ['watercolor', 'block-print', 'acrylic', 'digital'];
-const featuredArt = featuredSlugs
-  .map((slug) => ART_MEDIUMS.find((m) => m.slug === slug))
-  .filter((m): m is NonNullable<typeof m> => Boolean(m && m.artworks[0]))
-  .map((m) => ({
-    slug: m.slug,
-    label: m.label,
-    piece: m.artworks[0],
-  }));
-
-const formatDate = (date: Date) =>
-  date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const volumes: VolumeItem[] = [
+  {
+    numeral: 'I',
+    title: 'Coaching',
+    subtitle: '1:1 sessions, mentoring & workshops',
+    href: url('/coaching/'),
+    cloth: '#2f4538',
+  },
+  {
+    numeral: 'II',
+    title: 'Writing',
+    subtitle: 'Essays, notes & Substack',
+    href: url('/blog/'),
+    cloth: '#843c28',
+  },
+  {
+    numeral: 'III',
+    title: 'Reading Room',
+    subtitle: 'Goodreads shelf, summaries & novel',
+    href: url('/books/'),
+    cloth: '#2b3c4d',
+  },
+  {
+    numeral: 'IV',
+    title: 'Studio',
+    subtitle: `${totalArtworks} works across ${ART_MEDIUMS.length} mediums`,
+    href: url('/art/'),
+    cloth: '#85652d',
+  },
+  {
+    numeral: 'V',
+    title: 'Contact',
+    subtitle: 'Email, updates & elsewhere',
+    href: url('/contact/'),
+    cloth: '#544259',
+  },
+];
 ---
 
-<BaseLayout activeNav="home">
-  <section class="hero">
-    <div class="hero-media">
-      <Image
-        src={portraitImg}
-        alt="Portrait of Disha"
-        width={240}
-        height={240}
-        format="webp"
-        quality={86}
-        class="portrait"
-      />
-    </div>
-    <div class="hero-intro">
-      <h1>Welcome!</h1>
-      <!-- TODO: Review and personalize intro summary -->
-      <p class="lead">
-        Hi! I’m Disha, an engineer and a lifelong learner. When I’m not working, you can usually
-        find me somewhere between helping people grow, painting watercolors, reading on my Kindle,
-        brewing coffee, and walking my pup Yumi.{' '}
-        <a href={url('/blog/a-little-about-me/')} class="story-link">A little about me &rarr;</a>
-      </p>
+<BaseLayout activeNav="home" storyMode>
+  <article class="library-stage">
+    <!-- CENTERED FEATURED BOOK COVER -->
+    <div class="cover-stage">
+      <a
+        href={url('/blog/a-little-about-me/')}
+        class="featured-book"
+        aria-label="Disha, or The Curious Scientist — read the longer story"
+      >
+        <span class="cover-underleaf" aria-hidden="true"></span>
+        <span class="cover-pages" aria-hidden="true"></span>
+        <span class="cover-board">
+          <span class="cover-cloth-spine" aria-hidden="true"></span>
+          <span class="cover-hinge" aria-hidden="true"></span>
+          <span class="cover-rule-frame" aria-hidden="true"></span>
 
-      <div class="btn-row">
-        <a href={url('/coaching/')} class="btn btn-primary">1:1 Coaching</a>
-        <a
-          href={SITE.links.mentorship}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-secondary"
-        >
-          1:1 Mentoring
-        </a>
-      </div>
+          <header class="cover-head">
+            <h1 class="cover-title caps">Disha</h1>
+            <p class="cover-or">or, The Curious Scientist</p>
+          </header>
 
-      <p class="credibility-strip">
-        15+ years in AI &amp; Data Science &middot; 10+ years at Amazon (Sr. Applied Scientist)
-        &middot; 2 US Patents &middot; 100+ mentoring &amp; coaching sessions
-      </p>
-    </div>
-  </section>
-
-  <Testimonials showCta />
-
-  <section class="section">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">Writing</span>
-        <h2>Recent posts</h2>
-      </div>
-      <a href={url('/blog/')}>All posts &rarr;</a>
-    </div>
-
-    <div class="post-list">
-      {posts.map((post) => (
-        <article class="post-row">
-          <div class="post-meta">
-            <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate)}</time>
-            {!post.external && (
-              <>
-                <span aria-hidden="true">&middot;</span>
-                <span>{post.readingTime}</span>
-              </>
-            )}
-            <span class="pill">{post.category}</span>
-          </div>
-          <h3>
-            <a
-              href={post.href}
-              target={post.external ? '_blank' : undefined}
-              rel={post.external ? 'noopener noreferrer' : undefined}
-            >
-              {post.title}
-            </a>
-          </h3>
-          <p class="muted">{post.description}</p>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <UpdatesForm />
-
-  <section class="section" aria-labelledby="studio-heading">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">Create everyday</span>
-        <h2 id="studio-heading">From the studio</h2>
-      </div>
-      <a href={url('/art/')}>All 6 mediums &rarr;</a>
-    </div>
-
-    <div class="studio-grid">
-      {featuredArt.map(({ slug, label, piece }) => (
-        <a href={url(`/art/${slug}/`)} class="studio-card">
-          <div class="studio-frame">
+          <div class="cover-art">
             <Image
-              src={piece.image}
-              alt={piece.alt}
+              src={plateCrane}
+              alt="Original ink and watercolor painting of a crane with magenta blossoms, signed by Disha"
               widths={[320, 560]}
-              sizes="(max-width: 640px) 50vw, 25vw"
+              sizes="(max-width: 640px) 62vw, 220px"
               format="webp"
-              quality={82}
-              loading="lazy"
+              quality={88}
+              loading="eager"
+              fetchpriority="high"
             />
           </div>
-          <span class="studio-label">{label}</span>
-        </a>
-      ))}
+
+          <footer class="cover-foot">
+            <span class="cover-tagline">Engineer, coach, artist.</span>
+            <span class="cover-imprint caps">Madrid &middot; MMXXVI</span>
+          </footer>
+        </span>
+      </a>
     </div>
-  </section>
+
+    <!-- SMALL CENTERED WELCOME LINE -->
+    <p class="library-note">Welcome to my little library on the internet.</p>
+
+    <!-- CENTERED STANDING SPINES SHELF -->
+    <section class="library-shelf" aria-label="Library shelf">
+      <VolumeBooks volumes={volumes} compact />
+    </section>
+  </article>
 </BaseLayout>
 
 <style>
-  .hero {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 2.25rem;
-    align-items: center;
-    padding-bottom: 2.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .portrait {
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--surface);
-    box-shadow: var(--shadow-md);
-  }
-
-  .lead {
-    font-size: 1.12rem;
-    color: var(--ink-muted);
-    max-width: 58ch;
-    margin-bottom: 0;
-  }
-
-  .story-link {
-    white-space: nowrap;
-    font-size: 0.98rem;
-  }
-
-  .credibility-strip {
-    margin: 1.35rem 0 0;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-  }
-
-  .studio-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-  }
-
-  .studio-card {
+  .library-stage {
+    width: min(100% - 2 * var(--gutter), 34rem);
+    margin-inline: auto;
     display: flex;
     flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    text-decoration: none;
-    color: var(--ink);
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-  }
-
-  .studio-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-md);
-    color: var(--accent);
-  }
-
-  .studio-frame {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: var(--bg-subtle);
-  }
-
-  .studio-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.28s ease;
-  }
-
-  .studio-card:hover .studio-frame img {
-    transform: scale(1.04);
-  }
-
-  .studio-label {
-    padding: 0.6rem 0.85rem;
-    font-size: 0.88rem;
-    font-weight: 500;
-  }
-
-  .post-list {
-    display: grid;
-    gap: 1.25rem;
-  }
-
-  .post-row {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 1.35rem 1.5rem;
-    transition: border-color 0.16s ease, box-shadow 0.16s ease;
-  }
-
-  .post-row:hover {
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .post-meta {
-    display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem;
-    font-size: 0.85rem;
-    color: var(--ink-soft);
-    margin-bottom: 0.4rem;
+    text-align: center;
+    gap: clamp(0.85rem, 1.9svh, 1.35rem);
   }
 
-  .post-row h3 {
-    margin-bottom: 0.4rem;
+  /* ---------- Featured Quarter-Bound Fine-Press Book Cover ---------- */
+  .cover-stage {
+    display: flex;
+    justify-content: center;
+    perspective: 1400px;
   }
 
-  .post-row h3 a {
-    color: var(--ink);
+  .featured-book {
+    position: relative;
+    display: block;
+    height: clamp(250px, 39svh, 335px);
+    aspect-ratio: 1 / 1.42;
     text-decoration: none;
+    color: var(--ink-1);
+    transform-style: preserve-3d;
+    transition: transform 320ms var(--ease-smooth);
   }
 
-  .post-row h3 a:hover {
-    color: var(--accent);
+  .featured-book:hover,
+  .featured-book:focus-visible {
+    text-decoration: none;
+    color: var(--ink-1);
+    transform: translateY(-4px);
+    outline: none;
   }
 
-  .post-row p {
-    margin-bottom: 0;
-    font-size: 0.96rem;
+  .cover-underleaf {
+    position: absolute;
+    inset: 4px 0 2px 12px;
+    background: var(--paper);
+    border: 1px solid rgba(43, 33, 24, 0.22);
+    border-radius: 0 3px 3px 0;
+    box-shadow:
+      0 16px 26px -16px rgba(43, 33, 24, 0.36),
+      0 4px 10px -4px rgba(43, 33, 24, 0.14);
   }
 
-  @media (max-width: 768px) {
-    .hero {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
+  .cover-pages {
+    position: absolute;
+    top: 5px;
+    right: 0;
+    bottom: 3px;
+    width: 8px;
+    border-radius: 0 2px 2px 0;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--paper) 0px,
+      var(--paper) 1px,
+      var(--tape) 1px,
+      var(--tape) 2px
+    );
+    border-top: 1px solid rgba(43, 33, 24, 0.24);
+    border-right: 1px solid rgba(43, 33, 24, 0.32);
+    border-bottom: 1px solid rgba(43, 33, 24, 0.24);
+  }
+
+  .cover-board {
+    position: absolute;
+    inset: 0 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.95rem 0.9rem 0.8rem 1.7rem;
+    border-radius: 2px 3px 3px 2px;
+    background-color: #e9dec7;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 16px,
+      rgba(43, 33, 24, 0.045) 19px,
+      transparent 28px,
+      rgba(43, 33, 24, 0.025) 100%
+    );
+    border: 1px solid rgba(43, 33, 24, 0.34);
+    transform-origin: left center;
+    transition: transform 340ms var(--ease-smooth),
+      box-shadow 340ms var(--ease-smooth);
+  }
+
+  .featured-book:hover .cover-board,
+  .featured-book:focus-visible .cover-board {
+    transform: rotateY(-7deg);
+    box-shadow: 10px 8px 22px -14px rgba(43, 33, 24, 0.35);
+  }
+
+  .featured-book:focus-visible .cover-board {
+    outline: 2px solid var(--stamp);
+    outline-offset: 4px;
+  }
+
+  .cover-cloth-spine {
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    left: -1px;
+    width: 15px;
+    border-radius: 2px 0 0 2px;
+    background-color: #3a3027;
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.03) 35%,
+      rgba(0, 0, 0, 0.25) 100%
+    );
+    border-right: 1px solid rgba(20, 15, 10, 0.45);
+    pointer-events: none;
+  }
+
+  .cover-hinge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 19px;
+    width: 1px;
+    background: rgba(43, 33, 24, 0.14);
+    pointer-events: none;
+  }
+
+  .cover-rule-frame {
+    position: absolute;
+    inset: 8px 8px 8px 24px;
+    border: 1px solid rgba(43, 33, 24, 0.26);
+    pointer-events: none;
+  }
+
+  .cover-head {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-title {
+    font-size: clamp(1.5rem, 2.5svh, 2rem);
+    line-height: 1.02;
+    letter-spacing: 0.12em;
+    margin: 0;
+    color: var(--ink-1);
+  }
+
+  .cover-or {
+    margin: 0.2rem 0 0;
+    font-size: clamp(0.84rem, 1.3svh, 0.98rem);
+    font-style: italic;
+    color: var(--ink-2);
+  }
+
+  .cover-art {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 0.25rem;
+  }
+
+  .cover-art img {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    animation: print-in 1.4s var(--ease-smooth) both;
+  }
+
+  @keyframes print-in {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  .cover-foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.16rem;
+    text-align: center;
+  }
+
+  .cover-tagline {
+    font-size: clamp(0.76rem, 1.15svh, 0.86rem);
+    font-style: italic;
+    color: var(--ink-3);
+  }
+
+  .cover-imprint {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-4);
+  }
+
+  /* ---------- Small Centered Welcome Note ---------- */
+  .library-note {
+    margin: 0;
+    max-width: 44ch;
+    font-size: clamp(0.92rem, 0.25vw + 0.86rem, 1rem);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink-3);
+    text-wrap: balance;
+  }
+
+  /* ---------- Centered Shelf Below ---------- */
+  .library-shelf {
+    width: min(100%, 28rem);
+  }
+
+  @media (max-width: 540px) {
+    .library-stage {
+      padding: 0.5rem 0 1.25rem;
+      gap: 1.1rem;
     }
 
-    .portrait {
-      width: 132px;
-      height: 132px;
+    .featured-book {
+      height: clamp(315px, 44svh, 355px);
     }
 
-    .studio-grid {
-      grid-template-columns: repeat(2, 1fr);
+    .cover-title {
+      font-size: 1.72rem;
+    }
+
+    .cover-or {
+      font-size: 0.94rem;
+    }
+
+    .cover-tagline {
+      font-size: 0.84rem;
+    }
+
+    .cover-imprint {
+      font-size: 0.7rem;
+    }
+
+    .library-note {
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .featured-book:hover,
+    .featured-book:focus-visible,
+    .featured-book:hover .cover-board,
+    .featured-book:focus-visible .cover-board {
+      transform: none;
     }
   }
 </style>

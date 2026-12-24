@@ -1,0 +1,434 @@
+---
+import { url } from '../config/site';
+
+export interface ShelfBook {
+  title: string;
+  shortTitle: string;
+  author: string;
+  coverUrl: string;
+  href: string;
+  external?: boolean;
+  tag: 'Reading' | 'Summary' | 'Writing';
+}
+
+interface Props {
+  books: ShelfBook[];
+  compact?: boolean;
+  internalOnly?: boolean;
+}
+
+const { books, compact = false, internalOnly = false } = Astro.props;
+
+// Archival cloth bookbinding tones (blend beautifully with warm fine-press paper)
+const CLOTH_PALETTE = [
+  { bg: '#2c4237', fg: '#f6f0e4' },
+  { bg: '#2b3d4f', fg: '#f4f0e8' },
+  { bg: '#7d3927', fg: '#fbf3e8' },
+  { bg: '#51415c', fg: '#f6f1f8' },
+  { bg: '#8f6c2e', fg: '#fcf7ec' },
+  { bg: '#3c3630', fg: '#f5efe5' },
+  { bg: '#2f5157', fg: '#f2f5f2' },
+  { bg: '#66402e', fg: '#faf2e8' },
+  { bg: '#45523b', fg: '#f4f5ec' },
+  { bg: '#283340', fg: '#f2f3f5' },
+  { bg: '#7a4248', fg: '#fbf2f2' },
+  { bg: '#474139', fg: '#f6f1e8' },
+];
+
+const HEIGHTS = [224, 210, 236, 218, 230, 214, 238, 222, 212, 232, 224, 228];
+const SPINE_WIDTHS = [36, 32, 40, 34, 38, 34, 36, 40, 32, 36, 38, 34];
+
+const resolvedBooks = books.map((b) => {
+  if (internalOnly && b.external) {
+    return {
+      ...b,
+      href: url('/books/'),
+      external: false,
+      linkLabel: 'Open library →',
+    };
+  }
+  return {
+    ...b,
+    linkLabel: b.external ? 'Goodreads ↗' : 'Read →',
+  };
+});
+---
+
+<div class:list={['bookshelf-root', { compact }]} data-bookshelf>
+  <div class="shelf-stage" role="listbox" aria-label="Interactive 3D bookshelf">
+    {resolvedBooks.map((book, idx) => {
+      const cloth = CLOTH_PALETTE[idx % CLOTH_PALETTE.length];
+      const height = compact ? Math.round(HEIGHTS[idx % HEIGHTS.length] * 0.88) : HEIGHTS[idx % HEIGHTS.length];
+      const spineW = compact ? Math.round(SPINE_WIDTHS[idx % SPINE_WIDTHS.length] * 0.92) : SPINE_WIDTHS[idx % SPINE_WIDTHS.length];
+      const coverW = compact ? 128 : 148;
+      return (
+        <button
+          type="button"
+          role="option"
+          class:list={['book-3d', { 'is-open': idx === 0 }]}
+          style={`--spine-bg: ${cloth.bg}; --spine-fg: ${cloth.fg}; --book-h: ${height}px; --spine-w: ${spineW}px; --cover-w: ${coverW}px;`}
+          data-book-idx={idx}
+          data-title={book.title}
+          data-author={book.author}
+          data-href={book.href}
+          data-external={book.external ? 'true' : 'false'}
+          data-label={book.linkLabel}
+          data-tag={book.tag}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          title={`${book.title} — ${book.author}`}
+        >
+          <span class="book-body">
+            <span class="book-spine palette-target">
+              <span class="spine-foil" aria-hidden="true"></span>
+              <span class="spine-title">{book.shortTitle}</span>
+              <span class="spine-author">{book.author.split(' ').slice(-1)[0]}</span>
+            </span>
+            <span class="book-cover-wrap">
+              <span class="book-cover-face">
+                {book.coverUrl ? (
+                  <img src={book.coverUrl} alt={book.title} loading="lazy" />
+                ) : (
+                  <span class="cover-fallback palette-target">
+                    <span class="cover-fallback-title">{book.shortTitle}</span>
+                    <span class="cover-fallback-author">{book.author}</span>
+                  </span>
+                )}
+              </span>
+              <span class="book-pages" aria-hidden="true"></span>
+            </span>
+          </span>
+        </button>
+      );
+    })}
+  </div>
+
+  <div class="shelf-ledge" aria-hidden="true"></div>
+
+  {resolvedBooks[0] && (
+    <div class="shelf-slip" data-shelf-reader aria-live="polite">
+      <div class="slip-meta">
+        <span class="slip-tag caps" data-reader-tag>{resolvedBooks[0].tag}</span>
+        <span class="slip-sep" aria-hidden="true">&middot;</span>
+        <span class="slip-title" data-reader-title>{resolvedBooks[0].title}</span>
+        <span class="slip-author" data-reader-author>{resolvedBooks[0].author}</span>
+      </div>
+      <a
+        href={resolvedBooks[0].href}
+        target={resolvedBooks[0].external ? '_blank' : undefined}
+        rel={resolvedBooks[0].external ? 'noopener noreferrer' : undefined}
+        class="slip-link caps"
+        data-reader-link
+      >
+        {resolvedBooks[0].linkLabel}
+      </a>
+    </div>
+  )}
+</div>
+
+<script>
+  const initBookshelves = () => {
+    document.querySelectorAll<HTMLElement>('[data-bookshelf]').forEach((root) => {
+      if (root.dataset.bound) return;
+      root.dataset.bound = 'true';
+      const slots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-book-idx]'));
+      const tagEl = root.querySelector<HTMLElement>('[data-reader-tag]');
+      const titleEl = root.querySelector<HTMLElement>('[data-reader-title]');
+      const authorEl = root.querySelector<HTMLElement>('[data-reader-author]');
+      const linkEl = root.querySelector<HTMLAnchorElement>('[data-reader-link]');
+
+      const selectSlot = (target: HTMLButtonElement) => {
+        slots.forEach((slot) => {
+          const active = slot === target;
+          slot.classList.toggle('is-open', active);
+          slot.setAttribute('aria-selected', String(active));
+        });
+
+        if (tagEl) tagEl.textContent = target.dataset.tag || '';
+        if (titleEl) titleEl.textContent = target.dataset.title || '';
+        if (authorEl) authorEl.textContent = target.dataset.author || '';
+        if (linkEl) {
+          linkEl.href = target.dataset.href || '#';
+          linkEl.textContent = target.dataset.label || 'Read →';
+          const isExt = target.dataset.external === 'true';
+          if (isExt) {
+            linkEl.target = '_blank';
+            linkEl.rel = 'noopener noreferrer';
+          } else {
+            linkEl.removeAttribute('target');
+            linkEl.removeAttribute('rel');
+          }
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      };
+
+      slots.forEach((slot, idx) => {
+        slot.addEventListener('click', () => selectSlot(slot));
+        slot.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            const next = slots[(idx + 1) % slots.length];
+            selectSlot(next);
+            next.focus();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const prev = slots[(idx - 1 + slots.length) % slots.length];
+            selectSlot(prev);
+            prev.focus();
+          }
+        });
+      });
+    });
+  };
+  initBookshelves();
+  document.addEventListener('astro:page-load', initBookshelves);
+</script>
+
+<style>
+  .bookshelf-root {
+    width: 100%;
+  }
+
+  .shelf-stage {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 1rem 0.25rem 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    perspective: 1400px;
+    perspective-origin: 50% 60%;
+  }
+
+  .book-3d {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-end;
+    height: var(--book-h, 224px);
+    width: var(--spine-w, 36px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    text-align: left;
+    transform-style: preserve-3d;
+    transition: width 320ms cubic-bezier(0, 0, 0.25, 1),
+      transform 220ms cubic-bezier(0, 0, 0.25, 1);
+  }
+
+  .book-3d.is-open {
+    width: calc(var(--spine-w, 36px) + var(--cover-w, 148px) + 6px);
+  }
+
+  .book-3d:hover:not(.is-open) {
+    transform: translateY(-7px) rotateZ(-1.2deg);
+  }
+
+  .book-3d:focus-visible {
+    outline: 1.5px solid var(--ink-1);
+    outline-offset: 3px;
+  }
+
+  .book-body {
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+
+  .book-spine {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--spine-w, 36px);
+    height: 100%;
+    padding: 10px 4px;
+    background-color: var(--spine-bg);
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.04) 16%,
+      transparent 45%,
+      rgba(0, 0, 0, 0.28) 100%
+    );
+    color: var(--spine-fg);
+    border: 1px solid rgba(36, 28, 21, 0.45);
+    border-bottom: 0;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: filter 280ms ease;
+  }
+
+  .spine-foil {
+    width: 100%;
+    height: 4px;
+    border-top: 1px solid rgba(255, 240, 210, 0.42);
+    border-bottom: 1px solid rgba(255, 240, 210, 0.22);
+    flex-shrink: 0;
+  }
+
+  .spine-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--serif);
+    font-size: 0.82rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 138px;
+  }
+
+  .spine-author {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--caps);
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    opacity: 0.78;
+    white-space: nowrap;
+    overflow: hidden;
+    max-height: 44px;
+  }
+
+  .book-cover-wrap {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: var(--cover-w, 148px);
+    height: 100%;
+    transform-origin: left center;
+    transform: rotateY(-88deg);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 340ms cubic-bezier(0, 0, 0.25, 1),
+      opacity 220ms cubic-bezier(0, 0, 0.25, 1);
+  }
+
+  .book-3d.is-open .book-cover-wrap {
+    transform: rotateY(-8deg);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .book-cover-face {
+    display: block;
+    width: var(--cover-w, 148px);
+    height: 100%;
+    border: 1px solid var(--ink-1);
+    border-left: 0;
+    border-bottom: 0;
+    overflow: hidden;
+    background: var(--print);
+    box-shadow: 5px 0 14px rgba(36, 28, 21, 0.18);
+  }
+
+  .book-cover-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .book-pages {
+    display: block;
+    width: 6px;
+    height: calc(100% - 4px);
+    align-self: flex-end;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--print) 0px,
+      var(--print) 1px,
+      var(--tape) 1px,
+      var(--tape) 2px
+    );
+    border-top: 1px solid var(--rule-mid);
+    border-right: 1px solid var(--rule-mid);
+  }
+
+  .cover-fallback {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    padding: 0.85rem;
+    background: var(--spine-bg);
+    color: var(--spine-fg);
+  }
+
+  .cover-fallback-title {
+    font-family: var(--serif);
+    font-size: 0.96rem;
+    line-height: 1.25;
+  }
+
+  .cover-fallback-author {
+    font-family: var(--caps);
+    font-size: 0.72rem;
+    opacity: 0.82;
+  }
+
+  .shelf-ledge {
+    height: 1px;
+    background: var(--rule-strong);
+    width: 100%;
+  }
+
+  .shelf-slip {
+    margin-top: 0.75rem;
+    padding: 0.55rem 0 0.75rem;
+    border-bottom: var(--hairline);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .slip-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    min-width: 0;
+  }
+
+  .slip-tag {
+    font-size: 0.82rem;
+    color: var(--stamp);
+    flex-shrink: 0;
+  }
+
+  .slip-sep {
+    color: var(--ink-5);
+  }
+
+  .slip-title {
+    font-family: var(--serif);
+    font-size: 1.06rem;
+    color: var(--ink-1);
+  }
+
+  .slip-author {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.94rem;
+    color: var(--ink-4);
+  }
+
+  .slip-link {
+    font-size: 0.84rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 560px) {
+    .shelf-slip {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
