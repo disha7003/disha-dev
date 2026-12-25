@@ -22,21 +22,18 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
     <h1>1:1 Coaching</h1>
     <p class="subtitle">Clear thinking and confident next steps.</p>
 
-    <figure class="stage-figure plate-frame">
-      <Image
-        src={speakingImg}
-        alt="Disha presenting applied science research on stage"
-        widths={[480, 820]}
-        sizes="(max-width: 720px) 100vw, 660px"
-        format="webp"
-        quality={86}
-      />
+    <figure class="stage-figure book-plate">
+      <div class="plate-frame">
+        <Image
+          src={speakingImg}
+          alt="Disha presenting applied science research on stage"
+          widths={[380, 640]}
+          sizes="(max-width: 640px) 90vw, 420px"
+          format="webp"
+          quality={86}
+        />
+      </div>
     </figure>
-
-    <p class="lead">
-      I coach engineers, scientists, and managers who feel stretched thin by perfectionism,
-      self-doubt, or stalled momentum.
-    </p>
 
     <p class="diff-line">
       <strong>Coaching vs. Mentoring:</strong> In{' '}
@@ -47,45 +44,11 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
       In coaching, I ask questions that help you sort your own options, set boundaries, and decide
       your next move.
     </p>
-
-    <div class="btn-row">
-      <a
-        href={SITE.links.coachingOneTimeUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-primary"
-      >
-        Book a session &nearr;
-      </a>
-    </div>
   </header>
-
-  <MetricsGrid />
-
-  <section class="section" aria-label="Fit and outcomes">
-    <div class="two-col">
-      <div>
-        <h2 class="section-label col-head">This fits if you</h2>
-        <ul class="clean-list">
-          <li>Second-guess your decisions or hold yourself to impossible standards.</li>
-          <li>Feel rushed or anxious when speaking in senior rooms.</li>
-          <li>Face a role change, promotion, or boundary problem.</li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="section-label col-head">You leave with</h2>
-        <ul class="clean-list">
-          <li><strong>A clear problem statement</strong> instead of swirling noise.</li>
-          <li><strong>Firmer boundaries</strong> and steadier confidence.</li>
-          <li><strong>One concrete action</strong> you can take this week.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
   <section class="section" aria-labelledby="schedule-heading">
     <div class="section-head">
-      <h2 id="schedule-heading" class="section-label">One-time coaching</h2>
+      <h2 id="schedule-heading" class="section-label">I. One-time coaching</h2>
       <a
         href={SITE.links.coachingOneTimeUrl}
         target="_blank"
@@ -106,24 +69,26 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
       ></iframe>
     </div>
 
+    <ol class="outline-list">
+      <li><span class="mono step-num">01</span><span>Pick an open slot above.</span></li>
+      <li><span class="mono step-num">02</span><span>Write two lines of context when you book.</span></li>
+      <li><span class="mono step-num">03</span><span>Partner together to think through the problem and identify next steps.</span></li>
+    </ol>
+
     <p class="onramp">
       Not ready for a 1:1 yet? Start with my{' '}
       <a href="#group-sessions">free workshop slides</a> or{' '}
       <a href={url('/blog/')}>recent essays</a>.
     </p>
-
-    <ol class="outline-list">
-      <li><span class="mono step-num">01</span> Pick an open slot above.</li>
-      <li><span class="mono step-num">02</span> Write two lines of context when you book.</li>
-      <li><span class="mono step-num">03</span> Think the problem through together and pick one next step.</li>
-    </ol>
   </section>
 
-  <Testimonials />
+  <MetricsGrid heading="II. ADPList & Background" />
+
+  <Testimonials heading="III. Notes from mentees" />
 
   <section id="group-sessions" class="section" aria-labelledby="group-sessions-heading">
     <div class="section-head">
-      <h2 id="group-sessions-heading" class="section-label">Past group sessions</h2>
+      <h2 id="group-sessions-heading" class="section-label">IV. Past group sessions</h2>
       <span class="section-more">ADPList</span>
     </div>
 
@@ -161,7 +126,7 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
 
   <section id="peer-coaching" class="section peer-block" aria-labelledby="peer-heading">
     <div class="section-head">
-      <h2 id="peer-heading" class="section-label">Peer coaching</h2>
+      <h2 id="peer-heading" class="section-label">V. Peer coaching</h2>
     </div>
     <p class="muted peer-copy">
       Practicing coach? Exchange a peer session or trade feedback with me.{' '}
@@ -182,17 +147,23 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
   }
 
   .stage-figure {
-    margin: 1.6rem 0;
+    max-width: 26rem;
+    margin: 1.55rem auto;
+  }
+
+  .stage-figure .plate-frame {
+    padding: 8px;
   }
 
   .stage-figure img {
     width: 100%;
+    height: auto;
     display: block;
   }
 
   .lead {
     font-family: var(--serif);
-    font-size: 1.18rem;
+    font-size: 1.16rem;
     line-height: 1.56;
     margin-bottom: 0.9rem;
   }
@@ -212,38 +183,8 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
     font-style: italic;
   }
 
-  .two-col {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    padding-top: 1.15rem;
-    border-top: var(--hairline);
-  }
-
-  .col-head {
-    margin-bottom: 0.8rem;
-  }
-
-  .clean-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 0.65rem;
-    font-family: var(--serif);
-    font-size: 1.04rem;
-    line-height: 1.5;
-    color: var(--ink-3);
-  }
-
-  .clean-list strong {
-    color: var(--ink-1);
-    font-weight: 400;
-    font-style: italic;
-  }
-
   .calendar-frame {
-    border: 1px solid rgba(36, 28, 21, 0.24);
+    border: 1px solid rgba(43, 33, 24, 0.24);
     overflow: hidden;
     background: #ffffff;
   }
@@ -269,15 +210,19 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
     margin: 1.25rem 0 0;
     border-top: var(--hairline);
     display: grid;
-    gap: 0.5rem;
+    gap: 0.6rem;
     font-family: var(--serif);
     font-size: 1rem;
     color: var(--ink-3);
   }
 
+  .outline-list li {
+    display: grid;
+    grid-template-columns: 1.85rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+
   .step-num {
-    display: inline-block;
-    width: 1.8rem;
     color: var(--stamp);
     font-size: 0.82rem;
   }
@@ -327,11 +272,6 @@ const isPeerExternal = Boolean(SITE.links.coachingPeerUrl);
   }
 
   @media (max-width: 640px) {
-    .two-col {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
     .calendar-iframe {
       min-height: 540px;
     }

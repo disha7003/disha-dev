@@ -16,7 +16,7 @@ export const GET: APIRoute = async () => {
   const lines: string[] = [
     `# ${SITE.name}`,
     '',
-    `> Engineer, Applied AI Scientist, ICF Executive Coach, watercolor & block-print artist, and reader. Personal site at ${SITE.url}.`,
+    `> Engineer, Applied AI Scientist, ICF-Certified Executive Coach, watercolor & block-print artist, and reader. Personal site at ${SITE.url}.`,
     '',
     '## Key Pages',
     `- [Home](${SITE.url}/): Bio, recent writing, newsletter signup, studio preview.`,

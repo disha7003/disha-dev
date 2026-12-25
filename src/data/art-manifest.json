@@ -15,14 +15,114 @@
         ]
       },
       {
-        "filename": "02-tattoo-practice.jpg",
-        "path": "art/tattoo/02-tattoo-practice.jpg",
-        "caption": "practice",
-        "alt": "practice",
+        "filename": "02f-rose.jpg",
+        "path": "art/tattoo/02f-rose.jpg",
+        "caption": "Shaded rose (practice)",
+        "alt": "Tattoo practice study of a shaded rose on practice skin by Disha",
+        "isGif": false,
+        "tags": [
+          "botanical"
+        ]
+      },
+      {
+        "filename": "02d-butterfly.jpg",
+        "path": "art/tattoo/02d-butterfly.jpg",
+        "caption": "Butterfly (practice)",
+        "alt": "Tattoo practice study of a detailed butterfly on practice skin by Disha",
         "isGif": false,
         "tags": [
           "animals",
-          "botanical"
+          "nature"
+        ]
+      },
+      {
+        "filename": "02j-sleeping-fox.jpg",
+        "path": "art/tattoo/02j-sleeping-fox.jpg",
+        "caption": "Sleeping fox (practice)",
+        "alt": "Tattoo practice study of a curled sleeping fox with a heart by Disha",
+        "isGif": false,
+        "tags": [
+          "animals"
+        ]
+      },
+      {
+        "filename": "02k-wolf-wings.jpg",
+        "path": "art/tattoo/02k-wolf-wings.jpg",
+        "caption": "Wolf & wings (practice)",
+        "alt": "Tattoo practice study of a wolf emblem with twin feathered wings by Disha",
+        "isGif": false,
+        "tags": [
+          "animals"
+        ]
+      },
+      {
+        "filename": "02i-wing.jpg",
+        "path": "art/tattoo/02i-wing.jpg",
+        "caption": "Feathered wing (practice)",
+        "alt": "Tattoo practice study of a feathered wing by Disha",
+        "isGif": false,
+        "tags": [
+          "nature"
+        ]
+      },
+      {
+        "filename": "02g-mickey-full.jpg",
+        "path": "art/tattoo/02g-mickey-full.jpg",
+        "caption": "Mickey Mouse, color (practice)",
+        "alt": "Color tattoo practice study of Mickey Mouse by Disha",
+        "isGif": false,
+        "tags": [
+          "portrait"
+        ]
+      },
+      {
+        "filename": "02h-mickey-portrait.jpg",
+        "path": "art/tattoo/02h-mickey-portrait.jpg",
+        "caption": "Mickey Mouse portrait (practice)",
+        "alt": "Blackwork tattoo practice portrait of Mickey Mouse by Disha",
+        "isGif": false,
+        "tags": [
+          "portrait"
+        ]
+      },
+      {
+        "filename": "02a-om.jpg",
+        "path": "art/tattoo/02a-om.jpg",
+        "caption": "Om symbol (practice)",
+        "alt": "Tattoo practice study of Devanagari Om symbol by Disha",
+        "isGif": false,
+        "tags": [
+          "lettering"
+        ]
+      },
+      {
+        "filename": "02c-tibetan-om.jpg",
+        "path": "art/tattoo/02c-tibetan-om.jpg",
+        "caption": "Tibetan Om (practice)",
+        "alt": "Tattoo practice study of Tibetan Om calligraphy by Disha",
+        "isGif": false,
+        "tags": [
+          "lettering"
+        ]
+      },
+      {
+        "filename": "02b-heartbeat.jpg",
+        "path": "art/tattoo/02b-heartbeat.jpg",
+        "caption": "Heartbeat & cross (practice)",
+        "alt": "Tattoo practice study of a cross and heartbeat line ending in a heart by Disha",
+        "isGif": false,
+        "tags": [
+          "abstract"
+        ]
+      },
+      {
+        "filename": "02e-stars.jpg",
+        "path": "art/tattoo/02e-stars.jpg",
+        "caption": "Three stars (practice)",
+        "alt": "Tattoo practice study of three blackwork stars by Disha",
+        "isGif": false,
+        "tags": [
+          "abstract"
         ]
       },
       {
@@ -508,6 +608,16 @@
     "description": "Bold color studies and textured canvas experiments.",
     "artworks": [
       {
+        "filename": "2026-mountain-ridge-lake.jpg",
+        "path": "art/acrylic/2026-mountain-ridge-lake.jpg",
+        "caption": "Mountain ridge lake (2026)",
+        "alt": "Acrylic landscape painting of mountain peaks, pine trees, and a blue reflective lake by Disha",
+        "isGif": false,
+        "tags": [
+          "nature"
+        ]
+      },
+      {
         "filename": "2026-blue-horizon-2026.jpg",
         "path": "art/acrylic/2026-blue-horizon-2026.jpg",
         "caption": "Blue horizon (2026)",
@@ -515,17 +625,6 @@
         "isGif": false,
         "tags": [
           "nature"
-        ]
-      },
-      {
-        "filename": "2026-sukoon-waves-2026.jpg",
-        "path": "art/acrylic/2026-sukoon-waves-2026.jpg",
-        "caption": "सुकून — Stillness (2026)",
-        "alt": "Textured blue wave painting with Hindi calligraphy Sukoon by Disha",
-        "isGif": false,
-        "tags": [
-          "nature",
-          "lettering"
         ]
       },
       {
@@ -694,87 +793,25 @@
           "nature"
         ]
       }
-    ]
-  },
-  {
-    "slug": "oil-pastels",
-    "label": "Oil Pastels",
-    "description": "Rich pigment, soft blending, and sunlit studies in oil pastels.",
-    "artworks": [
-      {
-        "filename": "2026-solar-swirl-2026.jpg",
-        "path": "art/acrylic/2026-solar-swirl-2026.jpg",
-        "caption": "Solar swirl (2026)",
-        "alt": "Swirling purple and golden sun oil pastel study by Disha",
-        "isGif": false,
-        "tags": [
-          "abstract",
-          "nature"
-        ]
-      },
-      {
-        "filename": "2026-violet-vase-2026.jpg",
-        "path": "art/acrylic/2026-violet-vase-2026.jpg",
-        "caption": "Still life in ochre (2026)",
-        "alt": "Soft violet bouquet in a yellow vase in oil pastels by Disha",
-        "isGif": false,
-        "tags": [
-          "botanical",
-          "still-life"
-        ]
-      },
-      {
-        "filename": "2026b-terracotta-tower.jpg",
-        "path": "art/etc/2026b-terracotta-tower.jpg",
-        "caption": "Terracotta roofline (2026)",
-        "alt": "Oil pastel sketch of a sunlit golden tower and terracotta roof beneath blue clouds by Disha",
-        "isGif": false,
-        "tags": [
-          "architecture"
-        ]
-      }
-    ]
-  },
-  {
-    "slug": "gouache",
-    "label": "Gouache",
-    "description": "Matte opaque studies and color experiments in gouache.",
-    "artworks": [
-      {
-        "filename": "2026-color-wheel-study-2026.jpg",
-        "path": "art/watercolor/2026-color-wheel-study-2026.jpg",
-        "caption": "Color wheel & study (2026)",
-        "alt": "Gouache color wheel and warm silhouette study by Disha",
-        "isGif": false,
-        "tags": [
-          "portrait",
-          "abstract"
-        ]
-      }
-    ]
-  },
-  {
-    "slug": "color-pencils",
-    "label": "Color Pencils",
-    "description": "Layered light and surface studies in colored pencils.",
-    "artworks": [
-      {
-        "filename": "2026-pear-pastel-study-2026.jpg",
-        "path": "art/etc/2026-pear-pastel-study-2026.jpg",
-        "caption": "Pear light study (2026)",
-        "alt": "Warm yellow pear colored pencil study by Disha",
-        "isGif": false,
-        "tags": [
-          "still-life"
-        ]
-      }
-    ]
+    ],
+    "coverFilename": "02-20200426_194618.jpg"
   },
   {
     "slug": "digital",
     "label": "Digital",
     "description": "Illustrations and playful digital sketches.",
     "artworks": [
+      {
+        "filename": "2026-coco-gotcha-day.jpg",
+        "path": "art/digital/2026-coco-gotcha-day.jpg",
+        "caption": "Coco, gotcha day (2026)",
+        "alt": "Minimal single-line digital portrait of Coco the pup with gotcha day lettering by Disha",
+        "isGif": false,
+        "tags": [
+          "animals",
+          "lettering"
+        ]
+      },
       {
         "filename": "2026b-alpine-sunrise.jpg",
         "path": "art/digital/2026b-alpine-sunrise.jpg",
@@ -899,7 +936,8 @@
           "lettering"
         ]
       }
-    ]
+    ],
+    "coverFilename": "2026b-alpine-sunrise.jpg"
   },
   {
     "slug": "block-print",
@@ -989,13 +1027,78 @@
           "still-life"
         ]
       }
-    ]
+    ],
+    "coverFilename": "08-20250119_101142.jpg"
   },
   {
     "slug": "etc",
     "label": "Etc.",
-    "description": "Wax encaustics, dot painting, stone painting, coloring, and sketching.",
+    "description": "Oil pastels, gouache, color pencils, wax encaustics, reliefs, handmade paper, and sketching.",
     "artworks": [
+      {
+        "filename": "2026-sukoon-waves-2026.jpg",
+        "path": "art/acrylic/2026-sukoon-waves-2026.jpg",
+        "caption": "सुकून — Stillness (2026)",
+        "alt": "Textured blue wave painting with Hindi calligraphy Sukoon by Disha",
+        "isGif": false,
+        "tags": [
+          "nature",
+          "lettering"
+        ]
+      },
+      {
+        "filename": "2026-solar-swirl-2026.jpg",
+        "path": "art/acrylic/2026-solar-swirl-2026.jpg",
+        "caption": "Solar swirl, oil pastels (2026)",
+        "alt": "Swirling purple and golden sun oil pastel study by Disha",
+        "isGif": false,
+        "tags": [
+          "abstract",
+          "nature"
+        ]
+      },
+      {
+        "filename": "2026-violet-vase-2026.jpg",
+        "path": "art/acrylic/2026-violet-vase-2026.jpg",
+        "caption": "Still life in ochre, oil pastels (2026)",
+        "alt": "Soft violet bouquet in a yellow vase in oil pastels by Disha",
+        "isGif": false,
+        "tags": [
+          "botanical",
+          "still-life"
+        ]
+      },
+      {
+        "filename": "2026b-terracotta-tower.jpg",
+        "path": "art/etc/2026b-terracotta-tower.jpg",
+        "caption": "Terracotta roofline, oil pastels (2026)",
+        "alt": "Oil pastel sketch of a sunlit golden tower and terracotta roof beneath blue clouds by Disha",
+        "isGif": false,
+        "tags": [
+          "architecture"
+        ]
+      },
+      {
+        "filename": "2026-color-wheel-study-2026.jpg",
+        "path": "art/watercolor/2026-color-wheel-study-2026.jpg",
+        "caption": "Color wheel & study, gouache (2026)",
+        "alt": "Gouache color wheel and warm silhouette study by Disha",
+        "isGif": false,
+        "tags": [
+          "portrait",
+          "abstract"
+        ]
+      },
+      {
+        "filename": "2026-pear-pastel-study-2026.jpg",
+        "path": "art/etc/2026-pear-pastel-study-2026.jpg",
+        "caption": "Pear light study, color pencils (2026)",
+        "alt": "Warm yellow pear colored pencil study by Disha",
+        "isGif": false,
+        "tags": [
+          "still-life"
+        ]
+      },
       {
         "filename": "2026b-handmade-bookmarks.jpg",
         "path": "art/etc/2026b-handmade-bookmarks.jpg",

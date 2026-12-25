@@ -1,55 +1,103 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArtGalleryGrid from '../../components/ArtGalleryGrid.astro';
 import { ALL_ARTWORKS, ART_MEDIUMS } from '../../data/art';
 import { SITE, url } from '../../config/site';
 
 const totalPieces = ALL_ARTWORKS.length;
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 ---
 
 <BaseLayout
   title="Studio"
-  description="Art gallery by Disha organized by medium and subject: Tattoo, Watercolor, Acrylic, Digital, Block Print, and Etc."
+  description="Art gallery by Disha organized by chapter: Tattoo, Watercolor, Acrylic, Digital, Block Print, and Etc."
   activeNav="art"
-  wide
 >
-  <header class="art-head">
-    <div class="art-head-row">
-      <div>
-        <span class="volume-kicker">Vol. IV</span>
-        <h1>Studio</h1>
-        <p class="subtitle">{totalPieces} works across {ART_MEDIUMS.length} mediums.</p>
-      </div>
-      <a
-        href={SITE.links.instagram}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-secondary"
-      >
-        Instagram &nearr;
-      </a>
-    </div>
-
-    <nav class="medium-bar" aria-label="Art mediums">
-      <a href={url('/art/')} class="medium-tab active" aria-current="page">
-        All <span class="tab-count tabular">{totalPieces}</span>
-      </a>
-      {ART_MEDIUMS.map((m) => (
-        <a href={url(`/art/${m.slug}/`)} class="medium-tab">
-          {m.label} <span class="tab-count tabular">{m.artworks.length}</span>
+  <div class="studio-page">
+    <header class="art-head">
+      <div class="art-head-row">
+        <div>
+          <span class="volume-kicker">Vol. IV</span>
+          <h1>Studio</h1>
+          <p class="subtitle">
+            {totalPieces} works across {ART_MEDIUMS.length} chapters. Select a medium to open.
+          </p>
+        </div>
+        <a
+          href={SITE.links.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          Instagram &nearr;
         </a>
-      ))}
-    </nav>
-  </header>
+      </div>
+    </header>
 
-  <ArtGalleryGrid artworks={ALL_ARTWORKS} showMediumTag />
+    <ol class="studio-chapters" aria-label="Art chapters by medium">
+      {ART_MEDIUMS.map((m, idx) => {
+        const cover = m.cover ?? m.artworks[0];
+        const numeral = ROMAN[idx] || String(idx + 1);
+        return (
+          <li class="chapter-card">
+            <a href={url(`/art/${m.slug}/`)} class="chapter-link">
+              <div class="chapter-plate">
+                {cover && (
+                  cover.isGif ? (
+                    <img
+                      src={cover.image.src}
+                      width={cover.image.width}
+                      height={cover.image.height}
+                      alt={`${m.label} chapter preview: ${cover.alt}`}
+                      loading="eager"
+                      decoding="async"
+                    />
+                  ) : (
+                    <Image
+                      src={cover.image}
+                      alt={`${m.label} chapter preview: ${cover.alt}`}
+                      widths={[320, 520]}
+                      sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 30vw"
+                      format="webp"
+                      quality={84}
+                      loading="eager"
+                      decoding="async"
+                    />
+                  )
+                )}
+              </div>
+
+              <div class="chapter-meta">
+                <div class="chapter-row">
+                  <span class="chapter-title">
+                    <span class="chapter-num caps">{numeral}.</span> {m.label}
+                  </span>
+                  <span class="chapter-count caps tabular">{m.artworks.length} works</span>
+                </div>
+              </div>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
 </BaseLayout>
 
 <style>
   .art-head {
-    margin-bottom: 1.5rem;
-    padding-bottom: 1.1rem;
+    margin-bottom: clamp(1rem, 2.2svh, 1.5rem);
+    padding-bottom: 0.75rem;
     border-bottom: var(--hairline);
+  }
+
+  .art-head h1 {
+    font-size: clamp(1.9rem, 2.4vw + 0.8rem, 2.6rem);
+    margin-bottom: 0.15rem;
+  }
+
+  .art-head .subtitle {
+    font-size: clamp(0.98rem, 0.3vw + 0.92rem, 1.1rem);
+    margin-top: 0.2rem;
   }
 
   .art-head-row {
@@ -57,43 +105,120 @@ const totalPieces = ALL_ARTWORKS.length;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.75rem 1rem;
   }
 
-  .medium-bar {
+  .studio-chapters {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.2svh, 1.4rem) 1.15rem;
+  }
+
+  .chapter-link {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.25rem;
-    margin-top: 1.15rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: inherit;
   }
 
-  .medium-tab {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.3rem;
-    padding: 0.25rem 0;
-    border: 0;
-    border-bottom: 1px solid transparent;
+  .chapter-link:hover {
+    text-decoration: none;
+  }
+
+  .chapter-plate {
+    padding: 6px;
+    border: 1px solid rgba(43, 33, 24, 0.36);
     background: transparent;
+    height: clamp(122px, 21svh, 172px);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chapter-plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 320ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .chapter-link:hover .chapter-plate img {
+      transform: scale(1.03);
+    }
+
+    .chapter-link:hover .chapter-title {
+      color: var(--stamp);
+    }
+  }
+
+  .chapter-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .chapter-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: var(--hairline);
+  }
+
+  .chapter-title {
+    font-family: var(--serif);
+    font-size: 1.06rem;
+    color: var(--ink-1);
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+
+  .chapter-num {
     color: var(--ink-4);
-    text-decoration: none;
-    font-family: var(--caps);
-    font-size: 0.92rem;
-    letter-spacing: 0.05em;
-    transition: color var(--dur-micro) var(--ease-out),
-      border-color var(--dur-micro) var(--ease-out);
+    font-size: 0.9rem;
+    margin-right: 0.2rem;
   }
 
-  .medium-tab:hover,
-  .medium-tab.active {
-    color: var(--stamp);
-    border-bottom-color: var(--stamp);
-    text-decoration: none;
+  .chapter-count {
+    font-size: 0.78rem;
+    color: var(--ink-4);
+    white-space: nowrap;
   }
 
-  .tab-count {
-    font-family: var(--font-sans);
-    font-size: 0.7rem;
-    opacity: 0.72;
+  @media (min-width: 901px) {
+    :global(main:has(.studio-page)) {
+      padding: 1.15rem 0 1.4rem;
+    }
+
+    :global(main:has(.studio-page) .volume-pager) {
+      margin-top: clamp(1.1rem, 2.4svh, 1.75rem);
+      padding-top: 0.85rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .studio-chapters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 1.25rem;
+    }
+
+    .chapter-plate {
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .studio-chapters {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
   }
 </style>

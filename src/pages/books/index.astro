@@ -1,18 +1,28 @@
 ---
-import { getImage } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Bookshelf, { type ShelfBook } from '../../components/Bookshelf.astro';
-import { getCurrentlyReadingBooks } from '../../data/goodreads';
+import GoodreadsReviews from '../../components/GoodreadsReviews.astro';
+import { getCurrentlyReadingBooks, getRecentBookReviews } from '../../data/goodreads';
 import { SITE, url } from '../../config/site';
 import danceOfAngerImg from '../../assets/blog/dance-of-anger-cover.jpg';
 import currentlyWritingImg from '../../assets/books/currently-writing-cover.jpg';
 
-const readingNow = await getCurrentlyReadingBooks();
-
-const [danceCover, writingCover] = await Promise.all([
+const [readingNow, recentReviews, allBlogPosts, danceCover, writingCover] = await Promise.all([
+  getCurrentlyReadingBooks(),
+  getRecentBookReviews(),
+  getCollection('blog'),
   getImage({ src: danceOfAngerImg, width: 280, format: 'webp', quality: 82 }),
   getImage({ src: currentlyWritingImg, width: 280, format: 'webp', quality: 82 }),
 ]);
+
+const latestSummary = allBlogPosts
+  .filter((post) => post.data.isBookSummary)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())[0];
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
 const shelfBooks: ShelfBook[] = [
   ...readingNow.map((b) => ({
@@ -46,21 +56,21 @@ const shelfBooks: ShelfBook[] = [
 ---
 
 <BaseLayout
-  title="Books"
-  description="Currently reading on Goodreads, book summaries, reviews, and what Disha is currently writing."
+  title="Reading Room"
+  description="Currently reading on Goodreads, recent book reviews, summaries, and what Disha is currently writing."
   activeNav="books"
 >
   <header class="page-head">
     <span class="volume-kicker">Vol. III</span>
     <h1>Reading Room</h1>
-    <p class="subtitle">Currently reading on Goodreads, summaries, and a novel in progress.</p>
+    <p class="subtitle">Currently reading, recent reviews, summaries, and a novel in progress.</p>
   </header>
 
   <section aria-labelledby="shelf-heading">
     <div class="section-head">
-      <h2 id="shelf-heading" class="section-label">Shelf</h2>
+      <h2 id="shelf-heading" class="section-label">I. Currently Reading</h2>
       <a
-        href={SITE.links.goodreadsCurrentlyReadingShelf}
+        href={SITE.links.goodreads}
         target="_blank"
         rel="noopener noreferrer"
         class="section-more"
@@ -69,30 +79,62 @@ const shelfBooks: ShelfBook[] = [
       </a>
     </div>
 
-    <Bookshelf books={shelfBooks} />
+    <Bookshelf books={shelfBooks} hideExternalLinks />
   </section>
 
-  <section class="section reveal" aria-label="Book sections">
+  <section id="reviews" class="section" aria-labelledby="reviews-heading">
     <div class="section-head">
-      <h2 class="section-label">Index</h2>
+      <h2 id="reviews-heading" class="section-label">II. Recent Reviews</h2>
+    </div>
+
+    <GoodreadsReviews reviews={recentReviews} />
+  </section>
+
+  {latestSummary && (
+    <section class="section" aria-labelledby="summary-heading">
+      <div class="section-head">
+        <h2 id="summary-heading" class="section-label">III. Recent Summary</h2>
+        <a href={url('/books/summaries/')} class="section-more">All summaries &rsaquo;</a>
+      </div>
+
+      <article class="summary-preview">
+        {latestSummary.data.coverImage && (
+          <a href={url(`/blog/${latestSummary.id}/`)} class="summary-cover">
+            <Image
+              src={latestSummary.data.coverImage}
+              alt={latestSummary.data.coverAlt || latestSummary.data.title}
+              widths={[180, 320]}
+              sizes="(max-width: 560px) 84px, 110px"
+              format="webp"
+              quality={84}
+            />
+          </a>
+        )}
+        <div class="summary-body">
+          <time class="summary-date caps tabular" datetime={latestSummary.data.pubDate.toISOString()}>
+            {formatDate(latestSummary.data.pubDate)}
+          </time>
+          <h3>
+            <a href={url(`/blog/${latestSummary.id}/`)}>{latestSummary.data.title}</a>
+          </h3>
+          <p class="summary-desc">{latestSummary.data.description}</p>
+          <a href={url(`/blog/${latestSummary.id}/`)} class="summary-more">
+            Read summary &rsaquo;
+          </a>
+        </div>
+      </article>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="writing-heading">
+    <div class="section-head">
+      <h2 id="writing-heading" class="section-label">IV. Currently Writing</h2>
     </div>
 
     <ul class="book-links">
       <li>
-        <a href={url('/books/reviews/')}>
-          <span class="link-name">Reviews</span>
-          <span class="link-desc">Recent books I loved on Goodreads &rarr;</span>
-        </a>
-      </li>
-      <li>
-        <a href={url('/books/summaries/')}>
-          <span class="link-name">Summaries</span>
-          <span class="link-desc">Visual notes &amp; takeaways &rarr;</span>
-        </a>
-      </li>
-      <li>
         <a href={url('/books/currently-writing/')}>
-          <span class="link-name">Currently Writing</span>
+          <span class="link-name">Untitled Novel (Work in Progress)</span>
           <span class="link-desc">Narrative fiction manuscript &rarr;</span>
         </a>
       </li>
@@ -103,6 +145,64 @@ const shelfBooks: ShelfBook[] = [
 <style>
   .page-head {
     margin-bottom: 2.25rem;
+  }
+
+  .summary-preview {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 1.35rem;
+    align-items: start;
+    padding: 0.4rem 0 0.75rem;
+  }
+
+  .summary-cover {
+    display: block;
+    padding: 4px;
+    border: 1px solid var(--rule-mid);
+    background: transparent;
+  }
+
+  .summary-cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .summary-date {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ink-4);
+    margin-bottom: 0.25rem;
+  }
+
+  .summary-body h3 {
+    font-family: var(--serif);
+    font-size: 1.24rem;
+    margin: 0 0 0.4rem;
+  }
+
+  .summary-body h3 a {
+    text-decoration: none;
+  }
+
+  .summary-body h3 a:hover {
+    color: var(--stamp);
+    text-decoration: underline;
+  }
+
+  .summary-desc {
+    margin: 0 0 0.55rem;
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    line-height: 1.56;
+    color: var(--ink-3);
+  }
+
+  .summary-more {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.94rem;
+    color: var(--stamp);
   }
 
   .book-links {
@@ -142,6 +242,11 @@ const shelfBooks: ShelfBook[] = [
   }
 
   @media (max-width: 560px) {
+    .summary-preview {
+      grid-template-columns: 82px minmax(0, 1fr);
+      gap: 1rem;
+    }
+
     .book-links a {
       flex-direction: column;
       gap: 0.2rem;

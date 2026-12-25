@@ -5,7 +5,7 @@ export const GET: APIRoute = () => {
   const payload = {
     name: SITE.name,
     url: SITE.url,
-    role: 'Applied AI Scientist & ICF Executive Coach',
+    role: 'Applied AI Scientist & ICF-Certified Executive Coach',
     bio: "Hi! I'm Disha, an engineer and a lifelong learner. When I'm not working, you can usually find me somewhere between helping people grow, painting watercolors, reading on my Kindle, brewing coffee, and walking my pup Yumi.",
     highlights: [
       '15+ years in AI & Data Science',

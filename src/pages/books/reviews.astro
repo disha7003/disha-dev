@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import GoodreadsReviews from '../../components/GoodreadsReviews.astro';
+import { getRecentBookReviews } from '../../data/goodreads';
 import { SITE, url } from '../../config/site';
+
+const recentReviews = await getRecentBookReviews();
 ---
 
 <BaseLayout
@@ -10,7 +14,7 @@ import { SITE, url } from '../../config/site';
 >
   <header class="page-head">
     <nav class="back-nav">
-      <a href={url('/books/')}>&larr; Books</a>
+      <a href={url('/books/')}>&larr; Reading Room</a>
     </nav>
     <h1>Reviews</h1>
     <p class="subtitle">
@@ -21,136 +25,19 @@ import { SITE, url } from '../../config/site';
     </p>
   </header>
 
-  <section class="goodreads-wrap">
-    <div id="gr_custom_widget_1739346810">
-      <div class="gr_custom_container_1739346810">
-        <div class="gr_custom_each_container_1739346810">
-          <div class="gr_custom_book_container_1739346810">
-            <a
-              title="The Fall Risk"
-              href="https://www.goodreads.com/review/show/7307206886?utm_medium=api&utm_source=custom_widget"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1735850805l/223199392._SX98_.jpg"
-                alt="The Fall Risk"
-                loading="lazy"
-              />
-            </a>
-          </div>
-          <div class="gr_custom_title_1739346810">
-            <a
-              href="https://www.goodreads.com/review/show/7307206886?utm_medium=api&utm_source=custom_widget"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              The Fall Risk
-            </a>
-          </div>
-          <div class="gr_custom_author_1739346810">
-            by{' '}
-            <a
-              href="https://www.goodreads.com/author/show/18446724.Abby_Jimenez"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Abby Jimenez
-            </a>
-          </div>
-          <div class="gr_custom_review_1739346810">
-            Can I give this 6 stars?! For a person who doesn't like novellas, I absolutely loved
-            this one. The real problem that the FMC faces, tree puns, adorable side characters and
-            just the vibes. Abby is my new fav author - hands down!!!
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script
-      is:inline
-      type="text/javascript"
-      charset="utf-8"
-      src="https://www.goodreads.com/review/custom_widget/9883969.Recent%20Books%20I%20loved?cover_position=left&cover_size=medium&num_books=10&order=d&shelf=blog&show_author=1&show_cover=1&show_rating=1&show_review=1&show_tags=0&show_title=1&sort=date_added&widget_bg_color=FFFFFF&widget_bg_transparent=&widget_border_width=1&widget_id=1739346810&widget_text_color=000000&widget_title_size=large&widget_width=wide"
-    ></script>
-  </section>
+  <GoodreadsReviews reviews={recentReviews} />
 </BaseLayout>
-
-<style is:global>
-  .gr_custom_container_1739346810 {
-    border: none !important;
-    padding: 0 !important;
-    background: transparent !important;
-    color: var(--ink) !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    font-family: var(--font-serif) !important;
-  }
-
-  .gr_custom_header_1739346810 {
-    display: none !important;
-  }
-
-  .gr_custom_each_container_1739346810 {
-    width: 100%;
-    clear: both;
-    margin-bottom: 1.4rem !important;
-    padding-bottom: 1.4rem !important;
-    border-bottom: 1px solid var(--rule) !important;
-    overflow: auto;
-  }
-
-  .gr_custom_book_container_1739346810 {
-    float: left;
-    margin-right: 1.15rem !important;
-    width: 84px;
-    min-height: 120px;
-  }
-
-  .gr_custom_book_container_1739346810 img {
-    border: 1px solid var(--rule-strong);
-  }
-
-  .gr_custom_title_1739346810 {
-    font-family: var(--serif);
-    font-size: 1.12rem;
-    margin-bottom: 0.15rem;
-  }
-
-  .gr_custom_title_1739346810 a {
-    text-decoration: none;
-  }
-
-  .gr_custom_author_1739346810 {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 0.92rem !important;
-    color: var(--ink-soft) !important;
-    margin-bottom: 0.55rem;
-  }
-
-  .gr_custom_review_1739346810 {
-    font-family: var(--font-serif);
-    font-size: 1rem;
-    color: var(--ink-muted);
-    line-height: 1.58;
-  }
-
-  .gr_custom_rating_1739346810 {
-    float: right;
-  }
-</style>
 
 <style>
   .back-nav {
     margin-bottom: 1rem;
-    font-family: var(--font-sans);
-    font-size: 0.82rem;
+    font-family: var(--caps);
+    font-size: 0.86rem;
   }
 
   .page-head {
     margin-bottom: 2rem;
     padding-bottom: 1.25rem;
-    border-bottom: 2px solid var(--rule-strong);
+    border-bottom: var(--hairline);
   }
 </style>

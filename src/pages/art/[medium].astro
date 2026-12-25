@@ -16,22 +16,24 @@ interface Props {
 }
 
 const { medium } = Astro.props;
-const totalPieces = ART_MEDIUMS.reduce((sum, m) => sum + m.artworks.length, 0);
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+const mediumIndex = ART_MEDIUMS.findIndex((m) => m.slug === medium.slug);
+const chapterNum = ROMAN[mediumIndex] || String(mediumIndex + 1);
 ---
 
 <BaseLayout
-  title={`${medium.label} — Art`}
+  title={`${medium.label} — Studio`}
   description={`${medium.label} gallery by Disha: ${medium.description}`}
   activeNav="art"
-  wide
 >
   <header class="art-head">
+    <span class="volume-kicker">Vol. IV &middot; Chapter {chapterNum}</span>
     <h1>{medium.label}</h1>
     <p class="subtitle">{medium.description}</p>
 
-    <nav class="medium-bar" aria-label="Art mediums">
-      <a href={url('/art/')} class="medium-tab">
-        All <span class="tab-count tabular">{totalPieces}</span>
+    <nav class="medium-bar" aria-label="Studio chapters">
+      <a href={url('/art/')} class="medium-tab medium-back">
+        &larr; All chapters
       </a>
       {ART_MEDIUMS.map((m) => (
         <a
@@ -90,5 +92,23 @@ const totalPieces = ART_MEDIUMS.reduce((sum, m) => sum + m.artworks.length, 0);
     font-family: var(--font-sans);
     font-size: 0.7rem;
     opacity: 0.72;
+  }
+
+  @media (max-width: 560px) {
+    .medium-bar {
+      gap: 0.3rem 0.95rem;
+    }
+
+    .medium-back {
+      flex-basis: 100%;
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.15rem;
+      border-bottom: 1px solid rgba(43, 33, 24, 0.1);
+    }
+
+    .medium-tab {
+      padding-block: 0.3rem;
+      font-size: 0.88rem;
+    }
   }
 </style>

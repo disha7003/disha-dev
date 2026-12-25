@@ -46,9 +46,9 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
       <h1 class="essay-title">{post.data.title}</h1>
       {post.data.description && <p class="essay-deck">{post.data.description}</p>}
       <p class="essay-byline">
-        By <strong>Disha</strong> &middot;{' '}
-        <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time> &middot;{' '}
-        <span>{readingTime}</span>
+        <span class="nowrap">By <strong>Disha</strong></span> &middot;{' '}
+        <time class="nowrap" datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>{' '}
+        &middot; <span class="nowrap">{readingTime}</span>
       </p>
     </header>
 
@@ -187,6 +187,11 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
     font-family: var(--font-serif);
     font-size: 0.98rem;
     color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .nowrap {
+    white-space: nowrap;
   }
 
   .essay-byline strong {
@@ -291,7 +296,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
 
   .toc-list a {
     display: flex;
-    align-items: baseline;
+    align-items: flex-end;
     gap: 0.5rem;
     padding-block: 0.28rem;
     text-decoration: none;
@@ -299,10 +304,15 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
     font-size: 1rem;
   }
 
+  .toc-text {
+    min-width: 0;
+  }
+
   .toc-dots {
     flex: 1 1 auto;
     border-bottom: 1px dotted var(--rule-mid);
     min-width: 1rem;
+    transform: translateY(-0.32em);
   }
 
   .toc-num {

@@ -8,6 +8,15 @@ export interface GoodreadsBook {
   reviewUrl: string;
 }
 
+export interface GoodreadsReview {
+  title: string;
+  author: string;
+  coverUrl: string;
+  reviewUrl: string;
+  rating: number;
+  reviewText: string;
+}
+
 // Verified live snapshot of Disha's Goodreads "currently-reading" shelf (user 9883969).
 // Used only as fallback when building offline; live GitHub Actions builds fetch fresh data.
 const FALLBACK_CURRENTLY_READING: GoodreadsBook[] = [
@@ -150,7 +159,67 @@ function parseGoodreadsWidget(jsText: string): GoodreadsBook[] {
   return books;
 }
 
+const FALLBACK_RECENT_REVIEWS: GoodreadsReview[] = [
+  {
+    title: 'The Fall Risk',
+    author: 'Abby Jimenez',
+    coverUrl:
+      'https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1735850805l/223199392._SX98_.jpg',
+    reviewUrl: 'https://www.goodreads.com/review/show/7307206886',
+    rating: 5,
+    reviewText:
+      "Can I give this 6 stars?! For a person who doesn't like novellas, I absolutely loved this one. The real problem that the FMC faces, tree puns, adorable side characters and just the vibes. Abby is my new fav author - hands down!!!",
+  },
+];
+
+function stripTags(str: string): string {
+  return decodeHtml(str.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ''));
+}
+
+function parseGoodreadsReviews(jsText: string): GoodreadsReview[] {
+  const unescaped = jsText
+    .replace(/\\\//g, '/')
+    .replace(/\\"/g, '"')
+    .replace(/\\'/g, "'")
+    .replace(/\\n/g, '\n');
+
+  const blocks = unescaped.split('gr_custom_each_container_').slice(1);
+  const reviews: GoodreadsReview[] = [];
+
+  for (const block of blocks) {
+    const titleMatch = block.match(
+      /gr_custom_title_[^>]*>[\s\S]*?<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/
+    );
+    const authorMatch = block.match(
+      /gr_custom_author_[^>]*>[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>/
+    );
+    const imgMatch = block.match(/<img[^>]*src="([^"]+)"/);
+    const reviewMatch = block.match(/gr_custom_review_[^>]*>([\s\S]*?)<\/div>/);
+    const stars = (block.match(/red_star/g) || []).length;
+
+    if (!titleMatch) continue;
+    const reviewUrl = decodeHtml(titleMatch[1]).split('?')[0];
+    const title = decodeHtml(titleMatch[2]);
+    const author = authorMatch ? decodeHtml(authorMatch[1]) : '';
+    const coverUrl = imgMatch ? decodeHtml(imgMatch[1]) : '';
+    const reviewText = reviewMatch ? stripTags(reviewMatch[1]) : '';
+    if (!title) continue;
+
+    reviews.push({
+      title,
+      author,
+      coverUrl,
+      reviewUrl,
+      rating: Math.min(5, stars),
+      reviewText,
+    });
+  }
+
+  return reviews;
+}
+
 let cachedReading: Promise<GoodreadsBook[]> | null = null;
+let cachedReviews: Promise<GoodreadsReview[]> | null = null;
 
 /**
  * Fetches Disha's live "currently-reading" Goodreads shelf at build time,
@@ -175,4 +244,29 @@ export function getCurrentlyReadingBooks(): Promise<GoodreadsBook[]> {
     }
   })();
   return cachedReading;
+}
+
+/**
+ * Fetches Disha's live "blog" shelf (Recent Books I loved + reviews) at build time,
+ * falling back cleanly when offline.
+ */
+export function getRecentBookReviews(): Promise<GoodreadsReview[]> {
+  if (cachedReviews) return cachedReviews;
+  cachedReviews = (async () => {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 4500);
+      const res = await fetch(SITE.links.goodreadsBlogReviewsWidget, {
+        signal: controller.signal,
+      });
+      clearTimeout(timeout);
+      if (!res.ok) return FALLBACK_RECENT_REVIEWS;
+      const text = await res.text();
+      const parsed = parseGoodreadsReviews(text);
+      return parsed.length > 0 ? parsed : FALLBACK_RECENT_REVIEWS;
+    } catch {
+      return FALLBACK_RECENT_REVIEWS;
+    }
+  })();
+  return cachedReviews;
 }

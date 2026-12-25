@@ -26,6 +26,23 @@ const {
 const pageTitle = title === SITE.title ? title : `${title} — ${SITE.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
 const ukuleleAudioSrc = url('/audio/ukulele.mp3');
+
+const VOLUME_ORDER: Array<{ key: Props['activeNav']; label: string; href: string }> = [
+  { key: 'coaching', label: 'Vol. I · Coaching', href: url('/coaching/') },
+  { key: 'blog', label: 'Vol. II · Writing', href: url('/blog/') },
+  { key: 'books', label: 'Vol. III · Reading Room', href: url('/books/') },
+  { key: 'art', label: 'Vol. IV · Studio', href: url('/art/') },
+  { key: 'contact', label: 'Vol. V · Contact', href: url('/contact/') },
+];
+const currentVolIdx = VOLUME_ORDER.findIndex((v) => v.key === activeNav);
+const isRootVolumePage =
+  currentVolIdx !== -1 &&
+  Astro.url.pathname.replace(/\/+$/, '') === VOLUME_ORDER[currentVolIdx].href.replace(/\/+$/, '');
+const prevVolume = isRootVolumePage && currentVolIdx > 0 ? VOLUME_ORDER[currentVolIdx - 1] : null;
+const nextVolume =
+  isRootVolumePage && currentVolIdx < VOLUME_ORDER.length - 1
+    ? VOLUME_ORDER[currentVolIdx + 1]
+    : null;
 ---
 
 <!doctype html>
@@ -81,13 +98,13 @@ const ukuleleAudioSrc = url('/audio/ukulele.mp3');
           class="music-btn"
           data-music-btn
           aria-pressed="false"
-          aria-label="Play ukulele music box"
+          aria-label="Play ukulele music"
+          title="Play ukulele music"
         >
           <svg class="music-note" viewBox="0 0 12 16" aria-hidden="true">
             <ellipse cx="4.2" cy="12.4" rx="3.2" ry="2.3" transform="rotate(-20 4.2 12.4)"></ellipse>
             <path d="M7.1 12 V1.5 C 8 4.2, 11.2 4.6, 10.4 8.4"></path>
           </svg>
-          <span>Music box</span>
         </button>
       </div>
     ) : (
@@ -95,7 +112,7 @@ const ukuleleAudioSrc = url('/audio/ukulele.mp3');
         class:list={['leaf-top-bar', { 'leaf-top-bar--wide': wide }]}
         aria-label="Volumes"
       >
-        <a href={url('/')}>&larr; Disha</a>
+        <a href={url('/')}>&larr; Library</a>
 
         <div class="leaf-nav-links">
           <a href={url('/coaching/')} class:list={[{ active: activeNav === 'coaching' }]}>
@@ -113,13 +130,13 @@ const ukuleleAudioSrc = url('/audio/ukulele.mp3');
             class="music-btn"
             data-music-btn
             aria-pressed="false"
-            aria-label="Play ukulele music box"
+            aria-label="Play ukulele music"
+            title="Play ukulele music"
           >
             <svg class="music-note" viewBox="0 0 12 16" aria-hidden="true">
               <ellipse cx="4.2" cy="12.4" rx="3.2" ry="2.3" transform="rotate(-20 4.2 12.4)"></ellipse>
               <path d="M7.1 12 V1.5 C 8 4.2, 11.2 4.6, 10.4 8.4"></path>
             </svg>
-            <span>Music box</span>
           </button>
         </div>
       </nav>
@@ -131,6 +148,25 @@ const ukuleleAudioSrc = url('/audio/ukulele.mp3');
       ) : (
         <div class:list={['container', { 'container--wide': wide }]}>
           <slot />
+          {isRootVolumePage && (
+            <nav class="volume-pager" aria-label="Adjacent volumes">
+              <div class="vp-prev">
+                {prevVolume ? (
+                  <a href={prevVolume.href}>&lsaquo; {prevVolume.label}</a>
+                ) : (
+                  <a href={url('/')}>&lsaquo; Library</a>
+                )}
+              </div>
+              <a href={url('/')} class="vp-mid caps">Library</a>
+              <div class="vp-next">
+                {nextVolume ? (
+                  <a href={nextVolume.href}>{nextVolume.label} &rsaquo;</a>
+                ) : (
+                  <a href={url('/')}>Return to Library &rsaquo;</a>
+                )}
+              </div>
+            </nav>
+          )}
         </div>
       )}
     </main>
@@ -234,6 +270,9 @@ const ukuleleAudioSrc = url('/audio/ukulele.mp3');
         const syncButtons = () => {
           document.querySelectorAll<HTMLButtonElement>('[data-music-btn]').forEach((btn) => {
             btn.setAttribute('aria-pressed', String(playing));
+            const label = playing ? 'Pause ukulele music' : 'Play ukulele music';
+            btn.setAttribute('aria-label', label);
+            btn.setAttribute('title', label);
           });
         };
 

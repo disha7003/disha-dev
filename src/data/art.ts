@@ -28,6 +28,7 @@ export interface ArtMedium {
   slug: string;
   label: string;
   description: string;
+  cover?: ArtworkItem;
   artworks: ArtworkItem[];
 }
 
@@ -45,18 +46,26 @@ function resolveArtworkImage(relPath: string): ImageMetadata {
   return mod.default;
 }
 
-export const ART_MEDIUMS: ArtMedium[] = manifest.map((medium) => ({
-  slug: medium.slug,
-  label: medium.label,
-  description: medium.description,
-  artworks: medium.artworks.map((item) => ({
+export const ART_MEDIUMS: ArtMedium[] = manifest.map((medium) => {
+  const artworks = medium.artworks.map((item) => ({
     ...item,
     tags: item.tags ?? [],
     mediumSlug: medium.slug,
     mediumLabel: medium.label,
     image: resolveArtworkImage(item.path),
-  })),
-}));
+  }));
+  const coverFilename = (medium as { coverFilename?: string }).coverFilename;
+  const cover =
+    (coverFilename ? artworks.find((a) => a.filename === coverFilename) : undefined) ??
+    artworks[0];
+  return {
+    slug: medium.slug,
+    label: medium.label,
+    description: medium.description,
+    cover,
+    artworks,
+  };
+});
 
 export const ALL_ARTWORKS: ArtworkItem[] = ART_MEDIUMS.flatMap((m) => m.artworks);
 

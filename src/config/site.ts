@@ -4,7 +4,7 @@ export const SITE = {
   description:
     'Disha, or The Curious Scientist. Engineer, coach, artist. Writing, books, coaching, and art.',
   url: 'https://disha.dev',
-  email: 'disha@disha.dev',
+  email: 'disha.7003@gmail.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/disha7003/',
     instagram: 'https://www.instagram.com/disha.7003/',
@@ -15,6 +15,8 @@ export const SITE = {
       'https://www.goodreads.com/review/list/9883969-disha?shelf=currently-reading',
     goodreadsCurrentlyReadingWidget:
       'https://www.goodreads.com/review/custom_widget/9883969.Currently%20Reading?cover_position=left&cover_size=medium&num_books=12&order=d&shelf=currently-reading&show_author=1&show_cover=1&show_rating=0&show_review=0&show_tags=0&show_title=1&sort=date_added',
+    goodreadsBlogReviewsWidget:
+      'https://www.goodreads.com/review/custom_widget/9883969.Recent%20Books%20I%20loved?cover_position=left&cover_size=medium&num_books=10&order=d&shelf=blog&show_author=1&show_cover=1&show_rating=1&show_review=1&show_tags=0&show_title=1&sort=date_added',
     substack: 'https://substack.com/@disha7003',
     substackPublication: 'https://dishakay.substack.com',
     substackFeed: 'https://dishakay.substack.com/feed',
@@ -32,7 +34,7 @@ export const SITE = {
     { label: 'Sessions completed', value: '100+', unit: '1:1 & group', dot: '#2563eb' },
     { label: 'ADPList reviews', value: '14', unit: 'reviews', dot: '#0891b2' },
     { label: 'AI & Data Science', value: '16', unit: 'years', dot: '#059669' },
-    { label: 'Credential', value: 'ICF', unit: 'Exec. Coach', dot: '#7c3aed' },
+    { label: 'Certification', value: 'ICF', unit: 'Certified Coach', dot: '#7c3aed' },
   ],
   forms: {
     // Google Form -> Google Sheet backend for "Occasional notes / Stay in the loop"

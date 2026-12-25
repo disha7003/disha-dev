@@ -1,0 +1,129 @@
+---
+import type { GoodreadsReview } from '../data/goodreads';
+
+interface Props {
+  reviews: GoodreadsReview[];
+}
+
+const { reviews } = Astro.props;
+---
+
+<div class="reviews-list">
+  {reviews.map((item) => (
+    <article class="review-entry">
+      {item.coverUrl && (
+        <a
+          href={item.reviewUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="review-cover"
+          aria-label={`Read review of ${item.title} on Goodreads`}
+        >
+          <img src={item.coverUrl} alt={item.title} loading="lazy" />
+        </a>
+      )}
+      <div class="review-body">
+        <div class="review-top">
+          <h3 class="review-title">
+            <a href={item.reviewUrl} target="_blank" rel="noopener noreferrer">
+              {item.title}
+            </a>
+          </h3>
+          {item.rating > 0 && (
+            <span class="review-stars" aria-label={`${item.rating} out of 5 stars`}>
+              {'★'.repeat(item.rating)}
+            </span>
+          )}
+        </div>
+        {item.author && <p class="review-author">by {item.author}</p>}
+        {item.reviewText && <p class="review-text">{item.reviewText}</p>}
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .reviews-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .review-entry {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    padding: 1.25rem 0;
+    border-bottom: var(--hairline);
+  }
+
+  .review-entry:first-child {
+    padding-top: 0.25rem;
+  }
+
+  .review-cover {
+    display: block;
+    padding: 4px;
+    border: 1px solid var(--rule-mid);
+    background: transparent;
+  }
+
+  .review-cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .review-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .review-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    margin: 0;
+  }
+
+  .review-title a {
+    text-decoration: none;
+  }
+
+  .review-title a:hover {
+    color: var(--stamp);
+    text-decoration: underline;
+  }
+
+  .review-stars {
+    color: var(--stamp);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .review-author {
+    margin: 0.15rem 0 0.55rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.94rem;
+    color: var(--ink-4);
+  }
+
+  .review-text {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    line-height: 1.56;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 520px) {
+    .review-entry {
+      grid-template-columns: 62px minmax(0, 1fr);
+      gap: 0.95rem;
+    }
+  }
+</style>

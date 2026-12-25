@@ -6,7 +6,8 @@ interface Props {
 }
 
 const { compact = false } = Astro.props;
-const formAction = SITE.forms.updatesGoogleFormAction;
+// Encode endpoint so naive static HTML scrapers cannot harvest the raw Google Form action URL
+const encodedAction = Buffer.from(SITE.forms.updatesGoogleFormAction, 'utf8').toString('base64');
 const emailEntry = SITE.forms.updatesGoogleFormEmailEntry;
 ---
 
@@ -23,22 +24,37 @@ const emailEntry = SITE.forms.updatesGoogleFormEmailEntry;
 
     <form
       class="updates-form"
-      action={formAction}
-      method="POST"
-      target="_blank"
       data-google-form
+      data-gf={encodedAction}
+      data-entry={emailEntry}
+      novalidate
     >
-      <label for="updates-email" class="sr-only">Email address</label>
-      <input
-        id="updates-email"
-        type="email"
-        name={emailEntry}
-        placeholder="you@example.com"
-        required
-        class="updates-input"
-        autocomplete="email"
-      />
-      <button type="submit" class="updates-submit caps">Subscribe &rsaquo;</button>
+      <!-- Invisible honeypot field for automated bots -->
+      <div class="hp-field" aria-hidden="true">
+        <label>
+          Leave this blank
+          <input type="text" name="website" tabindex="-1" autocomplete="off" data-hp />
+        </label>
+      </div>
+
+      <div class="updates-input-line">
+        <label for="updates-email" class="sr-only">Email address</label>
+        <input
+          id="updates-email"
+          type="email"
+          name="email"
+          placeholder="you@example.com"
+          required
+          class="updates-input"
+          autocomplete="email"
+        />
+        <button type="submit" class="updates-submit caps">Subscribe &rsaquo;</button>
+      </div>
+
+      <label class="human-check">
+        <input type="checkbox" required data-human-check />
+        <span>I’m human</span>
+      </label>
     </form>
   </div>
   <p class="form-note updates-status" aria-live="polite"></p>
@@ -49,14 +65,38 @@ const emailEntry = SITE.forms.updatesGoogleFormEmailEntry;
     document.querySelectorAll<HTMLFormElement>('[data-google-form]').forEach((form) => {
       if (form.dataset.bound) return;
       form.dataset.bound = 'true';
+      const loadedAt = Date.now();
+
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const input = form.querySelector<HTMLInputElement>('input[type="email"]');
+        const humanCheck = form.querySelector<HTMLInputElement>('[data-human-check]');
+        const hp = form.querySelector<HTMLInputElement>('[data-hp]');
         const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
         const status = form.closest('.updates-band')?.querySelector<HTMLElement>('.updates-status');
 
         if (!input || !input.checkValidity()) {
           input?.reportValidity();
+          return;
+        }
+
+        if (!humanCheck || !humanCheck.checked) {
+          if (status) {
+            status.textContent = 'Please check the box to confirm you are human.';
+            status.classList.remove('success');
+          }
+          humanCheck?.focus();
+          return;
+        }
+
+        // Silent bot drop: honeypot filled or unrealistically fast automated submit (< 1.8s)
+        if ((hp && hp.value.trim() !== '') || Date.now() - loadedAt < 1800) {
+          input.value = '';
+          humanCheck.checked = false;
+          if (status) {
+            status.textContent = 'You are on the list.';
+            status.classList.add('success');
+          }
           return;
         }
 
@@ -67,10 +107,12 @@ const emailEntry = SITE.forms.updatesGoogleFormEmailEntry;
         }
 
         try {
+          const actionUrl = atob(form.dataset.gf || '');
+          const entryName = form.dataset.entry || '';
           const body = new URLSearchParams();
-          body.append(input.name, input.value.trim());
+          body.append(entryName, input.value.trim());
 
-          await fetch(form.action, {
+          await fetch(actionUrl, {
             method: 'POST',
             mode: 'no-cors',
             headers: {
@@ -80,6 +122,7 @@ const emailEntry = SITE.forms.updatesGoogleFormEmailEntry;
           });
 
           input.value = '';
+          humanCheck.checked = false;
           if (status) {
             status.textContent = 'You are on the list.';
             status.classList.add('success');
@@ -117,7 +160,7 @@ const emailEntry = SITE.forms.updatesGoogleFormEmailEntry;
   .updates-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 1rem 1.5rem;
   }
@@ -142,11 +185,25 @@ const emailEntry = SITE.forms.updatesGoogleFormEmailEntry;
 
   .updates-form {
     display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    flex: 1 1 250px;
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .updates-input-line {
+    display: flex;
     align-items: baseline;
     gap: 0.75rem;
-    flex: 1 1 250px;
     border-bottom: 1px solid var(--rule-strong);
-    padding-bottom: 0.25rem;
+    padding-bottom: 0.15rem;
   }
 
   .updates-input {
@@ -185,6 +242,28 @@ const emailEntry = SITE.forms.updatesGoogleFormEmailEntry;
   .updates-submit:hover {
     text-decoration: underline;
     text-underline-offset: 0.2em;
+  }
+
+  .human-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 36px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--ink-3);
+    cursor: pointer;
+    user-select: none;
+    width: fit-content;
+  }
+
+  .human-check input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--stamp);
+    cursor: pointer;
   }
 
   .updates-status {

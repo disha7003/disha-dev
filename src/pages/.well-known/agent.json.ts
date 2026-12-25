@@ -6,7 +6,7 @@ export const GET: APIRoute = () => {
     schema: 'https://disha.dev/.well-known/agent.json',
     name: SITE.name,
     description:
-      'Personal site of Disha — Applied AI Scientist, ICF Executive Coach, watercolor & block-print artist, and reader.',
+      'Personal site of Disha — Applied AI Scientist, ICF-Certified Executive Coach, watercolor & block-print artist, and reader.',
     url: SITE.url,
     documentationUrl: `${SITE.url}/agent/`,
     llmsTxt: `${SITE.url}/llms.txt`,

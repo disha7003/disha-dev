@@ -15,9 +15,10 @@ interface Props {
   books: ShelfBook[];
   compact?: boolean;
   internalOnly?: boolean;
+  hideExternalLinks?: boolean;
 }
 
-const { books, compact = false, internalOnly = false } = Astro.props;
+const { books, compact = false, internalOnly = false, hideExternalLinks = false } = Astro.props;
 
 // Archival cloth bookbinding tones (blend beautifully with warm fine-press paper)
 const CLOTH_PALETTE = [
@@ -45,6 +46,14 @@ const resolvedBooks = books.map((b) => {
       href: url('/books/'),
       external: false,
       linkLabel: 'Open library →',
+    };
+  }
+  if (hideExternalLinks && b.external) {
+    return {
+      ...b,
+      href: '',
+      external: false,
+      linkLabel: '',
     };
   }
   return {
@@ -113,11 +122,12 @@ const resolvedBooks = books.map((b) => {
         <span class="slip-author" data-reader-author>{resolvedBooks[0].author}</span>
       </div>
       <a
-        href={resolvedBooks[0].href}
+        href={resolvedBooks[0].href || '#'}
         target={resolvedBooks[0].external ? '_blank' : undefined}
         rel={resolvedBooks[0].external ? 'noopener noreferrer' : undefined}
         class="slip-link caps"
         data-reader-link
+        hidden={!resolvedBooks[0].href}
       >
         {resolvedBooks[0].linkLabel}
       </a>
@@ -147,15 +157,21 @@ const resolvedBooks = books.map((b) => {
         if (titleEl) titleEl.textContent = target.dataset.title || '';
         if (authorEl) authorEl.textContent = target.dataset.author || '';
         if (linkEl) {
-          linkEl.href = target.dataset.href || '#';
-          linkEl.textContent = target.dataset.label || 'Read →';
-          const isExt = target.dataset.external === 'true';
-          if (isExt) {
-            linkEl.target = '_blank';
-            linkEl.rel = 'noopener noreferrer';
+          const href = target.dataset.href || '';
+          if (!href) {
+            linkEl.hidden = true;
           } else {
-            linkEl.removeAttribute('target');
-            linkEl.removeAttribute('rel');
+            linkEl.hidden = false;
+            linkEl.href = href;
+            linkEl.textContent = target.dataset.label || 'Read →';
+            const isExt = target.dataset.external === 'true';
+            if (isExt) {
+              linkEl.target = '_blank';
+              linkEl.rel = 'noopener noreferrer';
+            } else {
+              linkEl.removeAttribute('target');
+              linkEl.removeAttribute('rel');
+            }
           }
         }
 
